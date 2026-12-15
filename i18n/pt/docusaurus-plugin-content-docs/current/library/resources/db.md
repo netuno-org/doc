@@ -301,44 +301,7 @@ Novo objeto do tipo: _java.sql.Date_
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>delete</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>id</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
-##### Descrição
-
-Executa a eliminação de registos na base de dados baseado no ID.
-
-##### Como Usar
-
-```javascript
-// Executa a eliminação através do ID
-
-const id = 1;
-
-const result = _db.delete(
-    "cliente",
-    id
-);
-
-_out.json(
-    "result": result
-);
-```
-
-##### Atributos
-
-| NOME | TIPO | DESCRIÇÃO |
-|---|---|---|
-| **tabela** | _string_ | Nome da tabela na base de dados. |
-| **id** | _int_ | ID do registo a eliminar. |
-
-##### Retorno
-
-( _int_ )
-
-Quantidade de registos afetados pela eliminação.
-
----
-
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>delete</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>uid</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>delete</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>uid</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
 ##### Descrição
 
 Executa a eliminação de registos na base de dados baseado no UID.
@@ -369,13 +332,13 @@ _out.json(
 
 ##### Retorno
 
-( _int_ )
+( _long_ )
 
 Quantidade de registos afetados pela eliminação.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>delete</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.util.Map</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>delete</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.util.Map</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
 ##### Descrição
 
 Executa a eliminação de registos na base de dados baseado no ID ou UID passado no objeto de dados.
@@ -404,13 +367,50 @@ _out.json(
 
 ##### Retorno
 
-( _int_ )
+( _long_ )
 
 Quantidade de registos afetados pela eliminação.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>delete</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>delete</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>id</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
+##### Descrição
+
+Executa a eliminação de registos na base de dados baseado no ID.
+
+##### Como Usar
+
+```javascript
+// Executa a eliminação através do ID
+
+const id = 1;
+
+const result = _db.delete(
+    "cliente",
+    id
+);
+
+_out.json(
+    "result": result
+);
+```
+
+##### Atributos
+
+| NOME | TIPO | DESCRIÇÃO |
+|---|---|---|
+| **tabela** | _string_ | Nome da tabela na base de dados. |
+| **id** | _long_ | ID do registo a eliminar. |
+
+##### Retorno
+
+( _long_ )
+
+Quantidade de registos afetados pela eliminação.
+
+---
+
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>delete</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
 ##### Descrição
 
 Executa a eliminação de registos na base de dados baseado no ID ou UID passado no objeto de dados.
@@ -439,7 +439,7 @@ _out.json(
 
 ##### Retorno
 
-( _int_ )
+( _long_ )
 
 Quantidade de registos afetados pela eliminação.
 
@@ -521,7 +521,7 @@ Se algum registro foi encontrado e eliminado.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>deleteMany</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>listaDados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.lang.Object[]</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int[]</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>deleteMany</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>listaDados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.lang.Object[]</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long[]</span>
 ##### Descrição
 
 Executa a eliminação de várias linhas numa tabela através de um Array de Objetos ou uma Lista de Valores. É necessário que cada objeto possua o id ou uid do dado que será eliminado.
@@ -551,13 +551,13 @@ _out.json({dadosEliminados: dadosEliminados})
 
 ##### Retorno
 
-( _int[]_ )
+( _long[]_ )
 
 Array com a quantidade de registos afetados pela eliminação para cada objeto dentro da lista.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>deleteMany</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>listaDados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.util.List</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int[]</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>deleteMany</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>listaDados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.util.List</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long[]</span>
 ##### Descrição
 
 Executa a eliminação de várias linhas numa tabela através de um Array de Objetos ou uma Lista de Valores. É necessário que cada objeto possua o id ou uid do dado que será eliminado.
@@ -587,13 +587,13 @@ _out.json({dadosEliminados: dadosEliminados})
 
 ##### Retorno
 
-( _int[]_ )
+( _long[]_ )
 
 Array com a quantidade de registos afetados pela eliminação para cada objeto dentro da lista.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>deleteMany</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>listaDados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int[]</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>deleteMany</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>listaDados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long[]</span>
 ##### Descrição
 
 Executa a eliminação de várias linhas numa tabela através de um Array de Objetos ou uma Lista de Valores. É necessário que cada objeto possua o id ou uid do dado que será eliminado.
@@ -623,7 +623,7 @@ _out.json({dadosEliminados: dadosEliminados})
 
 ##### Retorno
 
-( _int[]_ )
+( _long[]_ )
 
 Array com a quantidade de registos afetados pela eliminação para cada objeto dentro da lista.
 
@@ -972,7 +972,7 @@ A query com os parâmetros pronta a ser utilizada.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>form</span>(<span style={{color: '#FF8000'}}>tabelaNome</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Operation](/docs/library/objects/Operation)</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>form</span>(<span style={{color: '#FF8000'}}>tabelaNome</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormOperation](/docs/library/objects/DBFormOperation)</span>
 ##### Descrição
 
 Retorna um novo objeto Operation pronto para ser configurado.
@@ -985,61 +985,28 @@ Retorna um novo objeto Operation pronto para ser configurado.
 
 ##### Retorno
 
-( _[Operation](/docs/library/objects/Operation)_ )
+( _[DBFormOperation](/docs/library/objects/DBFormOperation)_ )
 
 Novo objeto Operation.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>form</span>(<span style={{color: '#FF8000'}}>formName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>where</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Where](/docs/library/objects/Where)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Operation](/docs/library/objects/Operation)</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>form</span>(<span style={{color: '#FF8000'}}>formName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>where</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormWhere](/docs/library/objects/DBFormWhere)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormOperation](/docs/library/objects/DBFormOperation)</span>
 ##### Atributos
 
 | NOME | TIPO | DESCRIÇÃO |
 |---|---|---|
 | **formName** | _string_ |   |
-| **where** | _[Where](/docs/library/objects/Where)_ |   |
+| **where** | _[DBFormWhere](/docs/library/objects/DBFormWhere)_ |   |
 
 ##### Retorno
 
-( _[Operation](/docs/library/objects/Operation)_ )
+( _[DBFormOperation](/docs/library/objects/DBFormOperation)_ )
 
 
 ---
 
 ## get
-
----
-
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>get</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>id</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>
-##### Descrição
-
-Obtém os dados do registo na base de dados, através do nome da tabela e do ID.
-
-##### Como Usar
-
-```javascript
-// Todos os dados do registro com o ID fornecido.
-
-const dbRegistoCliente = _db.get(
-    "cliente",
-    100
-)
-
-_out.json(dbRegistoCliente);
-```
-
-##### Atributos
-
-| NOME | TIPO | DESCRIÇÃO |
-|---|---|---|
-| **tabela** | _string_ | Nome da tabela na base de dados que deve obter os dados. |
-| **id** | _int_ | ID do registo que deve obter os dados. |
-
-##### Retorno
-
-( _[Values](/docs/library/objects/Values)_ )
-
-Os dados do item encontrado ou null caso não exista.
 
 ---
 
@@ -1067,6 +1034,39 @@ _out.json(dbRegistoCliente);
 |---|---|---|
 | **tabela** | _string_ | Nome da tabela na base de dados que deve obter os dados. |
 | **uid** | _string_ | UID do registo que deve obter os dados. |
+
+##### Retorno
+
+( _[Values](/docs/library/objects/Values)_ )
+
+Os dados do item encontrado ou null caso não exista.
+
+---
+
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>get</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>id</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>
+##### Descrição
+
+Obtém os dados do registo na base de dados, através do nome da tabela e do ID.
+
+##### Como Usar
+
+```javascript
+// Todos os dados do registro com o ID fornecido.
+
+const dbRegistoCliente = _db.get(
+    "cliente",
+    100
+)
+
+_out.json(dbRegistoCliente);
+```
+
+##### Atributos
+
+| NOME | TIPO | DESCRIÇÃO |
+|---|---|---|
+| **tabela** | _string_ | Nome da tabela na base de dados que deve obter os dados. |
+| **id** | _long_ | ID do registo que deve obter os dados. |
 
 ##### Retorno
 
@@ -1230,7 +1230,7 @@ O novo recurso de base de dados que utiliza uma outra base de dados.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>insert</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.util.Map</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>insert</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.util.Map</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
 ##### Descrição
 
 Executa a inserção de novos dados na base de dados e retorna o id dos mesmos.
@@ -1261,12 +1261,12 @@ _out.json(
 
 ##### Retorno
 
-( _int_ )
+( _long_ )
 
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>insert</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>insert</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
 ##### Descrição
 
 Executa a inserção de novos dados na base de dados e retorna o id dos mesmos.
@@ -1297,7 +1297,7 @@ _out.json(
 
 ##### Retorno
 
-( _int_ )
+( _long_ )
 
 
 ---
@@ -1306,7 +1306,7 @@ _out.json(
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>insertIfNotExists</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.util.Map</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>insertIfNotExists</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.util.Map</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
 ##### Descrição
 
 Executa a inserção de um valor caso ele não exista ou retorna o ID caso já exista.
@@ -1331,13 +1331,13 @@ _out.json({dadosInseridos: dadosInseridos})
 
 ##### Retorno
 
-( _int_ )
+( _long_ )
 
 ID do dado que foi inserido ou ID do dado já existente.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>insertIfNotExists</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>insertIfNotExists</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
 ##### Descrição
 
 Executa a inserção de um valor caso ele não exista ou retorna o ID caso já exista.
@@ -1362,7 +1362,7 @@ _out.json({dadosInseridos: dadosInseridos})
 
 ##### Retorno
 
-( _int_ )
+( _long_ )
 
 ID do dado que foi inserido ou ID do dado já existente.
 
@@ -1372,7 +1372,7 @@ ID do dado que foi inserido ou ID do dado já existente.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>insertMany</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>listaDados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.lang.Object[]</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int[]</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>insertMany</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>listaDados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.lang.Object[]</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long[]</span>
 ##### Descrição
 
 Executa a inserção várias linhas numa tabela atravás de um Array de Objetos ou uma Lista de Valores.
@@ -1401,13 +1401,13 @@ _db.insertMany(
 
 ##### Retorno
 
-( _int[]_ )
+( _long[]_ )
 
 Array com os IDs dos dados inseridos.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>insertMany</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>listaDados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.util.List</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int[]</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>insertMany</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>listaDados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.util.List</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long[]</span>
 ##### Descrição
 
 Executa a inserção várias linhas numa tabela atravás de um Array de Objetos ou uma Lista de Valores.
@@ -1436,13 +1436,13 @@ _db.insertMany(
 
 ##### Retorno
 
-( _int[]_ )
+( _long[]_ )
 
 Array com os IDs dos dados inseridos.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>insertMany</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>listaDados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int[]</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>insertMany</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>listaDados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long[]</span>
 ##### Descrição
 
 Executa a inserção várias linhas numa tabela atravás de um Array de Objetos ou uma Lista de Valores.
@@ -1471,7 +1471,7 @@ _db.insertMany(
 
 ##### Retorno
 
-( _int[]_ )
+( _long[]_ )
 
 Array com os IDs dos dados inseridos.
 
@@ -1525,6 +1525,33 @@ Verifica se a base de dados conectada é MariaDB.
 ( _boolean_ )
 
 Se é MariaDB.
+
+---
+
+## isOracle
+
+---
+
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>isOracle</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>
+##### Descrição
+
+Verifica se a base de dados conectada é Oracle.
+
+##### Como Usar
+
+```javascript
+const dbOracle = _db.init('oracle')
+
+if (dbOracle.isOracle()) {
+    // A base de dados é Oracle
+}
+```
+
+##### Retorno
+
+( _boolean_ )
+
+Se é Oracle.
 
 ---
 
@@ -1597,7 +1624,7 @@ Nome da configuração de conexão à base de dados que está a ser utilizada.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>link</span>(<span style={{color: '#FF8000'}}>formLink</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Link](/docs/library/objects/Link)</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>link</span>(<span style={{color: '#FF8000'}}>formLink</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormLink](/docs/library/objects/DBFormLink)</span>
 ##### Descrição
 
 Retorna uma relação com um formulário.
@@ -1610,54 +1637,64 @@ Retorna uma relação com um formulário.
 
 ##### Retorno
 
-( _[Link](/docs/library/objects/Link)_ )
+( _[DBFormLink](/docs/library/objects/DBFormLink)_ )
 
 Objeto Link.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>link</span>(<span style={{color: '#FF8000'}}>formLink</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>alias</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Link](/docs/library/objects/Link)</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>link</span>(<span style={{color: '#FF8000'}}>formLink</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>apelido</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormLink](/docs/library/objects/DBFormLink)</span>
+##### Descrição
+
+Retorna uma relação com um formulário utilizando um alias (apelido) na junção.
+
 ##### Atributos
 
 | NOME | TIPO | DESCRIÇÃO |
 |---|---|---|
-| **formLink** | _string_ |   |
-| **alias** | _string_ |   |
+| **formLink** | _string_ | Nome do formulário a ser relacionado. |
+| **apelido** | _string_ | Alias (apelido) do formulário relacionado na consulta. |
 
 ##### Retorno
 
-( _[Link](/docs/library/objects/Link)_ )
+( _[DBFormLink](/docs/library/objects/DBFormLink)_ )
 
+Objeto Link.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>link</span>(<span style={{color: '#FF8000'}}>formLink</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>where</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Where](/docs/library/objects/Where)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Link](/docs/library/objects/Link)</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>link</span>(<span style={{color: '#FF8000'}}>formLink</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>apelido</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormWhere](/docs/library/objects/DBFormWhere)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormLink](/docs/library/objects/DBFormLink)</span>
+##### Descrição
+
+Retorna uma relação com um formulário utilizando um alias (apelido) na junção.
+
 ##### Atributos
 
 | NOME | TIPO | DESCRIÇÃO |
 |---|---|---|
-| **formLink** | _string_ |   |
-| **where** | _[Where](/docs/library/objects/Where)_ |   |
+| **formLink** | _string_ | Nome do formulário a ser relacionado. |
+| **apelido** | _[DBFormWhere](/docs/library/objects/DBFormWhere)_ | Alias (apelido) do formulário relacionado na consulta. |
 
 ##### Retorno
 
-( _[Link](/docs/library/objects/Link)_ )
+( _[DBFormLink](/docs/library/objects/DBFormLink)_ )
 
+Objeto Link.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>link</span>(<span style={{color: '#FF8000'}}>formLink</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>where</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Where](/docs/library/objects/Where)</span>, <span style={{color: '#FF8000'}}>link</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Link](/docs/library/objects/Link)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Link](/docs/library/objects/Link)</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>link</span>(<span style={{color: '#FF8000'}}>formLink</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>where</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormWhere](/docs/library/objects/DBFormWhere)</span>, <span style={{color: '#FF8000'}}>link</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormLink](/docs/library/objects/DBFormLink)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormLink](/docs/library/objects/DBFormLink)</span>
 ##### Atributos
 
 | NOME | TIPO | DESCRIÇÃO |
 |---|---|---|
 | **formLink** | _string_ |   |
-| **where** | _[Where](/docs/library/objects/Where)_ |   |
-| **link** | _[Link](/docs/library/objects/Link)_ |   |
+| **where** | _[DBFormWhere](/docs/library/objects/DBFormWhere)_ |   |
+| **link** | _[DBFormLink](/docs/library/objects/DBFormLink)_ |   |
 
 ##### Retorno
 
-( _[Link](/docs/library/objects/Link)_ )
+( _[DBFormLink](/docs/library/objects/DBFormLink)_ )
 
 
 ---
@@ -1666,7 +1703,7 @@ Objeto Link.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>manyToOne</span>(<span style={{color: '#FF8000'}}>tabelaNome</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>colunaNome</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Relationship](/docs/library/objects/Relationship)</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>manyToOne</span>(<span style={{color: '#FF8000'}}>tabelaNome</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>colunaNome</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormRelationship](/docs/library/objects/DBFormRelationship)</span>
 ##### Descrição
 
 Retorna uma nova relação do tipo Many To One.
@@ -1680,13 +1717,13 @@ Retorna uma nova relação do tipo Many To One.
 
 ##### Retorno
 
-( _[Relationship](/docs/library/objects/Relationship)_ )
+( _[DBFormRelationship](/docs/library/objects/DBFormRelationship)_ )
 
 Relação do tipo Many To One.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>manyToOne</span>(<span style={{color: '#FF8000'}}>tableName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>alias</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>column</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Relationship](/docs/library/objects/Relationship)</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>manyToOne</span>(<span style={{color: '#FF8000'}}>tableName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>alias</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>column</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormRelationship](/docs/library/objects/DBFormRelationship)</span>
 ##### Atributos
 
 | NOME | TIPO | DESCRIÇÃO |
@@ -1697,23 +1734,23 @@ Relação do tipo Many To One.
 
 ##### Retorno
 
-( _[Relationship](/docs/library/objects/Relationship)_ )
+( _[DBFormRelationship](/docs/library/objects/DBFormRelationship)_ )
 
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>manyToOne</span>(<span style={{color: '#FF8000'}}>tableName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>column</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>where</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Where](/docs/library/objects/Where)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Relationship](/docs/library/objects/Relationship)</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>manyToOne</span>(<span style={{color: '#FF8000'}}>tableName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>column</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>where</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormWhere](/docs/library/objects/DBFormWhere)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormRelationship](/docs/library/objects/DBFormRelationship)</span>
 ##### Atributos
 
 | NOME | TIPO | DESCRIÇÃO |
 |---|---|---|
 | **tableName** | _string_ |   |
 | **column** | _string_ |   |
-| **where** | _[Where](/docs/library/objects/Where)_ |   |
+| **where** | _[DBFormWhere](/docs/library/objects/DBFormWhere)_ |   |
 
 ##### Retorno
 
-( _[Relationship](/docs/library/objects/Relationship)_ )
+( _[DBFormRelationship](/docs/library/objects/DBFormRelationship)_ )
 
 
 ---
@@ -1722,7 +1759,7 @@ Relação do tipo Many To One.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>oneToMany</span>(<span style={{color: '#FF8000'}}>tabelaNome</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>colunaNome</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Relationship](/docs/library/objects/Relationship)</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>oneToMany</span>(<span style={{color: '#FF8000'}}>tabelaNome</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>colunaNome</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormRelationship](/docs/library/objects/DBFormRelationship)</span>
 ##### Descrição
 
 Retorna uma nova relação do tipo One To Many.
@@ -1736,13 +1773,13 @@ Retorna uma nova relação do tipo One To Many.
 
 ##### Retorno
 
-( _[Relationship](/docs/library/objects/Relationship)_ )
+( _[DBFormRelationship](/docs/library/objects/DBFormRelationship)_ )
 
 Relação do tipo One To Many.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>oneToMany</span>(<span style={{color: '#FF8000'}}>tableName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>alias</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>column</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Relationship](/docs/library/objects/Relationship)</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>oneToMany</span>(<span style={{color: '#FF8000'}}>tableName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>alias</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>column</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormRelationship](/docs/library/objects/DBFormRelationship)</span>
 ##### Atributos
 
 | NOME | TIPO | DESCRIÇÃO |
@@ -1753,23 +1790,23 @@ Relação do tipo One To Many.
 
 ##### Retorno
 
-( _[Relationship](/docs/library/objects/Relationship)_ )
+( _[DBFormRelationship](/docs/library/objects/DBFormRelationship)_ )
 
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>oneToMany</span>(<span style={{color: '#FF8000'}}>tableName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>column</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>where</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Where](/docs/library/objects/Where)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Relationship](/docs/library/objects/Relationship)</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>oneToMany</span>(<span style={{color: '#FF8000'}}>tableName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>column</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>where</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormWhere](/docs/library/objects/DBFormWhere)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormRelationship](/docs/library/objects/DBFormRelationship)</span>
 ##### Atributos
 
 | NOME | TIPO | DESCRIÇÃO |
 |---|---|---|
 | **tableName** | _string_ |   |
 | **column** | _string_ |   |
-| **where** | _[Where](/docs/library/objects/Where)_ |   |
+| **where** | _[DBFormWhere](/docs/library/objects/DBFormWhere)_ |   |
 
 ##### Retorno
 
-( _[Relationship](/docs/library/objects/Relationship)_ )
+( _[DBFormRelationship](/docs/library/objects/DBFormRelationship)_ )
 
 
 ---
@@ -1778,7 +1815,7 @@ Relação do tipo One To Many.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>page</span>(<span style={{color: '#FF8000'}}>pagina</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>, <span style={{color: '#FF8000'}}>pageSize</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>org.netuno.tritao.db.form.pagination.Pagination</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>page</span>(<span style={{color: '#FF8000'}}>pagina</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>, <span style={{color: '#FF8000'}}>pageSize</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormPagination](/docs/library/objects/DBFormPagination)</span>
 ##### Descrição
 
 Retorna o objeto para configuração de paginação ao usar o metodo page() do Query.
@@ -1792,7 +1829,7 @@ Retorna o objeto para configuração de paginação ao usar o metodo page() do Q
 
 ##### Retorno
 
-( _org.netuno.tritao.db.form.pagination.Pagination_ )
+( _[DBFormPagination](/docs/library/objects/DBFormPagination)_ )
 
 Objeto Pagination.
 
@@ -1802,7 +1839,7 @@ Objeto Pagination.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>pagination</span>(<span style={{color: '#FF8000'}}>pagina</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>, <span style={{color: '#FF8000'}}>pageSize</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>org.netuno.tritao.db.form.pagination.Pagination</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>pagination</span>(<span style={{color: '#FF8000'}}>pagina</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>, <span style={{color: '#FF8000'}}>pageSize</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormPagination](/docs/library/objects/DBFormPagination)</span>
 ##### Descrição
 
 Retorna o objeto para configuração de paginação ao usar o metodo page() do Query.
@@ -1816,7 +1853,7 @@ Retorna o objeto para configuração de paginação ao usar o metodo page() do Q
 
 ##### Retorno
 
-( _org.netuno.tritao.db.form.pagination.Pagination_ )
+( _[DBFormPagination](/docs/library/objects/DBFormPagination)_ )
 
 Objeto Pagination.
 
@@ -2138,6 +2175,29 @@ Conteúdo como boleano (verdadeiro ou falso) seguro para utilizar diretamente em
 
 ---
 
+## sanitizeDouble
+
+---
+
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>sanitizeDouble</span>(<span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>
+##### Descrição
+
+Certifica que o conteúdo é seguro para injetar como número decimal longo numa query direto à base de dados, previne ataques de SQL Injection.
+
+##### Atributos
+
+| NOME | TIPO | DESCRIÇÃO |
+|---|---|---|
+| **dados** | _string_ | Informação que precisa ser utilizada como número decimal longo em base de dados com risco de SQL Injection. |
+
+##### Retorno
+
+( _string_ )
+
+Conteúdo como número decimal longo seguro para utilizar diretamente em queries.
+
+---
+
 ## sanitizeFloat
 
 ---
@@ -2181,6 +2241,29 @@ Certifica que o conteúdo é seguro para injetar como número inteiro numa query
 ( _string_ )
 
 Conteúdo como número inteiro seguro para utilizar diretamente em queries.
+
+---
+
+## sanitizeLong
+
+---
+
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>sanitizeLong</span>(<span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>
+##### Descrição
+
+Certifica que o conteúdo é seguro para injetar como número longo inteiro numa query direto à base de dados, previne ataques de SQL Injection.
+
+##### Atributos
+
+| NOME | TIPO | DESCRIÇÃO |
+|---|---|---|
+| **dados** | _string_ | Informação que precisa ser utilizada como número longo inteiro em base de dados com risco de SQL Injection. |
+
+##### Retorno
+
+( _string_ )
+
+Conteúdo como número inteiro longo seguro para utilizar diretamente em queries.
 
 ---
 
@@ -2234,89 +2317,7 @@ Conteúdo como caminho (tabela.nome) seguro para utilizar diretamente em queries
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>save</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>uid</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.util.Map</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
-##### Descrição
-
-Executa a inserção ou atualização de um registo na base de dados baseado no UID.
-
-##### Como Usar
-
-```javascript
-// Executa a adição através do UID
-
-const uid = "1d8722f4-fa28-4a08-8098-6dd5cab1b212";
-
-const result = _db.save(
-    "cliente",
-    uid,
-    _val.map()
-        .set("name", "nome")
-        .set("mail", "mail@netuno.org")
-);
-
-_out.json(
-    "result": result
-);
-```
-
-##### Atributos
-
-| NOME | TIPO | DESCRIÇÃO |
-|---|---|---|
-| **tabela** | _string_ | Nome da tabela na base de dados. |
-| **uid** | _int_ | UID do registo a eliminar. |
-| **dados** | _java.util.Map_ | Objeto com a estrutura de dados que deverá ser atualizado. |
-
-##### Retorno
-
-( _int_ )
-
-Quantidade de registos afetados pela eliminação.
-
----
-
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>save</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>uid</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
-##### Descrição
-
-Executa a inserção ou atualização de um registo na base de dados baseado no UID.
-
-##### Como Usar
-
-```javascript
-// Executa a adição através do UID
-
-const uid = "1d8722f4-fa28-4a08-8098-6dd5cab1b212";
-
-const result = _db.save(
-    "cliente",
-    uid,
-    _val.map()
-        .set("name", "nome")
-        .set("mail", "mail@netuno.org")
-);
-
-_out.json(
-    "result": result
-);
-```
-
-##### Atributos
-
-| NOME | TIPO | DESCRIÇÃO |
-|---|---|---|
-| **tabela** | _string_ | Nome da tabela na base de dados. |
-| **uid** | _int_ | UID do registo a eliminar. |
-| **dados** | _[Values](/docs/library/objects/Values)_ | Objeto com a estrutura de dados que deverá ser atualizado. |
-
-##### Retorno
-
-( _int_ )
-
-Quantidade de registos afetados pela eliminação.
-
----
-
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>save</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>uid</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.util.Map</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>save</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>uid</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.util.Map</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
 ##### Descrição
 
 Executa a inserção ou atualização de um registo na base de dados baseado no UID.
@@ -2351,13 +2352,13 @@ _out.json(
 
 ##### Retorno
 
-( _int_ )
+( _long_ )
 
 Quantidade de registos afetados pela eliminação.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>save</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>uid</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>save</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>uid</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
 ##### Descrição
 
 Executa a inserção ou atualização de um registo na base de dados baseado no UID.
@@ -2392,7 +2393,89 @@ _out.json(
 
 ##### Retorno
 
-( _int_ )
+( _long_ )
+
+Quantidade de registos afetados pela eliminação.
+
+---
+
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>save</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>uid</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.util.Map</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
+##### Descrição
+
+Executa a inserção ou atualização de um registo na base de dados baseado no UID.
+
+##### Como Usar
+
+```javascript
+// Executa a adição através do UID
+
+const uid = "1d8722f4-fa28-4a08-8098-6dd5cab1b212";
+
+const result = _db.save(
+    "cliente",
+    uid,
+    _val.map()
+        .set("name", "nome")
+        .set("mail", "mail@netuno.org")
+);
+
+_out.json(
+    "result": result
+);
+```
+
+##### Atributos
+
+| NOME | TIPO | DESCRIÇÃO |
+|---|---|---|
+| **tabela** | _string_ | Nome da tabela na base de dados. |
+| **uid** | _long_ | UID do registo a eliminar. |
+| **dados** | _java.util.Map_ | Objeto com a estrutura de dados que deverá ser atualizado. |
+
+##### Retorno
+
+( _long_ )
+
+Quantidade de registos afetados pela eliminação.
+
+---
+
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>save</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>uid</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
+##### Descrição
+
+Executa a inserção ou atualização de um registo na base de dados baseado no UID.
+
+##### Como Usar
+
+```javascript
+// Executa a adição através do UID
+
+const uid = "1d8722f4-fa28-4a08-8098-6dd5cab1b212";
+
+const result = _db.save(
+    "cliente",
+    uid,
+    _val.map()
+        .set("name", "nome")
+        .set("mail", "mail@netuno.org")
+);
+
+_out.json(
+    "result": result
+);
+```
+
+##### Atributos
+
+| NOME | TIPO | DESCRIÇÃO |
+|---|---|---|
+| **tabela** | _string_ | Nome da tabela na base de dados. |
+| **uid** | _long_ | UID do registo a eliminar. |
+| **dados** | _[Values](/docs/library/objects/Values)_ | Objeto com a estrutura de dados que deverá ser atualizado. |
+
+##### Retorno
+
+( _long_ )
 
 Quantidade de registos afetados pela eliminação.
 
@@ -2527,7 +2610,7 @@ if (!_db.checkExists().sequence("client", "name")) {
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>store</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.util.Map</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>store</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.util.Map</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
 ##### Descrição
 
 Executa a atualização de um valor caso ele exista baseando-se numa chave primária ou uma inserção quando nenhum dado existe com a mesma chave primária. Este tipo de operação é útil quando não é possível utilizar IDs em determinadas operações.
@@ -2555,13 +2638,13 @@ _out.json({dadosStore: dadosStore})
 
 ##### Retorno
 
-( _int_ )
+( _long_ )
 
 ID do dado que foi inserido ou ID do dado já existente.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>store</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>store</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
 ##### Descrição
 
 Executa a atualização de um valor caso ele exista baseando-se numa chave primária ou uma inserção quando nenhum dado existe com a mesma chave primária. Este tipo de operação é útil quando não é possível utilizar IDs em determinadas operações.
@@ -2589,7 +2672,7 @@ _out.json({dadosStore: dadosStore})
 
 ##### Retorno
 
-( _int_ )
+( _long_ )
 
 ID do dado que foi inserido ou ID do dado já existente.
 
@@ -2881,43 +2964,6 @@ Conteúdo que é seguro utilizar diretamente em query como número/inteiro.
 
 ---
 
-## toIntSequence
-
----
-
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>toIntSequence</span>(<span style={{color: '#FF8000'}}>texto</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>
-##### Descrição
-
-Garante que é uma sequência de números separados por vírgula para ser utilizado diretamente numa query evitando SQL Injection.
-
-##### Como Usar
-
-```javascript
-// Garante que a sequência de IDs é algo como:// 3,5,600,1000
-const idsSeguros = _db.toIntSequence(_req.getString("ids"))
-
-_out.json(
-    _db.query(`
-        select * from cliente
-        where id in (${idsSeguros})
-    `)
-)
-```
-
-##### Atributos
-
-| NOME | TIPO | DESCRIÇÃO |
-|---|---|---|
-| **texto** | _string_ | Números que serão verificados se são inteiros para utilizar na query. |
-
-##### Retorno
-
-( _string_ )
-
-Conteúdo sequêncial numérico que é seguro utilizar diretamente em query.
-
----
-
 ## toRawName
 
 ---
@@ -2975,6 +3021,43 @@ var rawPath = _db.toRawPath('worker.name')
 ( _string_ )
 
 Retorna o caminho que é seguro utilizar diretamente em queries.
+
+---
+
+## toSequence
+
+---
+
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>toSequence</span>(<span style={{color: '#FF8000'}}>texto</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>
+##### Descrição
+
+Garante que é uma sequência de números separados por vírgula para ser utilizado diretamente numa query evitando SQL Injection.
+
+##### Como Usar
+
+```javascript
+// Garante que a sequência de IDs é algo como:// 3,5,600,1000
+const idsSeguros = _db.toIntSequence(_req.getString("ids"))
+
+_out.json(
+    _db.query(`
+        select * from cliente
+        where id in (${idsSeguros})
+    `)
+)
+```
+
+##### Atributos
+
+| NOME | TIPO | DESCRIÇÃO |
+|---|---|---|
+| **texto** | _string_ | Números que serão verificados se são inteiros para utilizar na query. |
+
+##### Retorno
+
+( _string_ )
+
+Conteúdo sequêncial numérico que é seguro utilizar diretamente em query.
 
 ---
 
@@ -3048,81 +3131,7 @@ Conteúdo que é seguro utilizar diretamente em query como string/varchar/texto.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>update</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>id</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.util.Map</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
-##### Descrição
-
-Executa a atualização de dados existentes de acordo com o id ou uid que vem nos dados que são passados.
-
-##### Como Usar
-
-```javascript
-var result = _db.update(
-    "cliente",
-    1, // ID do registo que será afetado.
-    _val.map()
-        .set("name", "Sitana")
-        .set("mail", "admin@sitana.pt")
-);
-
-_out.json(
-    "result": result
-);
-```
-
-##### Atributos
-
-| NOME | TIPO | DESCRIÇÃO |
-|---|---|---|
-| **tabela** | _string_ | Nome da tabela que contém os registos que devem ser atualizados. |
-| **id** | _int_ | ID do registo que será afetado pela atualização. |
-| **dados** | _java.util.Map_ | Objeto com a estrutura de dados que deverá ser atualizado. |
-
-##### Retorno
-
-( _int_ )
-
-Quantidade de registos afetados pela atualização.
-
----
-
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>update</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>id</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
-##### Descrição
-
-Executa a atualização de dados existentes de acordo com o id ou uid que vem nos dados que são passados.
-
-##### Como Usar
-
-```javascript
-var result = _db.update(
-    "cliente",
-    1, // ID do registo que será afetado.
-    _val.map()
-        .set("name", "Sitana")
-        .set("mail", "admin@sitana.pt")
-);
-
-_out.json(
-    "result": result
-);
-```
-
-##### Atributos
-
-| NOME | TIPO | DESCRIÇÃO |
-|---|---|---|
-| **tabela** | _string_ | Nome da tabela que contém os registos que devem ser atualizados. |
-| **id** | _int_ | ID do registo que será afetado pela atualização. |
-| **dados** | _[Values](/docs/library/objects/Values)_ | Objeto com a estrutura de dados que deverá ser atualizado. |
-
-##### Retorno
-
-( _int_ )
-
-Quantidade de registos afetados pela atualização.
-
----
-
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>update</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>uid</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.util.Map</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>update</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>uid</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.util.Map</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
 ##### Descrição
 
 Executa a atualização de dados existentes de acordo com um id específico.
@@ -3155,13 +3164,13 @@ _out.json(
 
 ##### Retorno
 
-( _int_ )
+( _long_ )
 
 Quantidade de registos afetados pela atualização.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>update</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>uid</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>update</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>uid</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
 ##### Descrição
 
 Executa a atualização de dados existentes de acordo com um id específico.
@@ -3194,13 +3203,13 @@ _out.json(
 
 ##### Retorno
 
-( _int_ )
+( _long_ )
 
 Quantidade de registos afetados pela atualização.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>update</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.util.Map</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>update</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.util.Map</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
 ##### Descrição
 
 Executa a atualização de dados existentes de acordo com o id ou uid que vem nos dados que são passados.
@@ -3230,13 +3239,87 @@ _out.json(
 
 ##### Retorno
 
-( _int_ )
+( _long_ )
 
 Quantidade de registos afetados pela atualização.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>update</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>update</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>id</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.util.Map</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
+##### Descrição
+
+Executa a atualização de dados existentes de acordo com o id ou uid que vem nos dados que são passados.
+
+##### Como Usar
+
+```javascript
+var result = _db.update(
+    "cliente",
+    1, // ID do registo que será afetado.
+    _val.map()
+        .set("name", "Sitana")
+        .set("mail", "admin@sitana.pt")
+);
+
+_out.json(
+    "result": result
+);
+```
+
+##### Atributos
+
+| NOME | TIPO | DESCRIÇÃO |
+|---|---|---|
+| **tabela** | _string_ | Nome da tabela que contém os registos que devem ser atualizados. |
+| **id** | _long_ | ID do registo que será afetado pela atualização. |
+| **dados** | _java.util.Map_ | Objeto com a estrutura de dados que deverá ser atualizado. |
+
+##### Retorno
+
+( _long_ )
+
+Quantidade de registos afetados pela atualização.
+
+---
+
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>update</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>id</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
+##### Descrição
+
+Executa a atualização de dados existentes de acordo com o id ou uid que vem nos dados que são passados.
+
+##### Como Usar
+
+```javascript
+var result = _db.update(
+    "cliente",
+    1, // ID do registo que será afetado.
+    _val.map()
+        .set("name", "Sitana")
+        .set("mail", "admin@sitana.pt")
+);
+
+_out.json(
+    "result": result
+);
+```
+
+##### Atributos
+
+| NOME | TIPO | DESCRIÇÃO |
+|---|---|---|
+| **tabela** | _string_ | Nome da tabela que contém os registos que devem ser atualizados. |
+| **id** | _long_ | ID do registo que será afetado pela atualização. |
+| **dados** | _[Values](/docs/library/objects/Values)_ | Objeto com a estrutura de dados que deverá ser atualizado. |
+
+##### Retorno
+
+( _long_ )
+
+Quantidade de registos afetados pela atualização.
+
+---
+
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>update</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>dados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
 ##### Descrição
 
 Executa a atualização de dados existentes de acordo com o id ou uid que vem nos dados que são passados.
@@ -3266,7 +3349,7 @@ _out.json(
 
 ##### Retorno
 
-( _int_ )
+( _long_ )
 
 Quantidade de registos afetados pela atualização.
 
@@ -3276,7 +3359,7 @@ Quantidade de registos afetados pela atualização.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>updateMany</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>listaDados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.lang.Object[]</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int[]</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>updateMany</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>listaDados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.lang.Object[]</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long[]</span>
 ##### Descrição
 
 Executa a atualização várias linhas numa tabela atravás de um Array de Objetos ou uma Lista de Valores. É necessário que cada objeto possua o id ou uid do dado que será alterado
@@ -3308,13 +3391,13 @@ _out.json({dados: dadosAlterados})
 
 ##### Retorno
 
-( _int[]_ )
+( _long[]_ )
 
 Array com a quantidade de registos alterados para cada objeto dentro da lista.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>updateMany</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>listaDados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.util.List</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int[]</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>updateMany</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>listaDados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.util.List</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long[]</span>
 ##### Descrição
 
 Executa a atualização várias linhas numa tabela atravás de um Array de Objetos ou uma Lista de Valores. É necessário que cada objeto possua o id ou uid do dado que será alterado
@@ -3346,13 +3429,13 @@ _out.json({dados: dadosAlterados})
 
 ##### Retorno
 
-( _int[]_ )
+( _long[]_ )
 
 Array com a quantidade de registos alterados para cada objeto dentro da lista.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>updateMany</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>listaDados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int[]</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>updateMany</span>(<span style={{color: '#FF8000'}}>tabela</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>listaDados</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long[]</span>
 ##### Descrição
 
 Executa a atualização várias linhas numa tabela atravás de um Array de Objetos ou uma Lista de Valores. É necessário que cada objeto possua o id ou uid do dado que será alterado
@@ -3384,7 +3467,7 @@ _out.json({dados: dadosAlterados})
 
 ##### Retorno
 
-( _int[]_ )
+( _long[]_ )
 
 Array com a quantidade de registos alterados para cada objeto dentro da lista.
 
@@ -3419,20 +3502,20 @@ A versão da base de dados em formato numérico, por exemplo: 10.5
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>where</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Where](/docs/library/objects/Where)</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>where</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormWhere](/docs/library/objects/DBFormWhere)</span>
 ##### Descrição
 
-Retorna um novo objeto Where pronto para ser configurado.
+Retorna um novo objeto Where vazio, sem coluna definida, pronto para ser configurado.
 
 ##### Retorno
 
-( _[Where](/docs/library/objects/Where)_ )
+( _[DBFormWhere](/docs/library/objects/DBFormWhere)_ )
 
 Novo objeto Where.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>where</span>(<span style={{color: '#FF8000'}}>coluna</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Where](/docs/library/objects/Where)</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>where</span>(<span style={{color: '#FF8000'}}>coluna</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormWhere](/docs/library/objects/DBFormWhere)</span>
 ##### Descrição
 
 Retorna um novo objeto Where pronto para ser configurado.
@@ -3445,9 +3528,32 @@ Retorna um novo objeto Where pronto para ser configurado.
 
 ##### Retorno
 
-( _[Where](/docs/library/objects/Where)_ )
+( _[DBFormWhere](/docs/library/objects/DBFormWhere)_ )
 
 Novo objeto Where.
 
 ---
 
+## whereIf
+
+---
+
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>whereIf</span>(<span style={{color: '#FF8000'}}>condicao</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>, <span style={{color: '#FF8000'}}>where</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormWhere](/docs/library/objects/DBFormWhere)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormWhere](/docs/library/objects/DBFormWhere)</span>
+##### Descrição
+
+Aplica a condição Where somente se a condição informada for verdadeira, caso contrário a condição é ignorada na construção da consulta.
+
+##### Atributos
+
+| NOME | TIPO | DESCRIÇÃO |
+|---|---|---|
+| **condicao** | _boolean_ | Condição que define se o Where será aplicado. |
+| **where** | _[DBFormWhere](/docs/library/objects/DBFormWhere)_ | Objeto Where a ser aplicado condicionalmente. |
+
+##### Retorno
+
+( _[DBFormWhere](/docs/library/objects/DBFormWhere)_ )
+
+O objeto Where com a validade definida pela condição.
+
+---

@@ -93,7 +93,7 @@ Código auxiliar do grupo do utilizador logado.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_group</span>.<span style={{color: '#008000'}}>create</span>(<span style={{color: '#FF8000'}}>dadosGrupo</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
+#### <span style={{fontWeight: 'normal'}}>_group</span>.<span style={{color: '#008000'}}>create</span>(<span style={{color: '#FF8000'}}>dadosGrupo</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
 ##### Descrição
 
 Cria o novo grupo.
@@ -119,7 +119,7 @@ _group.create(
 
 ##### Retorno
 
-( _int_ )
+( _long_ )
 
 ID do grupo que foi criado.
 
@@ -282,33 +282,6 @@ Dados do utilizador encontrado com o nome.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_group</span>.<span style={{color: '#008000'}}>get</span>(<span style={{color: '#FF8000'}}>id</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>
-##### Descrição
-
-Obtém os dados de um grupo a partir do ID (identificador numérico).
-
-##### Como Usar
-
-```javascript
-// Grupo obtido a partir do ID.
-const grupo = _group.get(1)
-_out.json(grupo)
-```
-
-##### Atributos
-
-| NOME | TIPO | DESCRIÇÃO |
-|---|---|---|
-| **id** | _int_ | Identificador numérico do grupo. |
-
-##### Retorno
-
-( _[Values](/docs/library/objects/Values)_ )
-
-Dados do grupo encontrado.
-
----
-
 #### <span style={{fontWeight: 'normal'}}>_group</span>.<span style={{color: '#008000'}}>get</span>(<span style={{color: '#FF8000'}}>idOuUid</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>
 ##### Descrição
 
@@ -327,6 +300,33 @@ _out.json(grupo)
 | NOME | TIPO | DESCRIÇÃO |
 |---|---|---|
 | **idOuUid** | _string_ | Tanto pode ser um ID ou um UID do grupo. |
+
+##### Retorno
+
+( _[Values](/docs/library/objects/Values)_ )
+
+Dados do grupo encontrado.
+
+---
+
+#### <span style={{fontWeight: 'normal'}}>_group</span>.<span style={{color: '#008000'}}>get</span>(<span style={{color: '#FF8000'}}>id</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>
+##### Descrição
+
+Obtém os dados de um grupo a partir do ID (identificador numérico).
+
+##### Como Usar
+
+```javascript
+// Grupo obtido a partir do ID.
+const grupo = _group.get(1)
+_out.json(grupo)
+```
+
+##### Atributos
+
+| NOME | TIPO | DESCRIÇÃO |
+|---|---|---|
+| **id** | _long_ | Identificador numérico do grupo. |
 
 ##### Retorno
 

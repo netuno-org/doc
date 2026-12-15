@@ -12,10 +12,10 @@ Resultado da pesquisa realizada à base de dados.
 
 ---
 
-#### <span style={{color: '#008000'}}>getFullTotal</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
+#### <span style={{color: '#008000'}}>getFullTotal</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
 ##### Retorno
 
-( _int_ )
+( _long_ )
 
 
 ---
@@ -24,10 +24,10 @@ Resultado da pesquisa realizada à base de dados.
 
 ---
 
-#### <span style={{color: '#008000'}}>getLength</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
+#### <span style={{color: '#008000'}}>getLength</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
 ##### Retorno
 
-( _int_ )
+( _long_ )
 
 
 ---
@@ -36,10 +36,10 @@ Resultado da pesquisa realizada à base de dados.
 
 ---
 
-#### <span style={{color: '#008000'}}>getOffset</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
+#### <span style={{color: '#008000'}}>getOffset</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
 ##### Retorno
 
-( _int_ )
+( _long_ )
 
 
 ---
@@ -60,10 +60,10 @@ Resultado da pesquisa realizada à base de dados.
 
 ---
 
-#### <span style={{color: '#008000'}}>getTotal</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
+#### <span style={{color: '#008000'}}>getTotal</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
 ##### Retorno
 
-( _int_ )
+( _long_ )
 
 
 ---
@@ -72,12 +72,12 @@ Resultado da pesquisa realizada à base de dados.
 
 ---
 
-#### <span style={{color: '#008000'}}>setFullTotal</span>(<span style={{color: '#FF8000'}}>fullTotal</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBSearchResult](/docs/library/objects/DBSearchResult)</span>
+#### <span style={{color: '#008000'}}>setFullTotal</span>(<span style={{color: '#FF8000'}}>fullTotal</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBSearchResult](/docs/library/objects/DBSearchResult)</span>
 ##### Atributos
 
 | NOME | TIPO | DESCRIÇÃO |
 |---|---|---|
-| **fullTotal** | _int_ |   |
+| **fullTotal** | _long_ |   |
 
 ##### Retorno
 
@@ -90,12 +90,12 @@ Resultado da pesquisa realizada à base de dados.
 
 ---
 
-#### <span style={{color: '#008000'}}>setLength</span>(<span style={{color: '#FF8000'}}>length</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBSearchResult](/docs/library/objects/DBSearchResult)</span>
+#### <span style={{color: '#008000'}}>setLength</span>(<span style={{color: '#FF8000'}}>length</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBSearchResult](/docs/library/objects/DBSearchResult)</span>
 ##### Atributos
 
 | NOME | TIPO | DESCRIÇÃO |
 |---|---|---|
-| **length** | _int_ |   |
+| **length** | _long_ |   |
 
 ##### Retorno
 
@@ -108,12 +108,12 @@ Resultado da pesquisa realizada à base de dados.
 
 ---
 
-#### <span style={{color: '#008000'}}>setOffset</span>(<span style={{color: '#FF8000'}}>offset</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBSearchResult](/docs/library/objects/DBSearchResult)</span>
+#### <span style={{color: '#008000'}}>setOffset</span>(<span style={{color: '#FF8000'}}>offset</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBSearchResult](/docs/library/objects/DBSearchResult)</span>
 ##### Atributos
 
 | NOME | TIPO | DESCRIÇÃO |
 |---|---|---|
-| **offset** | _int_ |   |
+| **offset** | _long_ |   |
 
 ##### Retorno
 
@@ -144,12 +144,12 @@ Resultado da pesquisa realizada à base de dados.
 
 ---
 
-#### <span style={{color: '#008000'}}>setTotal</span>(<span style={{color: '#FF8000'}}>total</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBSearchResult](/docs/library/objects/DBSearchResult)</span>
+#### <span style={{color: '#008000'}}>setTotal</span>(<span style={{color: '#FF8000'}}>total</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBSearchResult](/docs/library/objects/DBSearchResult)</span>
 ##### Atributos
 
 | NOME | TIPO | DESCRIÇÃO |
 |---|---|---|
-| **total** | _int_ |   |
+| **total** | _long_ |   |
 
 ##### Retorno
 
