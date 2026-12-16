@@ -14,7 +14,8 @@
   --ifm-color-primary-lighter: #7b7de5;
   --ifm-color-primary-lightest: #8c8de8;
   --ifm-font-size-base: 130%;
-  --ifm-code-font-size: 105%;
+  --ifm-code-font-size: 90%;
+  --ifm-blockquote-font-size: 110%;
   --ifm-h1-font-size: 3rem;
   --ifm-h2-font-size: 2.5rem;
   --ifm-h3-font-size: 2rem;
@@ -28,6 +29,14 @@
 
 .markdown > h3 {
   --ifm-h3-font-size: 2rem;
+}
+
+.markdown > h4 {
+  --ifm-h4-font-size: 1.5rem;
+}
+
+.markdown > h5 {
+  --ifm-h5-font-size: 1.25rem;
 }
 
 /* For readability concerns, you should choose a lighter palette in dark mode. */
