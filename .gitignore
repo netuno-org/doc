@@ -9,6 +9,7 @@
 .cache-loader
 
 .idea
+.openidea
 
 # Misc
 .DS_Store
