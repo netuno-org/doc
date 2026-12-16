@@ -1,7 +1,7 @@
 ---
-id: RelationshipLink
-title: RelationshipLink
-sidebar_label: RelationshipLink
+id: DBFormRelationshipLink
+title: DBFormRelationshipLink
+sidebar_label: DBFormRelationshipLink
 ---
 
 Definição da configuração do objeto RelationLink para configurar realcionamentos entre formularios.
@@ -75,7 +75,7 @@ Se possui ou não.
 
 ---
 
-#### <span style={{color: '#008000'}}>setAlias</span>(<span style={{color: '#FF8000'}}>alias</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[RelationshipLink](/docs/library/objects/RelationshipLink)</span>
+#### <span style={{color: '#008000'}}>setAlias</span>(<span style={{color: '#FF8000'}}>alias</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormRelationshipLink](/docs/library/objects/DBFormRelationshipLink)</span>
 ##### Atributos
 
 | NOME | TIPO | DESCRIÇÃO |
@@ -84,7 +84,7 @@ Se possui ou não.
 
 ##### Retorno
 
-( _[RelationshipLink](/docs/library/objects/RelationshipLink)_ )
+( _[DBFormRelationshipLink](/docs/library/objects/DBFormRelationshipLink)_ )
 
 
 ---
@@ -93,7 +93,7 @@ Se possui ou não.
 
 ---
 
-#### <span style={{color: '#008000'}}>setFormLink</span>(<span style={{color: '#FF8000'}}>formulario</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[RelationshipLink](/docs/library/objects/RelationshipLink)</span>
+#### <span style={{color: '#008000'}}>setFormLink</span>(<span style={{color: '#FF8000'}}>formulario</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormRelationshipLink](/docs/library/objects/DBFormRelationshipLink)</span>
 ##### Descrição
 
 Define o nome do formulario a ser relacionado.
@@ -106,7 +106,7 @@ Define o nome do formulario a ser relacionado.
 
 ##### Retorno
 
-( _[RelationshipLink](/docs/library/objects/RelationshipLink)_ )
+( _[DBFormRelationshipLink](/docs/library/objects/DBFormRelationshipLink)_ )
 
 Objeto RelationLink atual.
 
@@ -116,7 +116,7 @@ Objeto RelationLink atual.
 
 ---
 
-#### <span style={{color: '#008000'}}>setSubLinks</span>(<span style={{color: '#FF8000'}}>subRelacionamentos</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values) &#124; [DataSchema](/docs/library/objects/DataSchema) | java.util.Map</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[RelationshipLink](/docs/library/objects/RelationshipLink)</span>
+#### <span style={{color: '#008000'}}>setSubLinks</span>(<span style={{color: '#FF8000'}}>subRelacionamentos</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values) &#124; [DataSchema](/docs/library/objects/DataSchema) | java.util.Map</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormRelationshipLink](/docs/library/objects/DBFormRelationshipLink)</span>
 ##### Descrição
 
 Define os sub relacionamentos.
@@ -129,7 +129,7 @@ Define os sub relacionamentos.
 
 ##### Retorno
 
-( _[RelationshipLink](/docs/library/objects/RelationshipLink)_ )
+( _[DBFormRelationshipLink](/docs/library/objects/DBFormRelationshipLink)_ )
 
 Objeto RelationLink atual.
 

@@ -215,7 +215,7 @@ Código auxiliar do utilizador logado.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_user</span>.<span style={{color: '#008000'}}>create</span>(<span style={{color: '#FF8000'}}>dadosUtilizador</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
+#### <span style={{fontWeight: 'normal'}}>_user</span>.<span style={{color: '#008000'}}>create</span>(<span style={{color: '#FF8000'}}>dadosUtilizador</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
 ##### Descrição
 
 Cria o novo utilizador.
@@ -245,7 +245,7 @@ _user.create(
 
 ##### Retorno
 
-( _int_ )
+( _long_ )
 
 ID do utilizador que foi criado.
 
@@ -443,33 +443,6 @@ Dados do utilizador encontrado com o nome de utilizador.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_user</span>.<span style={{color: '#008000'}}>get</span>(<span style={{color: '#FF8000'}}>id</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>
-##### Descrição
-
-Obtém os dados de um utilizador a partir do ID (identificador numérico).
-
-##### Como Usar
-
-```javascript
-// Utilizador obtido a partir do ID.
-const utilizador = _user.get(1)
-_out.json(utilizador)
-```
-
-##### Atributos
-
-| NOME | TIPO | DESCRIÇÃO |
-|---|---|---|
-| **id** | _int_ | Identificador numérico do utilizador. |
-
-##### Retorno
-
-( _[Values](/docs/library/objects/Values)_ )
-
-Dados do utilizador encontrado.
-
----
-
 #### <span style={{fontWeight: 'normal'}}>_user</span>.<span style={{color: '#008000'}}>get</span>(<span style={{color: '#FF8000'}}>idOuUidOuUsername</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>
 ##### Descrição
 
@@ -488,6 +461,33 @@ _out.json(utilizador)
 | NOME | TIPO | DESCRIÇÃO |
 |---|---|---|
 | **idOuUidOuUsername** | _string_ | Tanto pode ser um ID, ou um UID, ou ainda o username. |
+
+##### Retorno
+
+( _[Values](/docs/library/objects/Values)_ )
+
+Dados do utilizador encontrado.
+
+---
+
+#### <span style={{fontWeight: 'normal'}}>_user</span>.<span style={{color: '#008000'}}>get</span>(<span style={{color: '#FF8000'}}>id</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>
+##### Descrição
+
+Obtém os dados de um utilizador a partir do ID (identificador numérico).
+
+##### Como Usar
+
+```javascript
+// Utilizador obtido a partir do ID.
+const utilizador = _user.get(1)
+_out.json(utilizador)
+```
+
+##### Atributos
+
+| NOME | TIPO | DESCRIÇÃO |
+|---|---|---|
+| **id** | _long_ | Identificador numérico do utilizador. |
 
 ##### Retorno
 

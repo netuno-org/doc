@@ -1,7 +1,7 @@
 ---
-id: Group
-title: Group
-sidebar_label: Group
+id: DBFormGroup
+title: DBFormGroup
+sidebar_label: DBFormGroup
 ---
 
 Definição do objeto Group para agrupamento de resultados com Query.
@@ -29,7 +29,7 @@ Columns.
 
 ---
 
-#### <span style={{color: '#008000'}}>setColumns</span>(<span style={{color: '#FF8000'}}>column</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.util.List&lt;string&gt;</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Group](/docs/library/objects/Group)</span>
+#### <span style={{color: '#008000'}}>setColumns</span>(<span style={{color: '#FF8000'}}>column</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>java.util.List&lt;string&gt;</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormGroup](/docs/library/objects/DBFormGroup)</span>
 ##### Description
 
 Defines the columns that will be used to perform the grouping.
@@ -42,7 +42,7 @@ Defines the columns that will be used to perform the grouping.
 
 ##### Return
 
-( _[Group](/docs/library/objects/Group)_ )
+( _[DBFormGroup](/docs/library/objects/DBFormGroup)_ )
 
 Current Group object.
 

@@ -20,10 +20,10 @@ if (_dataItem.isUpdate()) {
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_dataItem</span>.<span style={{color: '#008000'}}>getCounter</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
+#### <span style={{fontWeight: 'normal'}}>_dataItem</span>.<span style={{color: '#008000'}}>getCounter</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
 ##### Retorno
 
-( _int_ )
+( _long_ )
 
 
 ---
@@ -500,12 +500,12 @@ if (_dataItem.isUpdate()) {
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_dataItem</span>.<span style={{color: '#008000'}}>setCounter</span>(<span style={{color: '#FF8000'}}>counter</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DataItem](/docs/library/resources/dataItem)</span>
+#### <span style={{fontWeight: 'normal'}}>_dataItem</span>.<span style={{color: '#008000'}}>setCounter</span>(<span style={{color: '#FF8000'}}>counter</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DataItem](/docs/library/resources/dataItem)</span>
 ##### Atributos
 
 | NOME | TIPO | DESCRIÇÃO |
 |---|---|---|
-| **counter** | _int_ |   |
+| **counter** | _long_ |   |
 
 ##### Retorno
 

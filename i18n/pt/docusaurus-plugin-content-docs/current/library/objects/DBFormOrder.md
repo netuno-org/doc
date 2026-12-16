@@ -1,7 +1,7 @@
 ---
-id: Order
-title: Order
-sidebar_label: Order
+id: DBFormOrder
+title: DBFormOrder
+sidebar_label: DBFormOrder
 ---
 
 Definição do objeto Order para ordenação de resultados usando o Query.
@@ -46,7 +46,7 @@ Direção da ordenação.
 
 ---
 
-#### <span style={{color: '#008000'}}>setColumn</span>(<span style={{color: '#FF8000'}}>coluna</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Order](/docs/library/objects/Order)</span>
+#### <span style={{color: '#008000'}}>setColumn</span>(<span style={{color: '#FF8000'}}>column</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormOrder](/docs/library/objects/DBFormOrder)</span>
 ##### Descrição
 
 Define a coluna que será usada na ordenação.
@@ -55,11 +55,11 @@ Define a coluna que será usada na ordenação.
 
 | NOME | TIPO | DESCRIÇÃO |
 |---|---|---|
-| **coluna** | _string_ | Nome da coluna. |
+| **column** | _string_ | Nome da coluna. |
 
 ##### Retorno
 
-( _[Order](/docs/library/objects/Order)_ )
+( _[DBFormOrder](/docs/library/objects/DBFormOrder)_ )
 
 Objeto Order atual.
 
@@ -69,7 +69,7 @@ Objeto Order atual.
 
 ---
 
-#### <span style={{color: '#008000'}}>setOrder</span>(<span style={{color: '#FF8000'}}>ordenacao</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Order](/docs/library/objects/Order)</span>
+#### <span style={{color: '#008000'}}>setOrder</span>(<span style={{color: '#FF8000'}}>order</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormOrder](/docs/library/objects/DBFormOrder)</span>
 ##### Descrição
 
 Define a direção da ordenação.
@@ -78,11 +78,11 @@ Define a direção da ordenação.
 
 | NOME | TIPO | DESCRIÇÃO |
 |---|---|---|
-| **ordenacao** | _string_ | Direção da ordenação. |
+| **order** | _string_ | Direção da ordenação. |
 
 ##### Retorno
 
-( _[Order](/docs/library/objects/Order)_ )
+( _[DBFormOrder](/docs/library/objects/DBFormOrder)_ )
 
 Objeto Order atual.
 

@@ -79,7 +79,7 @@ const dbPeopleList = _db.form("people")
 
 ## Where Comparisons
 
-`_db.where` provides the [Where](/docs/library/objects/Where) object, which supports the following comparison operations:
+`_db.where` provides the [DBFormWhere](/docs/library/objects/DBFormWhere) object, which supports the following comparison operations:
 
 Comparisons with numeric and textual operators:
 

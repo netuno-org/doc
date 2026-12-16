@@ -79,7 +79,7 @@ const dbPeoples = _db.form("people")
 
 ## Comparações Where
 
-O `_db.where` fornece o objeto [Where](/docs/library/objects/Where) que suporta as seguintes operações de comparação:
+O `_db.where` fornece o objeto [DBFormWhere](/docs/library/objects/DBFormWhere) que suporta as seguintes operações de comparação:
 
 Comparações com os operadores numéricos e textuais:
 
@@ -270,5 +270,3 @@ _db.form('people')
 > `Importante`. O método `delete()` irá deletar todas as ocorrências da consulta, então atenção ao usar este.
 
 > Assim como os demais é possível combinar outros métodos como `order()` e `limit()` para melhorar os resultados.
-
-
