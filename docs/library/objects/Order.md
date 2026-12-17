@@ -1,7 +1,7 @@
 ---
-id: DBFormOrder
-title: DBFormOrder
-sidebar_label: DBFormOrder
+id: Order
+title: Order
+sidebar_label: Order
 ---
 
 Definição do objeto Order para ordenação de resultados usando o Query.
@@ -46,7 +46,7 @@ The sorting direction.
 
 ---
 
-#### <span style={{color: '#008000'}}>setColumn</span>(<span style={{color: '#FF8000'}}>column</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormOrder](/docs/library/objects/DBFormOrder)</span>
+#### <span style={{color: '#008000'}}>setColumn</span>(<span style={{color: '#FF8000'}}>column</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Order](/docs/library/objects/Order)</span>
 ##### Description
 
 Defines the column that will be used in sorting.
@@ -59,7 +59,7 @@ Defines the column that will be used in sorting.
 
 ##### Return
 
-( _[DBFormOrder](/docs/library/objects/DBFormOrder)_ )
+( _[Order](/docs/library/objects/Order)_ )
 
 Current Order object.
 
@@ -69,7 +69,7 @@ Current Order object.
 
 ---
 
-#### <span style={{color: '#008000'}}>setOrder</span>(<span style={{color: '#FF8000'}}>order</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBFormOrder](/docs/library/objects/DBFormOrder)</span>
+#### <span style={{color: '#008000'}}>setOrder</span>(<span style={{color: '#FF8000'}}>order</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Order](/docs/library/objects/Order)</span>
 ##### Description
 
 Defines the sorting direction.
@@ -82,7 +82,7 @@ Defines the sorting direction.
 
 ##### Return
 
-( _[DBFormOrder](/docs/library/objects/DBFormOrder)_ )
+( _[Order](/docs/library/objects/Order)_ )
 
 Current Order object.
 

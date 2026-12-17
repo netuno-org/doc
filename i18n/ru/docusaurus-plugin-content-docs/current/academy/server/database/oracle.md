@@ -4,25 +4,25 @@ title: Oracle
 sidebar_label: Oracle
 ---
 
-## Oracle Configuration in Docker
+## Настройка Oracle в Docker
 
-With Docker installed, you can run Oracle Database Free in a container. There are two ways to do it: with a single `docker run` command, or with a `docker-compose.yml` file.
+Если Docker установлен, можно запустить Oracle Database Free в контейнере. Есть два способа сделать это: с помощью одной команды `docker run` или с помощью файла `docker-compose.yml`.
 
-#### Option 1: Docker run
+#### Вариант 1: Docker run
 
-Run the following command to download the Oracle image and start the container:
+Выполните следующую команду, чтобы загрузить образ Oracle и запустить контейнер:
 
 ```shell
 docker run -d --name oracle-free -p 1521:1521 -e ORACLE_PWD=secret123 container-registry.oracle.com/database/free
 ```
 
-- `--name oracle-free` is the name of the container.
-- `-p 1521:1521` exposes Oracle's default port on your machine.
-- `-e ORACLE_PWD=secret123` sets the password of the `sys` administrator user.
+- `--name oracle-free` — это имя контейнера.
+- `-p 1521:1521` открывает стандартный порт Oracle на вашей машине.
+- `-e ORACLE_PWD=secret123` задаёт пароль администратора `sys`.
 
-#### Option 2: Docker Compose
+#### Вариант 2: Docker Compose
 
-Create a `docker-compose.yml` file with the following content:
+Создайте файл `docker-compose.yml` со следующим содержимым:
 
 ```yaml
 services:
@@ -41,99 +41,99 @@ volumes:
   oracle-data:
 ```
 
-The `oracle-data` volume keeps the database files, so your data is not lost when the container is removed.
+Том `oracle-data` хранит файлы базы данных, поэтому ваши данные не будут потеряны при удалении контейнера.
 
-Then start the container:
+Затем запустите контейнер:
 
 ```shell
 docker compose up -d
 ```
 
-#### Check that Oracle is ready
+#### Проверка готовности Oracle
 
-The first startup can take a few minutes. Follow the container logs:
+Первый запуск/инициализация может занять несколько минут. Отслеживайте логи контейнера:
 
 ```shell
 docker logs -f oracle-free
 ```
 
-When the message `DATABASE IS READY TO USE!` appears, Oracle is ready.
+Когда появится сообщение `DATABASE IS READY TO USE!`, Oracle готов.
 
-## Create a User for Netuno
+## Создание пользователя для Netuno
 
-Netuno needs its own database user to connect to Oracle. In Oracle, a user and its schema are the same thing, so the tables created by Netuno will belong to this user.
+Netuno нужен собственный пользователь в базе данных для подключения к Oracle. В Oracle пользователь и его схема — это одно и то же, поэтому таблицы, созданные Netuno, будут принадлежать этому пользователю.
 
-#### 1. Connect to the database as administrator
+#### 1. Подключение к базе данных как администратор
 
-Open SQL\*Plus inside the container, logged in as the `sys` user with the password defined in `ORACLE_PWD`:
+Откройте SQL\*Plus внутри контейнера, аутентифицировавшись как пользователь `sys` с паролем, заданным в `ORACLE_PWD`:
 
 ```shell
 docker exec -it oracle-free sqlplus sys/secret123@//localhost:1521/FREEPDB1 as sysdba
 ```
 
-- `oracle-free` is the name of the container.
-- `sys/secret123` is the administrator user and its password.
-- `//localhost:1521/FREEPDB1` connects to `FREEPDB1`, the pluggable database (PDB) that comes ready to use in Oracle Database Free.
-- `as sysdba` opens the session with administrator privileges.
+- `oracle-free` — это имя контейнера.
+- `sys/secret123` — администратор и его пароль.
+- `//localhost:1521/FREEPDB1` подключает к `FREEPDB1`, подключаемой базе данных (PDB), которая уже готова к использованию в Oracle Database Free.
+- `as sysdba` открывает сессию с привилегиями администратора.
 
-#### 2. Select the pluggable database
+#### 2. Выбор подключаемой базы данных
 
-Make sure the session is working inside `FREEPDB1`, so that the user is created there and not in the root container (`CDB$ROOT`):
+Убедитесь, что сессия работает внутри `FREEPDB1`, чтобы пользователь был создан там, а не в корневом контейнере (`CDB$ROOT`):
 
 ```sql
 ALTER SESSION SET CONTAINER = FREEPDB1;
 ```
 
-> Since the connection above already points to `FREEPDB1`, this command only confirms it, but it is required if you connected without specifying the PDB.
+> Поскольку подключение выше уже указывает на `FREEPDB1`, эта команда лишь подтверждает это, но она обязательна, если вы подключились без указания PDB.
 
-#### 3. Create the user
+#### 3. Создание пользователя
 
-Create the `netuno` user with its password and allow it to use space in the `users` tablespace, where its tables will be stored:
+Создайте пользователя `netuno` с паролем и разрешите ему использовать пространство в tablespace `users`, где будут храниться его таблицы:
 
 ```sql
 CREATE USER netuno IDENTIFIED BY "secret123" QUOTA UNLIMITED ON users;
 ```
 
-#### 4. Grant the permissions
+#### 4. Предоставление разрешений
 
-Give the user the permissions needed for Netuno to connect and manage its own structure:
+Дайте пользователю необходимые разрешения, чтобы Netuno мог подключаться и управлять собственной структурой:
 
 ```sql
 GRANT CREATE SESSION, CREATE TABLE, CREATE SEQUENCE, CREATE VIEW TO netuno;
 ```
 
-- `CREATE SESSION` allows the user to connect to the database.
-- `CREATE TABLE` allows the user to create tables.
-- `CREATE SEQUENCE` allows the user to create sequences, used to generate the IDs.
-- `CREATE VIEW` allows the user to create views.
+- `CREATE SESSION` позволяет пользователю подключаться к базе данных.
+- `CREATE TABLE` позволяет пользователю создавать таблицы.
+- `CREATE SEQUENCE` позволяет пользователю создавать последовательности, используемые для генерации ID.
+- `CREATE VIEW` позволяет пользователю создавать представления.
 
-#### 5. Exit SQL\*Plus
+#### 5. Выход из SQL\*Plus
 
 ```sql
 EXIT;
 ```
 
-The `netuno` user is now ready to be used in the Netuno application configuration.
+Пользователь `netuno` теперь готов к использованию в конфигурации приложения Netuno.
 
-## Create a new application
+## Создание нового приложения
 
-To create a new application in Netuno connected to Oracle, follow the normal steps for creating a new application in Netuno and choose the *oracle* database engine.
+Чтобы создать новое приложение в Netuno, подключённое к Oracle, выполните обычные шаги создания нового приложения в Netuno и выберите движок базы данных *oracle*.
 
-So follow the tutorial steps:
+Таким образом, следуйте шагам руководства:
 
-After choosing the Oracle database engine, you will be asked for the data to make the connection to the Oracle database.
+После выбора движка базы данных Oracle будут запрошены данные для подключения к базе данных Oracle.
 
-## Change the application configuration
+## Изменение конфигурации приложений
 
-For an application to work with Oracle and thus start using Oracle as the application's main database, change the environment settings in:
+Чтобы приложение могло работать с Oracle и использовать Oracle в качестве основной базы данных приложения, измените настройки окружения в:
 
 ```
-/web/app/YOUR_APP/config/_development.json
-/web/app/YOUR_APP/config/_production.json
-/web/app/YOUR_APP/config/_YOUR_ENVIRONMENT.json
+/web/app/ВАШЕ_ПРИЛОЖЕНИЕ/config/_development.json
+/web/app/ВАШЕ_ПРИЛОЖЕНИЕ/config/_production.json
+/web/app/ВАШЕ_ПРИЛОЖЕНИЕ/config/_ВАШЕ_ОКРУЖЕНИЕ.json
 ```
 
-The configuration should be done as follows:
+Конфигурация должна быть выполнена следующим образом:
 
 ```
     ...
@@ -151,4 +151,4 @@ The configuration should be done as follows:
     ...
 ```
 
-If you want to connect as an alternative rather than the main database, then change _"default"_ to the desired name for this connection.
+Если вы хотите подключиться как к альтернативной, а не основной базе данных, замените _"default"_ на желаемое имя для этого подключения.

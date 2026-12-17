@@ -6,7 +6,7 @@ sidebar_label: Oracle
 
 ## Oracle Configuration in Docker
 
-With Docker installed, you can run Oracle Database Free in a container. There are two ways to do it: with a single `docker run` command, or with a `docker-compose.yml` file.
+With Docker installed, you can run Oracle Database Free in a container. There are two ways to do this: with a single `docker run` command, or with a `docker-compose.yml` file.
 
 #### Option 1: Docker run
 
@@ -16,9 +16,9 @@ Run the following command to download the Oracle image and start the container:
 docker run -d --name oracle-free -p 1521:1521 -e ORACLE_PWD=secret123 container-registry.oracle.com/database/free
 ```
 
-- `--name oracle-free` is the name of the container.
+- `--name oracle-free` is the container name.
 - `-p 1521:1521` exposes Oracle's default port on your machine.
-- `-e ORACLE_PWD=secret123` sets the password of the `sys` administrator user.
+- `-e ORACLE_PWD=secret123` sets the password for the `sys` administrator user.
 
 #### Option 2: Docker Compose
 
@@ -41,7 +41,7 @@ volumes:
   oracle-data:
 ```
 
-The `oracle-data` volume keeps the database files, so your data is not lost when the container is removed.
+The `oracle-data` volume stores the database files, so your data is not lost when the container is removed.
 
 Then start the container:
 
@@ -49,9 +49,9 @@ Then start the container:
 docker compose up -d
 ```
 
-#### Check that Oracle is ready
+#### Check if Oracle is ready
 
-The first startup can take a few minutes. Follow the container logs:
+The first startup may take a few minutes. Follow the container logs:
 
 ```shell
 docker logs -f oracle-free
@@ -65,13 +65,13 @@ Netuno needs its own database user to connect to Oracle. In Oracle, a user and i
 
 #### 1. Connect to the database as administrator
 
-Open SQL\*Plus inside the container, logged in as the `sys` user with the password defined in `ORACLE_PWD`:
+Open SQL\*Plus inside the container, authenticated with the `sys` user and the password set in `ORACLE_PWD`:
 
 ```shell
 docker exec -it oracle-free sqlplus sys/secret123@//localhost:1521/FREEPDB1 as sysdba
 ```
 
-- `oracle-free` is the name of the container.
+- `oracle-free` is the container name.
 - `sys/secret123` is the administrator user and its password.
 - `//localhost:1521/FREEPDB1` connects to `FREEPDB1`, the pluggable database (PDB) that comes ready to use in Oracle Database Free.
 - `as sysdba` opens the session with administrator privileges.
@@ -94,7 +94,7 @@ Create the `netuno` user with its password and allow it to use space in the `use
 CREATE USER netuno IDENTIFIED BY "secret123" QUOTA UNLIMITED ON users;
 ```
 
-#### 4. Grant the permissions
+#### 4. Grant permissions
 
 Give the user the permissions needed for Netuno to connect and manage its own structure:
 
@@ -104,7 +104,7 @@ GRANT CREATE SESSION, CREATE TABLE, CREATE SEQUENCE, CREATE VIEW TO netuno;
 
 - `CREATE SESSION` allows the user to connect to the database.
 - `CREATE TABLE` allows the user to create tables.
-- `CREATE SEQUENCE` allows the user to create sequences, used to generate the IDs.
+- `CREATE SEQUENCE` allows the user to create sequences, used to generate IDs.
 - `CREATE VIEW` allows the user to create views.
 
 #### 5. Exit SQL\*Plus
@@ -119,13 +119,13 @@ The `netuno` user is now ready to be used in the Netuno application configuratio
 
 To create a new application in Netuno connected to Oracle, follow the normal steps for creating a new application in Netuno and choose the *oracle* database engine.
 
-So follow the tutorial steps:
+Then follow the tutorial steps:
 
-After choosing the Oracle database engine, you will be asked for the data to make the connection to the Oracle database.
+After choosing the Oracle database engine, you will be prompted for the details needed to connect to the Oracle database.
 
-## Change the application configuration
+## Change application configuration
 
-For an application to work with Oracle and thus start using Oracle as the application's main database, change the environment settings in:
+For an application to work with Oracle and thus use Oracle as its main database, change the environment settings in:
 
 ```
 /web/app/YOUR_APP/config/_development.json
@@ -133,7 +133,7 @@ For an application to work with Oracle and thus start using Oracle as the applic
 /web/app/YOUR_APP/config/_YOUR_ENVIRONMENT.json
 ```
 
-The configuration should be done as follows:
+The configuration should be made as follows:
 
 ```
     ...
@@ -151,4 +151,4 @@ The configuration should be done as follows:
     ...
 ```
 
-If you want to connect as an alternative rather than the main database, then change _"default"_ to the desired name for this connection.
+If you want to connect as an alternative database rather than the main one, then change _"default"_ to the desired name for this connection.

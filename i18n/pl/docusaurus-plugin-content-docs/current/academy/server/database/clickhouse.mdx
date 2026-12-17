@@ -1,0 +1,605 @@
+---
+id: clickhouse
+title: ClickHouse
+sidebar_label: ClickHouse
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+## Wprowadzenie
+
+ClickHouse to otwartoźródłowa kolumnowa baza danych OLAP (analityczne przetwarzanie online), charakteryzująca się
+bardzo szybkim czasem wykonywania zapytań na dużych wolumenach danych. Nie jest natomiast zalecana do transakcji
+i częstych aktualizacji, przez co nie nadaje się do tradycyjnych scenariuszy OLTP (transakcyjne przetwarzanie online).
+
+Główne zalety to:
+
+1. **Bardzo wysoka wydajność zapytań analitycznych:** Przechowywanie kolumnowe, wykonanie wektorowe i
+  rzadkie indeksowanie pozwalają osiągnąć prędkość od 10 do 100 razy większą niż w bazach danych zorientowanych
+  wierszowo podczas agregacji miliardów wierszy danych (takich jak GROUP BY lub funkcje okna).
+2. **Wysoki stopień kompresji i zmniejszenie zajętości dysku:** Przechowywanie kolumnowe naturalnie nadaje się do
+  kompresji, a w połączeniu z wyspecjalizowanymi kodekami (takimi jak LZ4, ZSTD, DoubleDelta) drastycznie zmniejsza
+  zużycie miejsca na dysku oraz ogranicza nakład na odczyt i zapis.
+3. **Bardzo szybkie wprowadzanie danych:** Obsługuje zapis wsadowy milionów wierszy danych na sekundę, a dane są
+  dostępne do zapytań natychmiast po wprowadzeniu, co jest idealne dla scenariuszy czasu rzeczywistego, takich jak
+  logi i monitorowanie.
+4. **Dobra skalowalność pozioma:** Dzięki mechanizmowi fragmentacji (Sharding) i replikacji (Replication) można
+  skalować poziomo do setek węzłów, obsługując wolumeny danych na poziomie petabajtów.
+
+## Instalacja w środowisku deweloperskim
+
+Aby zainstalować ClickHouse w systemie Linux lub macOS, wykonaj:
+
+```bash
+curl https://clickhouse.com/ | sh
+```
+
+Plik wykonywalny `clickhousectl` i jego skrót `chctl` znajdują się w `~/.local/bin`, więc jeśli katalogu jeszcze
+nie ma, należy dodać go do zmiennej terminala `PATH`:
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+### Lokalny serwer
+
+Aby uruchomić serwer, wykonaj polecenie w katalogu głównym użytkownika `~`:
+
+```bash
+chctl local server start --tcp-port 9900
+```
+
+> Ponieważ Netuno i ClickHouse domyślnie używają portu `9000`, w przypadku ClickHouse zmiana na na przykład port
+> `9900` jest mniej istotna, ponieważ do połączenia używamy jego domyślnego portu HTTP `8123`.
+
+Musimy skonfigurować usługę Keeper do automatycznego przyrostowego generowania identyfikatorów.
+
+Utwórz plik `~/.clickhouse/configs/main.yaml` o następującej zawartości:
+
+```yaml
+storage_configuration:
+  disks:
+    backups:
+      type: local
+      path: ../../../backups/
+backups:
+  allowed_disk: backups
+  allowed_path: ../../../backups/
+
+keeper_server:
+  tcp_port: 9181
+  server_id: 1
+  heart_beat_interval_ms: 0
+  election_timeout_lower_bound_ms: 0
+  election_timeout_upper_bound_ms: 0
+  raft_configuration:
+    server:
+      id: 1
+      hostname: localhost
+      port: 9234
+  feature_flags:
+    filtered_list: 1
+    multi_read: 1
+    check_not_exists: 1
+    create_if_not_exists: 1
+    remove_recursive: 1
+keeper:
+  node:
+    host: 127.0.0.1
+    port: 9181
+```
+
+Zwróć uwagę, że w powyższej konfiguracji ścieżka kopii zapasowych wskazuje na `../../../backups`, co jest
+względne wobec domyślnego katalogu serwera w `~/.clickhouse/servers/default/data`, dlatego musimy utworzyć
+końcowy katalog kopii zapasowych w:
+
+- `mkdir ~/.clickhouse/backups`
+
+Zatrzymaj serwer poleceniem:
+
+```bash
+chctl local server stop
+```
+
+> Wszystkie polecenia terminalowe ClickHouse należy wykonywać w katalogu głównym użytkownika `~`, ponieważ
+> tam znajduje się katalog `.clickhouse`.
+
+Teraz uruchom serwer, wskazując, że ma używać konfiguracji `main`, która zawiera powyższą parametryzację kopii
+zapasowych i Keeper:
+
+```bash
+chctl local server start --tcp-port 9900 --config main
+```
+
+Sprawdź, czy serwer działa, poleceniem:
+
+```bash
+chctl local server list
+```
+
+### Korzystanie z klienta
+
+Aby połączyć się i użyć lokalnego klienta:
+
+```bash
+chctl local client
+```
+
+### Tworzenie skrótów
+
+Aby ułatwić lokalne użytkowanie, możemy utworzyć skróty w `~/.zshrc` lub `~/.bashrc`, na przykład:
+
+```bash
+alias ch-uruchom='PWD=`pwd` cd ~ && chctl local server start --tcp-port 9900 --config main && cd $PWD'
+alias ch-zatrzymaj='PWD=`pwd` cd ~ && chctl local server stop && cd $PWD'
+alias ch-lista='PWD=`pwd` cd ~ && chctl local server list && cd $PWD'
+alias ch-klient='PWD=`pwd` cd ~ && chctl local client && cd $PWD'
+```
+
+Dzięki temu możemy bezpośrednio w terminalu uruchamiać skróty poleceń: `ch-uruchom`, `ch-zatrzymaj`, `ch-lista` i
+`ch-klient`.
+
+## Instalacja produkcyjna
+
+### Debian/Ubuntu
+
+Skonfiguruj repozytorium udostępniające pliki binarne instalacyjne:
+
+```bash
+sudo apt-get install -y apt-transport-https ca-certificates curl gnupg
+curl -fsSL 'https://packages.clickhouse.com/rpm/lts/repodata/repomd.xml.key' | sudo gpg --dearmor -o /usr/share/keyrings/clickhouse-keyring.gpg
+ARCH=$(dpkg --print-architecture)
+echo "deb [signed-by=/usr/share/keyrings/clickhouse-keyring.gpg arch=${ARCH}] https://packages.clickhouse.com/deb stable main" | sudo tee /etc/apt/sources.list.d/clickhouse.list
+sudo apt-get update
+```
+
+Zainstaluj serwer, klienta i Keeper:
+
+```bash
+sudo apt-get install -y clickhouse-server clickhouse-client
+```
+
+Włącz usługi, aby uruchamiały się automatycznie przy starcie systemu:
+
+```bash
+sudo systemctl enable clickhouse-server
+sudo systemctl enable clickhouse-keeper
+```
+
+Uruchom usługi:
+
+```bash
+sudo systemctl start clickhouse-server
+sudo systemctl start clickhouse-keeper
+```
+
+### Redhat/CentOS
+
+Skonfiguruj repozytorium udostępniające pliki binarne instalacyjne:
+
+<Tabs>
+  <TabItem value="yum" label="Yum" default>
+```bash
+sudo yum install -y yum-utils
+sudo yum-config-manager --add-repo https://packages.clickhouse.com/rpm/clickhouse.repo
+```
+  </TabItem>
+  <TabItem value="zypper" label="Zypper" default>
+```bash
+sudo zypper addrepo -r https://packages.clickhouse.com/rpm/clickhouse.repo -g
+sudo zypper --gpg-auto-import-keys refresh clickhouse-stable
+```
+  </TabItem>
+</Tabs>
+
+Zainstaluj serwer, klienta i Keeper:
+
+<Tabs>
+  <TabItem value="yum" label="Yum" default>
+```bash
+sudo yum install -y clickhouse-server clickhouse-client
+```
+  </TabItem>
+  <TabItem value="zypper" label="Zypper" default>
+```bash
+sudo zypper install -y clickhouse-server clickhouse-client
+```
+  </TabItem>
+</Tabs>
+
+Włącz usługi, aby uruchamiały się automatycznie przy starcie systemu:
+
+```bash
+sudo systemctl enable clickhouse-server
+sudo systemctl enable clickhouse-keeper
+```
+
+Uruchom usługi:
+
+```bash
+sudo systemctl start clickhouse-server
+sudo systemctl start clickhouse-keeper
+```
+
+### Konfiguracja serwera
+
+Netuno i ClickHouse domyślnie używają tego samego portu `9000`, więc jeśli oba są zainstalowane w tym samym
+systemie, trzeba zmienić port w jednym z nich; port `9000` w ClickHouse jest mniej istotny, ponieważ do połączenia
+używany jest jego port HTTP `8123`.
+
+Utwórz plik konfiguracyjny portu serwera ClickHouse:
+
+```yaml title="/etc/clickhouse-server/config.d/network.yaml"
+tcp_port: 9900
+```
+
+Keeper służy do zarządzania przyrostowym generowaniem identyfikatorów; ta usługa jest instalowana razem z serwerem,
+a jej konfiguracja znajduje się w:
+
+```bash
+cat /etc/clickhouse-keeper/keeper_config.xml
+```
+
+Jednak serwer nie wie, że Keeper jest aktywny lokalnie i nie jest używany, w związku z czym nie będzie możliwe
+automatyczne zwiększanie identyfikatorów.
+
+> Aby to rozwiązać, musimy wskazać serwerowi ClickHouse, że powinien używać lokalnego Keeper.
+
+Utwórz plik konfiguracyjny Keeper, który wskazuje, że ma integrować się z lokalną usługą w celu zarządzania seriami
+identyfikatorów:
+
+```yaml title="/etc/clickhouse-server/config.d/keeper.yaml"
+keeper:
+  node:
+    host: 127.0.0.1
+    port: 9181
+```
+
+Utwórz także konfigurację kopii zapasowych, która będzie przydatna do tworzenia i odtwarzania kopii zapasowych baz
+danych:
+
+```yaml title="/etc/clickhouse-server/config.d/backup_disk.yaml"
+clickhouse:
+  storage_configuration:
+    disks:
+      backups:
+        type: local
+        path: /backups/clickhouse/
+  backups:
+    allowed_disk: backups
+    allowed_path: /backups/clickhouse/
+```
+
+Utwórz katalog kopii zapasowych i nadaj uprawnienia użytkownikowi serwera `clickhouse`:
+
+```bash
+mkdir -p /backups/clickhouse
+chown clickhouse /backups/clickhouse
+```
+
+Uruchom ponownie serwer:
+
+```bash
+sudo systemctl restart clickhouse-server
+```
+
+### Korzystanie z klienta
+
+Aby użyć i połączyć klienta na alternatywnym porcie oraz z hasłem ustawionym podczas instalacji:
+
+```bash
+clickhouse-client --password --port 9900
+```
+
+> Jeśli nie zostało ustawione żadne hasło, po prostu usuń `--password`
+
+## Tworzenie użytkownika
+
+Za pomocą klienta ClickHouse utwórz dedykowanego użytkownika:
+
+```sql
+CREATE USER IF NOT EXISTS uzytkownik_aplikacji
+    IDENTIFIED WITH sha256_password BY '$haslo' HOST ANY;
+```
+
+> Zmień nazwę użytkownika i hasło na takie, które mają największy sens w Twoim przypadku.
+
+Ponieważ Netuno zarządza całym schematem danych w ClickHouse, trzeba nadać użytkownikowi różne szczegółowe
+uprawnienia:
+
+```sql
+GRANT TABLE ENGINE ON MergeTree TO uzytkownik_aplikacji;
+GRANT SELECT ON INFORMATION_SCHEMA.tables TO uzytkownik_aplikacji;
+GRANT SELECT ON INFORMATION_SCHEMA.columns TO uzytkownik_aplikacji;
+GRANT SELECT ON INFORMATION_SCHEMA.indexes TO uzytkownik_aplikacji;
+GRANT SELECT ON system.parts TO uzytkownik_aplikacji;
+GRANT SELECT ON system.zookeeper TO uzytkownik_aplikacji;
+```
+
+## Tworzenie bazy danych
+
+Za pomocą klienta ClickHouse utwórz bazę danych:
+
+```sql
+CREATE DATABASE IF NOT EXISTS baza_aplikacji;
+```
+
+> Zmień nazwę bazy danych na taką, która ma największy sens w Twoim przypadku.
+
+I nadaj użytkownikowi uprawnienie do zarządzania bazą danych:
+
+```sql
+GRANT ALL ON baza_aplikacji.* TO uzytkownik_aplikacji WITH GRANT OPTION;
+```
+
+## Konfiguracja w aplikacji
+
+Netuno obsługuje używanie ClickHouse jako głównej bazy danych.
+
+Aby używać ClickHouse, należy określić silnik bazy danych w konfiguracji aplikacji, parametr `engine`, jako
+`clickhouse` lub tylko `ch`.
+
+Zobacz przykład konfiguracji ClickHouse w aplikacji:
+
+```json title="config/_SRODOWISKO.json"
+  ...
+  "db": {
+    "default":  {
+      "engine": "ch",
+      "host": "localhost",
+      "port": "8123",
+      "name": "baza_aplikacji",
+      "username": "uzytkownik_aplikacji",
+      "password": "$haslo"
+    }
+  },
+  ...
+```
+
+Alternatywnie można skonfigurować za pomocą URL JDBC w następujący sposób:
+
+```json title="config/_SRODOWISKO.json"
+  ...
+  "db": {
+    "default":  {
+      "engine": "ch",
+      "url": "jdbc:clickhouse:http://localhost:8123",
+      "name": "baza_aplikacji",
+      "username": "uzytkownik_aplikacji",
+      "password": "$haslo"
+    }
+  },
+  ...
+```
+
+## Kopia zapasowa
+
+Aby wykonać kopię zapasową, zobacz ten przykład:
+
+```sql
+BACKUP DATABASE baza_aplikacji
+TO Disk('backups', concat('baza_aplikacji_', formatDateTime(now(), '%Y%m%d'), '.zip'));
+```
+
+Plik ZIP kopii zapasowej zostanie wygenerowany w konfiguracji dysku oznaczonej jako `backups`.
+
+> Pamiętaj, że w konfiguracji lokalnego serwera deweloperskiego katalog został ustawiony na `~/.clickhouse/backups`,
+> natomiast na serwerze produkcyjnym skonfigurowano `/backups/clickhouse`.
+>
+> Dlatego wygenerowany plik ZIP kopii zapasowej będzie można znaleźć w odpowiednim katalogu.
+
+Można też tworzyć kopie zapasowe poszczególnych tabel, zobacz przykład:
+
+```sql
+BACKUP TABLE baza_aplikacji.moja_tabela
+TO Disk('backups', 'baza_aplikacji_moja_tabela.zip');
+```
+
+### Pliki z hasłem
+
+Aby wygenerować pliki kopii zapasowych zabezpieczone hasłem, można dodać następujące ustawienie:
+
+```sql
+... SETTINGS password='...Twoje_Haslo_Tutaj...'
+```
+
+Zobacz pełny przykład:
+
+<Tabs>
+    <TabItem value="database" label="Pełna baza danych" default>
+```sql
+BACKUP DATABASE baza_aplikacji
+TO Disk('backups', concat('baza_aplikacji_', formatDateTime(now(), '%Y%m%d'), '.zip'))
+SETTINGS password='...Twoje_Haslo_Tutaj...';
+```
+    </TabItem>
+    <TabItem value="table" label="Tylko jedna tabela" default>
+```sql
+BACKUP TABLE baza_aplikacji.moja_tabela
+TO Disk('backups', 'baza_aplikacji_moja_tabela.zip')
+SETTINGS password='...Twoje_Haslo_Tutaj...';
+```
+    </TabItem>
+</Tabs>
+
+### Skrypt automatyzacji
+
+Przykład skryptu SHELL do automatyzacji codziennych kopii zapasowych:
+
+```bash title="/etc/cron.daily/ch-backup.sh"
+#!/bin/sh
+HASLO_BAZY=fkwR2Vdyg4BA7dnr
+PORT_BAZY=9900
+DATA_KOPII=$(date +%Y%m%d)
+clickhouse-client --password "${HASLO_BAZY}" --port ${PORT_BAZY} \
+  --query "SELECT name FROM system.databases WHERE LOWER(name) NOT IN ('system', 'default', 'information_schema')" \
+| while read NAZWA_BAZY
+do
+  echo "${NAZWA_BAZY}: rozpoczynanie kopii zapasowej..."
+  clickhouse-client --password "${HASLO_BAZY}" --port ${PORT_BAZY} \
+    --query "BACKUP DATABASE ${NAZWA_BAZY} TO Disk('backups', '${NAZWA_BAZY}_${DATA_KOPII}.zip')"
+  echo "  >> zakończono."
+done
+find /backups/clickhouse -mtime +20 -delete
+```
+
+> W ostatniej linii wykonywane jest automatyczne usuwanie kopii zapasowych starszych niż 20 dni.
+
+## Odtwarzanie
+
+Aby odtworzyć bazę danych, utwórz najpierw normalnie nową pustą bazę danych, a następnie wykonaj polecenie podobne
+do tego przykładu:
+
+```sql
+RESTORE DATABASE baza_aplikacji
+FROM Disk('backups', 'baza_aplikacji.zip');
+```
+
+Plik ZIP kopii zapasowej musi znajdować się w katalogu powiązanym z dyskiem zdefiniowanym w konfiguracji i
+oznaczonym jako `backups`.
+
+> Pamiętaj, że w konfiguracji lokalnego serwera deweloperskiego katalog został ustawiony na `~/.clickhouse/backups`,
+> natomiast na serwerze produkcyjnym skonfigurowano `/backups/clickhouse`.
+>
+> Dlatego właśnie w tym odpowiednim katalogu polecenie będzie szukać pliku ZIP kopii zapasowej.
+
+Można też odtworzyć kopię zapasową poszczególnych tabel, zobacz przykład:
+
+```sql
+RESTORE TABLE baza_aplikacji.moja_tabela
+FROM Disk('backups', 'baza_aplikacji_moja_tabela.zip');
+```
+
+### Pliki z hasłem
+
+Aby odtworzyć pliki kopii zapasowych zabezpieczone hasłem, można dodać następujące ustawienie:
+
+```sql
+... SETTINGS password='...Twoje_Haslo_Tutaj...';
+```
+
+Zobacz pełny przykład:
+
+<Tabs>
+    <TabItem value="database" label="Pełna baza danych" default>
+```sql
+RESTORE DATABASE baza_aplikacji
+FROM Disk('backups', 'baza_aplikacji.zip')
+SETTINGS password='...Twoje_Haslo_Tutaj...';
+```
+    </TabItem>
+    <TabItem value="table" label="Tylko jedna tabela" default>
+```sql
+RESTORE TABLE baza_aplikacji.moja_tabela
+FROM Disk('backups', 'baza_aplikacji_moja_tabela.zip')
+SETTINGS password='...Twoje_Haslo_Tutaj...';
+```
+    </TabItem>
+</Tabs>
+
+## Keeper/Zookeeper
+
+Ponieważ Netuno musi obowiązkowo generować identyfikatory za pomocą funkcji `generateSerialID`, w której seria jest
+rejestrowana w Keeper, aby zarządzać liczeniem numerycznych i unikalnych identyfikatorów.
+
+> W kopiach zapasowych pomijamy tworzenie kopii Keeper, ponieważ jest to zbyt skomplikowane!
+
+Alternatywnie Netuno implementuje mechanizm, który sprawdza brak serii w Keeper przy inicjalizacji aplikacji,
+podczas wykonywania Setup danych. W przypadku braku serii tworzona jest automatycznie nowa seria z wartością
+początkową na podstawie największego istniejącego ID w tabeli.
+
+> Dlatego nie trzeba się martwić o Keeper.
+
+Serie są tworzone według następującego wzorca nazewnictwa:
+
+- `nazwa_bazy_danych.nazwa_tabeli.id`
+
+Funkcja `generateSerialID` będzie używana w SQL w następujący sposób:
+
+- `generateSerialID('nazwa_bazy_danych.nazwa_tabeli.id')`
+
+> Kropki są konwertowane w Keeper na `%2E` z powodu kodowania URL.
+
+Wtedy w Keeper seria byłaby przechowywana pod następującą przykładową ścieżką:
+
+- `/clickhouse/series/nazwa_bazy_danych%2Enazwa_tabeli%2Eid`
+
+Jednakże gdy formularz zostanie usunięty w Netuno, seria odpowiadająca jego ID w Keeper nie zostanie usunięta,
+ponieważ ClickHouse pozwala tylko tworzyć i używać serie bezpośrednio, ale nie pozwala ich usuwać za pomocą SQL.
+
+Aby usunąć nieużywane serie, trzeba to zrobić ręcznie bezpośrednio w Keeper; zostanie to wyjaśnione poniżej.
+
+### Łączenie z Keeper
+
+Do połączenia z serwerem Keeper używany jest klient dostarczany przez ClickHouse.
+
+##### Lokalny rozwój
+
+W lokalnym środowisku deweloperskim używamy pliku binarnego wygenerowanego poleceniem:
+
+```bash
+curl https://clickhouse.com/ | CLICKHOUSE_ONLY=1 sh
+```
+
+I łączymy się poleceniem:
+
+```bash
+./clickhouse keeper-client -h localhost -p 9181
+```
+
+##### Produkcja
+
+Na serwerze produkcyjnym używamy następującego polecenia:
+
+```bash
+clickhouse-keeper-client -h localhost -p 9181
+```
+
+### Listowanie serii
+
+Wyświetl wszystkie istniejące serie:
+
+```
+ls '/clickhouse/series/'
+```
+
+### Sprawdzanie wartości serii
+
+Można sprawdzić aktualną wartość serii:
+
+```
+get '/clickhouse/series/baza_aplikacji%2Emoja_tabela%2Eid'
+```
+
+### Usuwanie nieużywanych serii
+
+Aby usunąć konkretną serię, dostosuj następujące przykładowe polecenie:
+
+```
+rmr '/clickhouse/series/baza_aplikacji%2Emoja_tabela%2Eid'
+```
+
+## Podsumowanie
+
+Podsumowując, ClickHouse to potężny serwer do analizy danych na dużą skalę. Nie zastępuje w pełni transakcyjnego
+serwera bazy danych.
+
+ClickHouse ma następujące ograniczenia:
+
+1. **Słabe wsparcie transakcji (to nie jest baza danych OLTP):** Nie obsługuje pełnych transakcji ACID ani nie
+  nadaje się do częstych operacji aktualizacji lub usuwania pojedynczych wierszy, a także nie jest odpowiedni do
+  masowych operacji zamówień i płatności.
+2. **Słaba wydajność zapytań punktowych:** Z powodu użycia rzadkiego indeksu nie jest tak wydajny jak tradycyjne
+  bazy danych przy wyszukiwaniu jednego wiersza po kluczu głównym (zapytanie punktowe) i ma większe opóźnienie.
+3. **Koszt nauki, obsługi i utrzymania:** Dostosowywanie ustawień, takich jak użycie pamięci, oraz modelu danych,
+  takich jak klucze sortowania i indeksy pomijania, wymaga praktycznej wiedzy, a wdrożenie klastra i zarządzanie
+  ZooKeeper/Keeper również wiążą się ze złożonością.
+
+Odpowiednim scenariuszem do użycia ClickHouse jest analiza logów/zdarzeń, analiza zachowania użytkowników, panele
+monitorowania w czasie rzeczywistym, hurtownia danych OLAP.
+
+Jeśli Twoim głównym celem jest „zapisywać raz, wielokrotnie odpytywać i agregować” w przypadku masywnych danych i
+uzyskiwać wyniki zapytań w sekundach lub nawet milisekundach, ClickHouse będzie doskonałym wyborem. Ale jeśli
+potrzebujesz „często zapisywać i modyfikować” z gwarancją transakcji, powinieneś nadal używać tradycyjnych
+relacyjnych baz danych (takich jak PostgreSQL lub MariaDB).
