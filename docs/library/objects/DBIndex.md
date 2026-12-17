@@ -1,17 +1,17 @@
 ---
-id: Table
-title: Table
-sidebar_label: Table
+id: DBIndex
+title: DBIndex
+sidebar_label: DBIndex
 ---
 
-Realiza a manipulação de tabelas em base de dados.
+Realiza a manipulação de indexes em base de dados.
 
 ```javascript
-if (_db.checkExists().table("clients")) {
-    _db.table().rename(
-        "clients", // Nome Antigo
-        "client" // Novo Nome
-    );
+if (!_db.checkExists().index("client", "name")) {
+    _db.index().create(
+        "client", // Nome da Tabela
+        "name" // Nome da Coluna
+    ); // O index client_name_idx será criado criado.
 }
 ```
 
@@ -39,7 +39,7 @@ if (_db.checkExists().table("clients")) {
 
 ---
 
-#### <span style={{color: '#008000'}}>columnDataType</span>(<span style={{color: '#FF8000'}}>data</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>org.netuno.tritao.com.ComponentData</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
+#### <span style={{color: '#008000'}}>columnDataType</span>(<span style={{color: '#FF8000'}}>data</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>org.netuno.tritao.com.ComponentData</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
 ##### Attributes
 
 | NAME | TYPE | DESCRIPTION |
@@ -48,7 +48,7 @@ if (_db.checkExists().table("clients")) {
 
 ##### Return
 
-( _[Column](/docs/library/objects/Column)_ )
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
 
 
 ---
@@ -76,35 +76,17 @@ if (_db.checkExists().table("clients")) {
 
 ---
 
-#### <span style={{color: '#008000'}}>create</span>(<span style={{color: '#FF8000'}}>name</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>columns</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)[]</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Table](/docs/library/objects/Table)</span>
+#### <span style={{color: '#008000'}}>create</span>(<span style={{color: '#FF8000'}}>table</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>column</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBIndex](/docs/library/objects/DBIndex)</span>
 ##### Attributes
 
 | NAME | TYPE | DESCRIPTION |
 |---|---|---|
-| **name** | _string_ |   |
-| **columns** | _[Column](/docs/library/objects/Column)[]_ |   |
+| **table** | _string_ |   |
+| **column** | _string_ |   |
 
 ##### Return
 
-( _[Table](/docs/library/objects/Table)_ )
-
-
----
-
-## drop
-
----
-
-#### <span style={{color: '#008000'}}>drop</span>(<span style={{color: '#FF8000'}}>name</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Table](/docs/library/objects/Table)</span>
-##### Attributes
-
-| NAME | TYPE | DESCRIPTION |
-|---|---|---|
-| **name** | _string_ |   |
-
-##### Return
-
-( _[Table](/docs/library/objects/Table)_ )
+( _[DBIndex](/docs/library/objects/DBIndex)_ )
 
 
 ---
@@ -441,56 +423,6 @@ if (_db.checkExists().table("clients")) {
 ##### Return
 
 ( _boolean_ )
-
-
----
-
-## newColumn
-
----
-
-#### <span style={{color: '#008000'}}>newColumn</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
-##### Return
-
-( _[Column](/docs/library/objects/Column)_ )
-
-
----
-
-## rename
-
----
-
-#### <span style={{color: '#008000'}}>rename</span>(<span style={{color: '#FF8000'}}>oldName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>newName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Table](/docs/library/objects/Table)</span>
-##### Attributes
-
-| NAME | TYPE | DESCRIPTION |
-|---|---|---|
-| **oldName** | _string_ |   |
-| **newName** | _string_ |   |
-
-##### Return
-
-( _[Table](/docs/library/objects/Table)_ )
-
-
----
-
-## renameIfExists
-
----
-
-#### <span style={{color: '#008000'}}>renameIfExists</span>(<span style={{color: '#FF8000'}}>oldName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>newName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Table](/docs/library/objects/Table)</span>
-##### Attributes
-
-| NAME | TYPE | DESCRIPTION |
-|---|---|---|
-| **oldName** | _string_ |   |
-| **newName** | _string_ |   |
-
-##### Return
-
-( _[Table](/docs/library/objects/Table)_ )
 
 
 ---

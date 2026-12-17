@@ -1,17 +1,18 @@
 ---
-id: Sequence
-title: Sequence
-sidebar_label: Sequence
+id: DBCheckExists
+title: DBCheckExists
+sidebar_label: DBCheckExists
 ---
 
-Realiza a manipulação de sequências em base de dados.
+Verifica se sequências, tabelas, colunas e indexes existem na base de dados.
 
 ```javascript
-if (!_db.checkExists().sequence("client", "name")) {
-    _db.index().create(
-        "client", // Nome da Tabela
-        "name" // Nome da Coluna
-    ); // O index client_name_idx será criado criado.
+if (!_db.checkExists().table("client")) {
+    _db.table().create(
+        "client",
+        _db.column().setName("id").setType("int").setPrimaryKey(true),
+        _db.column().setName("name").setType("varchar").setNotNull(true).setDefault()
+    );
 }
 ```
 
@@ -35,11 +36,30 @@ if (!_db.checkExists().sequence("client", "name")) {
 
 ---
 
+## column
+
+---
+
+#### <span style={{color: '#008000'}}>column</span>(<span style={{color: '#FF8000'}}>table</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>column</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>
+##### Atributos
+
+| NOME | TIPO | DESCRIÇÃO |
+|---|---|---|
+| **table** | _string_ |   |
+| **column** | _string_ |   |
+
+##### Retorno
+
+( _boolean_ )
+
+
+---
+
 ## columnDataType
 
 ---
 
-#### <span style={{color: '#008000'}}>columnDataType</span>(<span style={{color: '#FF8000'}}>data</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>org.netuno.tritao.com.ComponentData</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
+#### <span style={{color: '#008000'}}>columnDataType</span>(<span style={{color: '#FF8000'}}>data</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>org.netuno.tritao.com.ComponentData</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
 ##### Atributos
 
 | NOME | TIPO | DESCRIÇÃO |
@@ -48,25 +68,7 @@ if (!_db.checkExists().sequence("client", "name")) {
 
 ##### Retorno
 
-( _[Column](/docs/library/objects/Column)_ )
-
-
----
-
-## commandNextValue
-
----
-
-#### <span style={{color: '#008000'}}>commandNextValue</span>(<span style={{color: '#FF8000'}}>sequenceName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>
-##### Atributos
-
-| NOME | TIPO | DESCRIÇÃO |
-|---|---|---|
-| **sequenceName** | _string_ |   |
-
-##### Retorno
-
-( _string_ )
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
 
 
 ---
@@ -90,57 +92,6 @@ if (!_db.checkExists().sequence("client", "name")) {
 
 ---
 
-## create
-
----
-
-#### <span style={{color: '#008000'}}>create</span>(<span style={{color: '#FF8000'}}>name</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Sequence](/docs/library/objects/Sequence)</span>
-##### Atributos
-
-| NOME | TIPO | DESCRIÇÃO |
-|---|---|---|
-| **name** | _string_ |   |
-
-##### Retorno
-
-( _[Sequence](/docs/library/objects/Sequence)_ )
-
-
----
-
-#### <span style={{color: '#008000'}}>create</span>(<span style={{color: '#FF8000'}}>name</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>startWith</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Sequence](/docs/library/objects/Sequence)</span>
-##### Atributos
-
-| NOME | TIPO | DESCRIÇÃO |
-|---|---|---|
-| **name** | _string_ |   |
-| **startWith** | _int_ |   |
-
-##### Retorno
-
-( _[Sequence](/docs/library/objects/Sequence)_ )
-
-
----
-
-## drop
-
----
-
-#### <span style={{color: '#008000'}}>drop</span>(<span style={{color: '#FF8000'}}>name</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Sequence](/docs/library/objects/Sequence)</span>
-##### Atributos
-
-| NOME | TIPO | DESCRIÇÃO |
-|---|---|---|
-| **name** | _string_ |   |
-
-##### Retorno
-
-( _[Sequence](/docs/library/objects/Sequence)_ )
-
-
----
-
 ## getBuilder
 
 ---
@@ -149,24 +100,6 @@ if (!_db.checkExists().sequence("client", "name")) {
 ##### Retorno
 
 ( _org.netuno.tritao.db.Builder_ )
-
-
----
-
-## getCurrentValue
-
----
-
-#### <span style={{color: '#008000'}}>getCurrentValue</span>(<span style={{color: '#FF8000'}}>sequenceName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
-##### Atributos
-
-| NOME | TIPO | DESCRIÇÃO |
-|---|---|---|
-| **sequenceName** | _string_ |   |
-
-##### Retorno
-
-( _int_ )
 
 
 ---
@@ -272,6 +205,39 @@ if (!_db.checkExists().sequence("client", "name")) {
 ##### Retorno
 
 ( _org.netuno.proteu.Proteu_ )
+
+
+---
+
+## index
+
+---
+
+#### <span style={{color: '#008000'}}>index</span>(<span style={{color: '#FF8000'}}>index</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>
+##### Atributos
+
+| NOME | TIPO | DESCRIÇÃO |
+|---|---|---|
+| **index** | _string_ |   |
+
+##### Retorno
+
+( _boolean_ )
+
+
+---
+
+#### <span style={{color: '#008000'}}>index</span>(<span style={{color: '#FF8000'}}>tableName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>columnName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>
+##### Atributos
+
+| NOME | TIPO | DESCRIÇÃO |
+|---|---|---|
+| **tableName** | _string_ |   |
+| **columnName** | _string_ |   |
+
+##### Retorno
+
+( _boolean_ )
 
 
 ---
@@ -495,79 +461,6 @@ if (!_db.checkExists().sequence("client", "name")) {
 
 ---
 
-## rename
-
----
-
-#### <span style={{color: '#008000'}}>rename</span>(<span style={{color: '#FF8000'}}>oldName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>newName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Sequence](/docs/library/objects/Sequence)</span>
-##### Atributos
-
-| NOME | TIPO | DESCRIÇÃO |
-|---|---|---|
-| **oldName** | _string_ |   |
-| **newName** | _string_ |   |
-
-##### Retorno
-
-( _[Sequence](/docs/library/objects/Sequence)_ )
-
-
----
-
-## renameIfExists
-
----
-
-#### <span style={{color: '#008000'}}>renameIfExists</span>(<span style={{color: '#FF8000'}}>oldName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>newName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Sequence](/docs/library/objects/Sequence)</span>
-##### Atributos
-
-| NOME | TIPO | DESCRIÇÃO |
-|---|---|---|
-| **oldName** | _string_ |   |
-| **newName** | _string_ |   |
-
-##### Retorno
-
-( _[Sequence](/docs/library/objects/Sequence)_ )
-
-
----
-
-## restart
-
----
-
-#### <span style={{color: '#008000'}}>restart</span>(<span style={{color: '#FF8000'}}>sequenceName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>nextValue</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Sequence](/docs/library/objects/Sequence)</span>
-##### Atributos
-
-| NOME | TIPO | DESCRIÇÃO |
-|---|---|---|
-| **sequenceName** | _string_ |   |
-| **nextValue** | _int_ |   |
-
-##### Retorno
-
-( _[Sequence](/docs/library/objects/Sequence)_ )
-
-
----
-
-#### <span style={{color: '#008000'}}>restart</span>(<span style={{color: '#FF8000'}}>sequenceName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>tableName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>column</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Sequence](/docs/library/objects/Sequence)</span>
-##### Atributos
-
-| NOME | TIPO | DESCRIÇÃO |
-|---|---|---|
-| **sequenceName** | _string_ |   |
-| **tableName** | _string_ |   |
-| **column** | _string_ |   |
-
-##### Retorno
-
-( _[Sequence](/docs/library/objects/Sequence)_ )
-
-
----
-
 ## searchComparison
 
 ---
@@ -598,11 +491,46 @@ if (!_db.checkExists().sequence("client", "name")) {
 
 ---
 
-## supported
+#### <span style={{color: '#008000'}}>sequence</span>(<span style={{color: '#FF8000'}}>name</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>
+##### Atributos
+
+| NOME | TIPO | DESCRIÇÃO |
+|---|---|---|
+| **name** | _string_ |   |
+
+##### Retorno
+
+( _boolean_ )
+
 
 ---
 
-#### <span style={{color: '#008000'}}>supported</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>
+#### <span style={{color: '#008000'}}>sequence</span>(<span style={{color: '#FF8000'}}>tableName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>columnName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>
+##### Atributos
+
+| NOME | TIPO | DESCRIÇÃO |
+|---|---|---|
+| **tableName** | _string_ |   |
+| **columnName** | _string_ |   |
+
+##### Retorno
+
+( _boolean_ )
+
+
+---
+
+## table
+
+---
+
+#### <span style={{color: '#008000'}}>table</span>(<span style={{color: '#FF8000'}}>table</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>
+##### Atributos
+
+| NOME | TIPO | DESCRIÇÃO |
+|---|---|---|
+| **table** | _string_ |   |
+
 ##### Retorno
 
 ( _boolean_ )

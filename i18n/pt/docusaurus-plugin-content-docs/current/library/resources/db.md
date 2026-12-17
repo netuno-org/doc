@@ -121,7 +121,7 @@ Gestor da execução de operações em lote.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>checkExists</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[CheckExists](/docs/library/objects/CheckExists)</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>checkExists</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBCheckExists](/docs/library/objects/DBCheckExists)</span>
 ##### Descrição
 
 Verifica se sequências, tabelas, colunas e indexes existem na base de dados.
@@ -140,7 +140,7 @@ if (!_db.checkExists().table("client")) {
 
 ##### Retorno
 
-( _[CheckExists](/docs/library/objects/CheckExists)_ )
+( _[DBCheckExists](/docs/library/objects/DBCheckExists)_ )
 
 
 ---
@@ -149,7 +149,7 @@ if (!_db.checkExists().table("client")) {
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>column</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>column</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
 ##### Descrição
 
 Realiza a manipulação de colunas em base de dados.
@@ -168,7 +168,7 @@ if (!_db.checkExists().column("client", "description")) {
 
 ##### Retorno
 
-( _[Column](/docs/library/objects/Column)_ )
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
 
 
 ---
@@ -1167,7 +1167,7 @@ A versão da base de dados em formato numérico, por exemplo: 10.5
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>index</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Index](/docs/library/objects/dbindex)</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>index</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBIndex](/docs/library/objects/DBIndex)</span>
 ##### Descrição
 
 Realiza a manipulação de indexes em base de dados.
@@ -1185,7 +1185,7 @@ if (!_db.checkExists().index("client", "name")) {
 
 ##### Retorno
 
-( _[Index](/docs/library/objects/dbindex)_ )
+( _[DBIndex](/docs/library/objects/DBIndex)_ )
 
 
 ---
@@ -2583,7 +2583,7 @@ Objeto do tipo DBSearchResult.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>sequence</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Sequence](/docs/library/objects/Sequence)</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>sequence</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBSequence](/docs/library/objects/DBSequence)</span>
 ##### Descrição
 
 Realiza a manipulação de sequências em base de dados.
@@ -2601,7 +2601,7 @@ if (!_db.checkExists().sequence("client", "name")) {
 
 ##### Retorno
 
-( _[Sequence](/docs/library/objects/Sequence)_ )
+( _[DBSequence](/docs/library/objects/DBSequence)_ )
 
 
 ---
@@ -2682,7 +2682,7 @@ ID do dado que foi inserido ou ID do dado já existente.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>table</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Table](/docs/library/objects/Table)</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>table</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBTable](/docs/library/objects/DBTable)</span>
 ##### Descrição
 
 Verifica se sequências, tabelas, colunas e indexes existem na base de dados.
@@ -2701,7 +2701,7 @@ if (!_db.checkExists().table("client")) {
 
 ##### Retorno
 
-( _[Table](/docs/library/objects/Table)_ )
+( _[DBTable](/docs/library/objects/DBTable)_ )
 
 
 ---
@@ -3557,3 +3557,4 @@ Aplica a condição Where somente se a condição informada for verdadeira, caso
 O objeto Where com a validade definida pela condição.
 
 ---
+

@@ -121,7 +121,7 @@ Batch execution manager.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>checkExists</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[CheckExists](/docs/library/objects/CheckExists)</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>checkExists</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBCheckExists](/docs/library/objects/DBCheckExists)</span>
 ##### Description
 
 Checks if sequences, tables, columns and indexes exist in the database.
@@ -140,7 +140,7 @@ if (!_db.checkExists().table("client")) {
 
 ##### Return
 
-( _[CheckExists](/docs/library/objects/CheckExists)_ )
+( _[DBCheckExists](/docs/library/objects/DBCheckExists)_ )
 
 
 ---
@@ -149,7 +149,7 @@ if (!_db.checkExists().table("client")) {
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>column</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>column</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
 ##### Description
 
 Performs the manipulation of columns in the database.
@@ -168,7 +168,7 @@ if (!_db.checkExists().column("client", "description")) {
 
 ##### Return
 
-( _[Column](/docs/library/objects/Column)_ )
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
 
 
 ---
@@ -1167,7 +1167,7 @@ The version of the database in numeric format, for example: 10.5
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>index</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Index](/docs/library/objects/dbindex)</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>index</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBIndex](/docs/library/objects/DBIndex)</span>
 ##### Description
 
 Performs the manipulation of indexes in the database.
@@ -1185,7 +1185,7 @@ if (!_db.checkExists().index("client", "name")) {
 
 ##### Return
 
-( _[Index](/docs/library/objects/dbindex)_ )
+( _[DBIndex](/docs/library/objects/DBIndex)_ )
 
 
 ---
@@ -2583,7 +2583,7 @@ Object of type DBSearchResult.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>sequence</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Sequence](/docs/library/objects/Sequence)</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>sequence</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBSequence](/docs/library/objects/DBSequence)</span>
 ##### Description
 
 Performs the manipulation of sequences in a database.
@@ -2601,7 +2601,7 @@ if (!_db.checkExists().sequence("client", "name")) {
 
 ##### Return
 
-( _[Sequence](/docs/library/objects/Sequence)_ )
+( _[DBSequence](/docs/library/objects/DBSequence)_ )
 
 
 ---
@@ -2684,7 +2684,7 @@ ID of the data that was inserted or ID of the existing data.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>table</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Table](/docs/library/objects/Table)</span>
+#### <span style={{fontWeight: 'normal'}}>_db</span>.<span style={{color: '#008000'}}>table</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBTable](/docs/library/objects/DBTable)</span>
 ##### Description
 
 Checks if sequences, tables, columns and indexes exist in the database.
@@ -2703,7 +2703,7 @@ if (!_db.checkExists().table("client")) {
 
 ##### Return
 
-( _[Table](/docs/library/objects/Table)_ )
+( _[DBTable](/docs/library/objects/DBTable)_ )
 
 
 ---
@@ -3559,3 +3559,4 @@ Applies the Where condition only if the given condition is true, otherwise the c
 The Where object with its validity set by the condition.
 
 ---
+

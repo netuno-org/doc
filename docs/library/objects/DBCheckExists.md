@@ -1,18 +1,18 @@
 ---
-id: dbindex
-title: Index
-sidebar_label: Index
-slug: /library/objects/dbindex
+id: DBCheckExists
+title: DBCheckExists
+sidebar_label: DBCheckExists
 ---
 
-Realiza a manipulação de indexes em base de dados.
+Verifica se sequências, tabelas, colunas e indexes existem na base de dados.
 
 ```javascript
-if (!_db.checkExists().index("client", "name")) {
-    _db.index().create(
-        "client", // Nome da Tabela
-        "name" // Nome da Coluna
-    ); // O index client_name_idx será criado criado.
+if (!_db.checkExists().table("client")) {
+    _db.table().create(
+        "client",
+        _db.column().setName("id").setType("int").setPrimaryKey(true),
+        _db.column().setName("name").setType("varchar").setNotNull(true).setDefault()
+    );
 }
 ```
 
@@ -36,11 +36,30 @@ if (!_db.checkExists().index("client", "name")) {
 
 ---
 
+## column
+
+---
+
+#### <span style={{color: '#008000'}}>column</span>(<span style={{color: '#FF8000'}}>table</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>column</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>
+##### Attributes
+
+| NAME | TYPE | DESCRIPTION |
+|---|---|---|
+| **table** | _string_ |   |
+| **column** | _string_ |   |
+
+##### Return
+
+( _boolean_ )
+
+
+---
+
 ## columnDataType
 
 ---
 
-#### <span style={{color: '#008000'}}>columnDataType</span>(<span style={{color: '#FF8000'}}>data</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>org.netuno.tritao.com.ComponentData</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
+#### <span style={{color: '#008000'}}>columnDataType</span>(<span style={{color: '#FF8000'}}>data</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>org.netuno.tritao.com.ComponentData</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
 ##### Attributes
 
 | NAME | TYPE | DESCRIPTION |
@@ -49,7 +68,7 @@ if (!_db.checkExists().index("client", "name")) {
 
 ##### Return
 
-( _[Column](/docs/library/objects/Column)_ )
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
 
 
 ---
@@ -69,25 +88,6 @@ if (!_db.checkExists().index("client", "name")) {
 ##### Return
 
 ( _string_ )
-
-
----
-
-## create
-
----
-
-#### <span style={{color: '#008000'}}>create</span>(<span style={{color: '#FF8000'}}>table</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>column</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Index](/docs/library/objects/dbindex)</span>
-##### Attributes
-
-| NAME | TYPE | DESCRIPTION |
-|---|---|---|
-| **table** | _string_ |   |
-| **column** | _string_ |   |
-
-##### Return
-
-( _[Index](/docs/library/objects/dbindex)_ )
 
 
 ---
@@ -130,6 +130,18 @@ if (!_db.checkExists().index("client", "name")) {
 | **data** | _org.netuno.tritao.com.ComponentData_ |   |
 | **value** | _string_ |   |
 
+##### Return
+
+( _string_ )
+
+
+---
+
+## getDatabaseName
+
+---
+
+#### <span style={{color: '#008000'}}>getDatabaseName</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>
 ##### Return
 
 ( _string_ )
@@ -197,11 +209,44 @@ if (!_db.checkExists().index("client", "name")) {
 
 ---
 
+## index
+
+---
+
+#### <span style={{color: '#008000'}}>index</span>(<span style={{color: '#FF8000'}}>index</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>
+##### Attributes
+
+| NAME | TYPE | DESCRIPTION |
+|---|---|---|
+| **index** | _string_ |   |
+
+##### Return
+
+( _boolean_ )
+
+
+---
+
+#### <span style={{color: '#008000'}}>index</span>(<span style={{color: '#FF8000'}}>tableName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>columnName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>
+##### Attributes
+
+| NAME | TYPE | DESCRIPTION |
+|---|---|---|
+| **tableName** | _string_ |   |
+| **columnName** | _string_ |   |
+
+##### Return
+
+( _boolean_ )
+
+
+---
+
 ## insertInto
 
 ---
 
-#### <span style={{color: '#008000'}}>insertInto</span>(<span style={{color: '#FF8000'}}>tableName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>data</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
+#### <span style={{color: '#008000'}}>insertInto</span>(<span style={{color: '#FF8000'}}>tableName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>data</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
 ##### Attributes
 
 | NAME | TYPE | DESCRIPTION |
@@ -211,7 +256,59 @@ if (!_db.checkExists().index("client", "name")) {
 
 ##### Return
 
-( _int_ )
+( _long_ )
+
+
+---
+
+## isClickHouse
+
+---
+
+#### <span style={{color: '#008000'}}>isClickHouse</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>
+##### Return
+
+( _boolean_ )
+
+
+---
+
+#### <span style={{color: '#008000'}}>isClickHouse</span>(<span style={{color: '#FF8000'}}>builder</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>org.netuno.tritao.db.Builder</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>
+##### Attributes
+
+| NAME | TYPE | DESCRIPTION |
+|---|---|---|
+| **builder** | _org.netuno.tritao.db.Builder_ |   |
+
+##### Return
+
+( _boolean_ )
+
+
+---
+
+## isDuckDB
+
+---
+
+#### <span style={{color: '#008000'}}>isDuckDB</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>
+##### Return
+
+( _boolean_ )
+
+
+---
+
+#### <span style={{color: '#008000'}}>isDuckDB</span>(<span style={{color: '#FF8000'}}>builder</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>org.netuno.tritao.db.Builder</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>
+##### Attributes
+
+| NAME | TYPE | DESCRIPTION |
+|---|---|---|
+| **builder** | _org.netuno.tritao.db.Builder_ |   |
+
+##### Return
+
+( _boolean_ )
 
 
 ---
@@ -312,6 +409,32 @@ if (!_db.checkExists().index("client", "name")) {
 
 ---
 
+## isOracle
+
+---
+
+#### <span style={{color: '#008000'}}>isOracle</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>
+##### Return
+
+( _boolean_ )
+
+
+---
+
+#### <span style={{color: '#008000'}}>isOracle</span>(<span style={{color: '#FF8000'}}>builder</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>org.netuno.tritao.db.Builder</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>
+##### Attributes
+
+| NAME | TYPE | DESCRIPTION |
+|---|---|---|
+| **builder** | _org.netuno.tritao.db.Builder_ |   |
+
+##### Return
+
+( _boolean_ )
+
+
+---
+
 ## isPostgreSQL
 
 ---
@@ -361,6 +484,53 @@ if (!_db.checkExists().index("client", "name")) {
 ---
 
 #### <span style={{color: '#008000'}}>sequence</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>
+##### Return
+
+( _boolean_ )
+
+
+---
+
+#### <span style={{color: '#008000'}}>sequence</span>(<span style={{color: '#FF8000'}}>name</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>
+##### Attributes
+
+| NAME | TYPE | DESCRIPTION |
+|---|---|---|
+| **name** | _string_ |   |
+
+##### Return
+
+( _boolean_ )
+
+
+---
+
+#### <span style={{color: '#008000'}}>sequence</span>(<span style={{color: '#FF8000'}}>tableName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>columnName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>
+##### Attributes
+
+| NAME | TYPE | DESCRIPTION |
+|---|---|---|
+| **tableName** | _string_ |   |
+| **columnName** | _string_ |   |
+
+##### Return
+
+( _boolean_ )
+
+
+---
+
+## table
+
+---
+
+#### <span style={{color: '#008000'}}>table</span>(<span style={{color: '#FF8000'}}>table</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>
+##### Attributes
+
+| NAME | TYPE | DESCRIPTION |
+|---|---|---|
+| **table** | _string_ |   |
+
 ##### Return
 
 ( _boolean_ )
