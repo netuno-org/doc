@@ -168,7 +168,12 @@ Notes:
 - The table is saved after each file, so stopping the script with Ctrl+C
   keeps the progress made so far.
 - When a source file is renamed or deleted, its entry is removed from the
-  table and a warning is printed. The old translated file is **not** deleted.
+  table and its translated file is **deleted** (`Removido da origem: <file>
+  (tradução apagada)`). Folders left empty are deleted too. A renamed file is
+  then translated under its new name.
+- Only translated files listed in the table are deleted. A translated file
+  whose source was removed before it was ever recorded in the table must be
+  deleted by hand.
 
 ## What is and isn't translated
 
