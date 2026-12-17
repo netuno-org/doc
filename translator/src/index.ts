@@ -1,5 +1,5 @@
 import path from "node:path";
-import { mkdir } from "node:fs/promises";
+import { mkdir, readdir, rm, rmdir } from "node:fs/promises";
 
 import { fixAnchors } from "./anchors";
 import { addLocale } from "./config";
@@ -72,6 +72,18 @@ type PendingFile = {
   hash: string;
 };
 
+// Removes folders left empty by a deleted translation, up to the destination
+async function removeEmptyFolders(folder: string) {
+  while (folder.startsWith(destinationBasePath + path.sep)) {
+    if ((await readdir(folder)).length > 0) {
+      return;
+    }
+
+    await rmdir(folder);
+    folder = path.dirname(folder);
+  }
+}
+
 const pending: PendingFile[] = [];
 const sourceKeys = new Set<string>();
 
@@ -99,12 +111,31 @@ for (const sourceFilePath of files) {
   }
 }
 
-// Source files that were renamed or deleted; their old translation is kept
+// Source files that were renamed or deleted; their translation is deleted too
 for (const key of Object.keys(hashes)) {
-  if (!sourceKeys.has(key)) {
-    delete hashes[key];
-    console.warn(`Removido da origem: ${key} (a tradução antiga não foi apagada)`);
+  if (sourceKeys.has(key)) {
+    continue;
   }
+
+  delete hashes[key];
+
+  const destinationFilePath = path.resolve(destinationBasePath, ...key.split("/"));
+
+  // A key from a hand-edited table must never reach outside the destination
+  if (!destinationFilePath.startsWith(destinationBasePath + path.sep)) {
+    console.warn(`Removido da origem: ${key} (caminho fora do destino, nada foi apagado)`);
+    continue;
+  }
+
+  if (!(await Bun.file(destinationFilePath).exists())) {
+    console.warn(`Removido da origem: ${key} (a tradução já não existia)`);
+    continue;
+  }
+
+  await rm(destinationFilePath);
+  await removeEmptyFolders(path.dirname(destinationFilePath));
+
+  console.warn(`Removido da origem: ${key} (tradução apagada)`);
 }
 
 console.log(`${pending.length} de ${files.length} ficheiros para traduzir.`);
