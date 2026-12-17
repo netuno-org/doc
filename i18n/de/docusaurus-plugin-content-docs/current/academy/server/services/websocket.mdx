@@ -12,27 +12,27 @@ Sofortnachrichten zwischen Server und Client.
 
 Mit WebSocket ist es möglich, eine dauerhafte Verbindung zwischen dem Server und dem Browser des Clients herzustellen.
 
-Das bedeutet, dass der Browser jederzeit die über WebSocket hergestellte Verbindung nutzen kann, um Daten an den Server zu senden, ohne dass eine Antwort erforderlich ist. Dasselbe gilt für den Server, der den Client-Browser kontaktieren und Daten unmittelbar senden kann.
+Das bedeutet, dass der Browser jederzeit die über WebSocket aufgebaute Verbindung nutzen kann, um Daten an den Server zu senden, ohne dass eine Antwort erforderlich ist. Dasselbe gilt für den Server, der den Browser des Clients kontaktieren und Daten unmittelbar senden kann.
 
 > Die Kommunikation erfolgt sofort, und jederzeit können Daten unabhängig und unmittelbar von einer Seite zur anderen übertragen werden.
 
-Es ist sehr nützlich für Echtzeitoperationen mit sofortiger Kommunikation; es ist wie ein Chat, ein Gespräch zwischen Browser und Server, bei dem jederzeit jede Seite eine Nachricht senden kann und die andere sie empfängt.
+Es ist sehr nützlich für Echtzeitoperationen mit unmittelbarer Kommunikation; es ist wie ein Chat, ein Gespräch zwischen Browser und Server: Jederzeit kann eine Seite eine Nachricht senden und die andere empfängt sie.
 
-Zum Beispiel wird es von allgemeinen Chat-Lösungen bis hin zu Spielen verwendet; wir nutzen es auch, um Datenänderungen live darzustellen, also wenn Kommunikation so unmittelbar wie möglich erfolgen muss.
+Zum Beispiel wird es von allgemeinen Chat-Lösungen bis hin zu Spielen häufig verwendet; wir nutzen es auch, um Datenänderungen live anzuzeigen, also wenn die Notwendigkeit besteht, so unmittelbar wie möglich zu kommunizieren.
 
 Vereinfacht dargestellt der Unterschied zwischen klassischer HTTP-Kommunikation und WebSocket:
 
 ![klassisches-http-vs-websocket](/docs/assets/academy/server/services/websocket/comparison-pt.png)
 
-Auf der Serverseite wird ein `endpoint` erstellt, eine Adresse, über die WebSocket-Verbindungen hergestellt werden können.
+Auf der Serverseite wird ein `endpoint` erstellt, eine Adresse, die den Aufbau von WebSocket-Verbindungen ermöglicht.
 
 Der Server kann Daten nur an eine bestimmte Verbindung senden, das heißt, es ist möglich, neue Nachrichten an einen bestimmten Chat-Teilnehmer zu senden.
 
-Außerdem kann der Server `broadcast` durchführen, also Daten an alle aktiven Verbindungen an einer bestimmten Adresse senden, wenn eine Nachricht an alle Chat-Teilnehmer gesendet wird, die sich in einem Raum oder einer Gruppe befinden.
+Außerdem kann der Server ein `broadcast` durchführen, also Daten an alle aktiven Verbindungen an einer bestimmten Adresse senden, das heißt, wenn eine Nachricht an alle Chat-Teilnehmer gesendet wird, die sich in einem Raum oder einer Gruppe befinden.
 
 ## Aktivierung und Konfiguration
 
-Um WebSocket in Ihrer Netuno-Anwendung zu aktivieren und zu konfigurieren, müssen Sie die Konfigurationsdatei der Anwendung für die verwendete Umgebung bearbeiten, wie:
+Um WebSocket in Ihrer Netuno-Anwendung zu aktivieren und zu konfigurieren, müssen Sie die Anwendungskonfigurationsdatei für die verwendete Umgebung bearbeiten, z. B.:
 
 - `📂 config/_development.json`
 - `📂 config/_production.json`
@@ -61,7 +61,7 @@ Fügen Sie die folgenden Parameter ein und passen Sie sie an:
                 "idleTimeout": 0,
                 "maxText": 15000,
                 "public": "/ws/raum",
-                "path": "/{raumId}",
+                "path": "/{uid}",
                 "service": "/services/ws/raum"
             }
         ]
@@ -71,7 +71,7 @@ Fügen Sie die folgenden Parameter ein und passen Sie sie an:
 
 #### endpoints
 
-Es ist ein Array, das definiert, dass der Server WebSocket über die angegebenen mehreren öffentlichen Adressen (_endpoints_) unterstützt; jeder Endpunkt ist eine öffentliche Adresse, die WebSocket-Verbindungen von Browsern empfangen kann.
+Ein Array, das festlegt, dass der Server WebSocket über mehrere angegebene öffentliche Adressen (_endpoints_) unterstützt. Jeder Endpunkt ist also eine öffentliche Adresse, die Verbindungen über WebSockets von Browsern annehmen kann.
 
 #### name
 
@@ -79,33 +79,33 @@ Identifikationsname des Endpunkts.
 
 #### enabled
 
-Erlaubt das Aktivieren und Deaktivieren des Endpunkts; Standard ist `true` (aktiv).
+Aktiviert und deaktiviert den Endpunkt; Standard ist `true` (aktiv).
 
 #### sendTimeout
 
-Maximale Zeitgrenze zum Senden einer Nachricht an die Clients; Standard ist `60000` Millisekunden, also 1 Minute.
+Maximales Zeitlimit zum Senden einer Nachricht an die Clients; Standard ist `60000` Millisekunden, also 1 Minute.
 
 #### idleTimeout
 
-Maximale Zeitgrenze für Inaktivität der Verbindung; Standard ist `300000` Millisekunden, also 5 Minuten.
+Maximales Zeitlimit für Inaktivität der Verbindung; Standard ist `300000` Millisekunden, also 5 Minuten.
 
 #### maxText
 
-Byte-Grenze für die maximale Länge der Nachricht; Standard ist `1048576`, entsprechend 1 Megabyte.
+Byte-Limit für die maximale Länge der Nachricht; Standard ist `1048576`, entsprechend 1 Megabyte.
 
 #### public
 
-Definiert die Basis der öffentlichen Adresse, die WebSocket-Verbindungen von Browsern empfangen kann.
+Definiert die Basis der öffentlichen Adresse, die Verbindungen über WebSocket von Browsern annimmt.
 
-Die endgültige Adresse setzt sich aus dem Wert der Konfiguration `public` gefolgt dem im `path` definierten Teil zusammen.
+Die endgültige Adresse besteht aus dem Wert der Konfiguration `public`, gefolgt von dem in `path` definierten Teil.
 
 #### path
 
-Definiert den letzten Teil des Pfads der öffentlichen Adresse; er kann dynamisch sein, was es ermöglicht, beispielsweise mehrere getrennte Kanäle zu erstellen, z. B. für mehrere Räume.
+Definiert den letzten Teil des Pfads der öffentlichen Adresse. Er kann dynamisch sein, wodurch sich beispielsweise mehrere getrennte Kanäle erstellen lassen; nützlich, um mehrere Räume zu erstellen.
 
 > Achtung: Der `path` muss immer mit `/` beginnen, und in der Verbindungskonfiguration im Frontend ist es sehr wichtig, den Schrägstrich genau wie im `path` definiert zu enthalten.
 
-Im Frontend ist die endgültige Adresse `public` + `path`; siehe das Beispiel:
+Im Frontend ist die endgültige Adresse `public` + `path`, siehe Beispiel:
 
 ```json
     ...
@@ -114,50 +114,50 @@ Im Frontend ist die endgültige Adresse `public` + `path`; siehe das Beispiel:
     ...
 ```
 
-Dann lautet die endgültige Adresse im Frontend `/ws/pool/`, mit dem Schrägstrich am Ende.
+Die endgültige Adresse im Frontend ist dann `/ws/pool/`, mit Schrägstrich am Ende.
 
 ##### service
 
-Adresse der Backend-Dienstbasis der Anwendung, die die WebSocket-Verbindungen und die -Kommunikation verarbeitet.
+Adresse der Backend-Servicebasis der Anwendung, die die Verbindungen und die Kommunikation über WebSocket verarbeitet.
 
 #### hosts
 
-Optional können wir die Hosts definieren, unter denen unsere Endpunkte verfügbar sind; bei der Verbindung kommt die Host-Adresse im HTTP-Header, wobei nur die Domain- oder IP-Information berücksichtigt und die Portangabe verworfen wird – dies wird verwendet, um den entsprechenden Endpunkt zuzuordnen und zu finden.
+Optional können wir die Hosts definieren, unter denen unsere Endpunkte verfügbar sind. Bei der Verbindung kommt die Host-Adresse im HTTP-Header; genau dieser Host wird nur mit der Domain- oder IP-Information berücksichtigt, die Portangabe wird verworfen. Damit wird der entsprechende Endpunkt zugeordnet und gefunden.
 
 > Daher muss der Endpunkt, um korrekt zu funktionieren, `host` und `public` + `path` wie folgt kombinieren:
 >
 > `ws://[host]:9000[public][path]`
 >
-> In der Produktion mit NGINX, Reverse-Proxy und SSL sollte es so aussehen:
+> In Produktion mit NGINX, Reverse-Proxy und SSL sollte es so aussehen:
 >
 > `wss://[host][public][path]`
 
-Netuno definiert einige lokale Domains mit dem Präfix des App-Namens, die automatisch als Standardwert für die Hosts der Endpunkte zugeordnet werden; außerdem fügt es bei der App in der Entwicklung auch `localhost` und `127.0.0.1` zu den Standard-Hosts hinzu. Daher ist die Definition der Hosts optional, weil diese automatische Konfiguration existiert.
+Netuno definiert einige lokale Domains mit dem Präfix des App-Namens, die automatisch als Standardwert für die Hosts der Endpunkte zugeordnet werden. Zusätzlich werden bei der App in der Entwicklung auch `localhost` und `127.0.0.1` zu den Standard-Hosts hinzugefügt. Deshalb ist die Definition der Hosts optional, da diese automatische Konfiguration existiert.
 
-Die folgenden Hosts werden für die Endpunkte automatisch definiert, wenn der Name der App `meineapp` ist:
+Die folgenden Hosts werden automatisch für die Endpunkte definiert, wenn der App-Name `meineapp` lautet:
 
-- Dieser leitet direkt auf die lokale IP 127.0.0.1 weiter:
+- Dieser verweist direkt auf die lokale IP 127.0.0.1:
   - `meineapp.local.netu.no`
-- Diese müssen, um zu funktionieren, in der Hosts-Datei des Betriebssystems eingetragen werden:
+- Diese müssen im Hosts-File des Betriebssystems registriert werden, um zu funktionieren:
   - `meineapp.localhost`
   - `meineapp.local`
 
-Wenn der Name der App `meine_app` ist, dann sind dies die automatischen Hosts:
+Wenn der App-Name `meine_app` lautet, sind dies die automatischen Hosts:
 
-- Dieser leitet direkt auf die lokale IP 127.0.0.1 weiter:
+- Dieser verweist direkt auf die lokale IP 127.0.0.1:
   - `meine-app.local.netu.no`
-- Diese müssen, um zu funktionieren, in der Hosts-Datei des Betriebssystems eingetragen werden:
+- Diese müssen im Hosts-File des Betriebssystems registriert werden, um zu funktionieren:
   - `meine-app.localhost`
   - `meine-app.local`
 
-> In der Domain ist `_` (Unterstrich) nicht erlaubt und im App-Namen ist `-` (Bindestrich) nicht erlaubt; deshalb verwenden wir extern `-` (Bindestrich) in der Adresse, aber Netuno wandelt `-` (Bindestrich) automatisch in `_` (Unterstrich) um, um die richtige Anwendung zu finden.
+> In der Domain ist `_` (Unterstrich) nicht erlaubt, und im App-Namen ist `-` (Bindestrich) nicht erlaubt. Deshalb verwenden wir extern `-` (Bindestrich) in der Adresse, aber Netuno wandelt `-` (Bindestrich) automatisch in `_` (Unterstrich) um, um die richtige Anwendung zu finden.
 
 Die Standardanwendung oder die beim Start des Netuno-Servers definierte Anwendung hat zusätzlich die folgenden Hosts:
 
 - `localhost`
 - `127.0.0.1`
 
-Um benutzerdefinierte Hosts zu definieren, verwenden wir die folgenden Konfigurationen:
+Zum Definieren benutzerdefinierter Hosts verwenden wir die folgenden Konfigurationen:
 
 ```json
     ...
@@ -176,7 +176,7 @@ Um benutzerdefinierte Hosts zu definieren, verwenden wir die folgenden Konfigura
     ...
 ```
 
-Wenn alle Endpunkte für dieselben Hosts funktionieren, können wir sie global so definieren:
+Wenn alle Endpunkte für dieselben Hosts funktionieren, können wir dies global so definieren:
 
 ```json
     ...
@@ -189,7 +189,7 @@ Wenn alle Endpunkte für dieselben Hosts funktionieren, können wir sie global s
     ...
 ```
 
-Stellen Sie sicher, dass in der endgültigen WebSocket-Adresse immer eine Domain oder IP verwendet wird, die ein gültiger Host ist; andernfalls funktioniert es nicht, weil der Endpunkt intern nicht gefunden werden kann.
+Stellen Sie sicher, dass Sie in der endgültigen WebSocket-Adresse immer eine Domain oder IP verwenden, die ein gültiger Host ist; andernfalls funktioniert es nicht, weil der Endpunkt intern nicht gefunden werden kann.
 
 ## Dienst für die Endpunkte
 
@@ -203,11 +203,11 @@ Der mit der Methode `POST` konfigurierte Dienst wird ausgeführt, wenn eine neue
         {
             lang: 'javascript',
             code: `
-                const raumId = _ws.path().getString("raumId")
-                const raumDb = _db.get("raum", raumId)
+                const uidRaum = _ws.path().getString("uid")
+                const dbRaum = _db.get("raum", uidRaum)
 
-                if (raumDb == null) {
-                    _log.warn(\`Ungültiger Raum \${raumId}.\`)
+                if (dbRaum == null) {
+                    _log.warn(\`Ungültiger Raum \${uidRaum}.\`)
                     _ws.close()
                 } else {
                     _log.info(\`Neue WebSocket-Sitzung: \${_ws.sessionId()}\`)
@@ -217,11 +217,11 @@ Der mit der Methode `POST` konfigurierte Dienst wird ausgeführt, wenn eine neue
         {
             lang: 'python',
             code: `
-                raumId = _ws.path().getString("raumId")
-                raumDb = _db.get("raum", raumId)
+                uidRaum = _ws.path().getString("uid")
+                dbRaum = _db.get("raum", uidRaum)
 
-                if raumDb == null:
-                    _log.warn(f"Ungültiger Raum {raumId}.")
+                if dbRaum == null:
+                    _log.warn(f"Ungültiger Raum {uidRaum}.")
                     _ws.close()
                 else:
                     _log.info(f"Neue WebSocket-Sitzung: {_ws.sessionId()}")
@@ -230,11 +230,11 @@ Der mit der Methode `POST` konfigurierte Dienst wird ausgeführt, wenn eine neue
         {
             lang: 'ruby',
             code: `
-                raumId = _ws.path().getString("raumId")
-                raumDb = _db.get("raum", raumId)
+                uidRaum = _ws.path().getString("uid")
+                dbRaum = _db.get("raum", uidRaum)
 
-                if raumDb == null
-                    _log.warn("Ungültiger Raum #{raumId}.")
+                if dbRaum == null
+                    _log.warn("Ungültiger Raum #{uidRaum}.")
                     _ws.close()
                 else
                     _log.info("Neue WebSocket-Sitzung: #{_ws.sessionId()}")
@@ -244,11 +244,11 @@ Der mit der Methode `POST` konfigurierte Dienst wird ausgeführt, wenn eine neue
         {
             lang: 'kotlin',
             code: `
-                val raumId = _ws.path().getString("raumId")
-                val raumDb = _db.get("raum", raumId)
+                val uidRaum = _ws.path().getString("uid")
+                val dbRaum = _db.get("raum", uidRaum)
 
-                if (raumDb == null) {
-                    _log.warn("Ungültiger Raum \${raumId}.")
+                if (dbRaum == null) {
+                    _log.warn("Ungültiger Raum \${uidRaum}.")
                     _ws.close()
                 } else {
                     _log.info("Neue WebSocket-Sitzung: \${_ws.sessionId()}")
@@ -258,11 +258,11 @@ Der mit der Methode `POST` konfigurierte Dienst wird ausgeführt, wenn eine neue
         {
             lang: 'groovy',
             code: `
-                def raumId = _ws.path().getString("raumId")
-                def raumDb = _db.get("raum", raumId)
+                def uidRaum = _ws.path().getString("uid")
+                def dbRaum = _db.get("raum", uidRaum)
 
-                if (raumDb == null) {
-                    _log.warn("Ungültiger Raum \${raumId}.")
+                if (dbRaum == null) {
+                    _log.warn("Ungültiger Raum \${uidRaum}.")
                     _ws.close()
                 } else {
                     _log.info("Neue WebSocket-Sitzung: \${_ws.sessionId()}")
@@ -272,11 +272,11 @@ Der mit der Methode `POST` konfigurierte Dienst wird ausgeführt, wenn eine neue
     ]}
 />
 
-> Normalerweise wird `_ws.sessionId()` in der Datenbank gespeichert, um es in zukünftigen Kommunikationen zu verwenden.
+> Normalerweise wird die `_ws.sessionId()` in der Datenbank gespeichert, um sie in zukünftigen Kommunikationen zu verwenden.
 
 ### PUT = neue Nachricht
 
-Wenn die empfangene Nachricht nicht im JSON-Format ist oder ein JSON ist, das nicht im unterstützten Format für die Ausführung eines bestimmten Dienstes (`service`) vorliegt, wird dieser generische Dienst ausgeführt:
+Wenn die empfangene Nachricht nicht im JSON-Format vorliegt oder wenn es ein JSON ist, das nicht im unterstützten Format für die Ausführung eines bestimmten Dienstes (`service`) ist, wird dieser generische Dienst ausgeführt:
 
 <PolyglotCode
     file="server/services/ws/raum/put"
@@ -355,11 +355,11 @@ Wird ausgeführt, wenn eine Trennung des Client-Browsers erfolgt.
 />
 
 
-### GET = kontinuierlicher Nachrichtenstrom
+### GET = kontinuierlicher Nachrichtenfluss
 
-Startet die Ausführung, wenn eine neue Verbindung des Client-Browsers hergestellt wird, und die Ausführung bleibt bis zum Beenden der Verbindung erhalten.
+Startet die Ausführung, wenn eine neue Verbindung des Client-Browsers hergestellt wird, und die Ausführung bleibt bis zum Ende der Verbindung aktiv.
 
-Das heißt, der Dienst für die HTTP-Methode `GET` empfängt kontinuierlich die vom Client kommenden Nachrichten als `stream`, also einen offenen und kontinuierlichen Nachrichtenfluss, der sowohl empfangen als auch senden kann.
+Das heißt, der Dienst für die HTTP-Methode `GET` empfängt kontinuierlich die vom Client kommenden Nachrichten als `stream`; es ist also ein offener und kontinuierlicher Nachrichtenfluss, der sowohl empfangen als auch senden kann.
 
 <PolyglotCode
     file="server/services/ws/raum/get"
@@ -409,45 +409,45 @@ Das heißt, der Dienst für die HTTP-Methode `GET` empfängt kontinuierlich die 
     ]}
 />
 
-Das `if` mit `_ws.isStream()` prüft, ob es sich wirklich um eine interne, vom WebSocket verwaltete Anfrage zur Durchführung des Streams handelt.
+Das `if` mit `_ws.isStream()` prüft, ob es sich tatsächlich um eine interne, vom WebSocket verwaltete Anfrage zur Durchführung des Streams handelt.
 
-Im `while` mit `_ws.awaitStream()` wird auf das Eintreffen eines neuen Nachrichtenflusses gewartet, das heißt, auf die Ankunft einer neuen Nachricht. Sobald eine neue Nachricht vorliegt, wird der interne Code des `while` ausgeführt.
+Im `while` mit `_ws.awaitStream()` wird darauf gewartet, dass ein neuer Nachrichtenfluss eintrifft, das heißt, es wird auf das Eintreffen einer neuen Nachricht gewartet. Sobald eine neue Nachricht vorhanden ist, wird der innere Code des `while` ausgeführt.
 
-> `_ws.awaitStream()` funktioniert wie eine Endlosschleife, die auf eine neue Nachricht wartet.
+> Das `_ws.awaitStream()` funktioniert wie eine Endlosschleife, die auf eine neue Nachricht wartet.
 
-In den inneren `if`s des `while` wird dann der Nachrichtentyp geprüft, ob die Nachricht binär oder Text ist; in beiden Fällen wird der Inhalt dieser Nachrichten in den Logs ausgegeben. Beachten Sie, dass jedes Nachrichtenformat verwendet werden kann und beliebig verarbeitet werden kann.
+In den inneren `ifs` des `while` wird dann der Nachrichtentyp geprüft, ob die Nachricht binär oder Text ist; in beiden Fällen wird der Inhalt dieser Nachrichten in den Logs ausgegeben. Beachten Sie, dass jedes Nachrichtenformat verwendet werden kann und sie auf jede geeignete Weise verarbeitet werden können.
 
-Schließlich wird mit `_ws.sendText` eine Antwortnachricht an den Client gesendet, die den Empfang bestätigt.
+Schließlich wird in `_ws.sendText` eine Antwortnachricht an den Client gesendet, die den Empfang bestätigt.
 
 > Jede Ausführung des Dienstes `GET` entspricht einer aktiven Verbindung.
 
-Wenn die Verbindung zum WebSocket-Endpunkt beendet wird, wird die Ausführung dieses Dienstes intern beendet.
+Wenn die Verbindung mit dem WebSocket-Endpunkt beendet wird, wird die Ausführung dieses Dienstes intern beendet.
 
 ## Kommunikation
 
 ### sendService
 
-Führt den Dienst aus und sendet die erzeugte Ausgabe an einen bestimmten, über WebSocket verbundenen Client; verwendet die Verbindungs-ID des Clients (`sessionId`).
+Führt den Dienst aus und sendet die erzeugte Ausgabe an einen bestimmten über WebSocket verbundenen Client; verwendet die Verbindungs-ID des Clients (`sessionId`).
 
 #### Beispiel für den Dienstaufruf
 
-Der folgende Code kann im PUT-Dienst des Endpunkts (`service`) verwendet werden; beachten Sie, dass `_ws.sessionId()` verwendet wird, das die Verbindungssitzungs-ID des Clients ermittelt. Wenn die Sitzungskennung in der Datenbank gespeichert ist, könnte `sendService` jederzeit in jedem anderen Dienst ausgeführt werden.
+Der folgende Code kann im PUT-Dienst des Endpunkts (`service`) verwendet werden. Beachten Sie, dass `_ws.sessionId()` verwendet wird, um die Verbindungssitzungs-ID des Clients zu erhalten; wenn die Sitzungskennung in der Datenbank gespeichert ist, könnte `sendService` jederzeit in jedem anderen Dienst ausgeführt werden.
 
 <PolyglotCode
     codes={[
         {
             lang: 'javascript',
             code: `
-                const raumId = _ws.path().getString("raumId")
+                const uid = _ws.path().getString("uid")
                 _ws.sendService(
-                    _ws.sessionId(), // Identifikation der aktuellen WebSocket-Verbindung.
+                    _ws.sessionId(), // Kennung der aktuellen WebSocket-Verbindung.
                     _val.map() // Parametrisierung des Dienstes, der ausgeführt wird.
                         .set("method", "POST")
                         .set("service", "/services/raum/teilnehmer/neu")
                         .set(
                             "data", // Parameter, die an den Dienst übergeben und über _req empfangen werden.
                             _val.map()
-                                .set("raumId", raumId)
+                                .set("uid", uid)
                         )
                 )
             `
@@ -455,15 +455,15 @@ Der folgende Code kann im PUT-Dienst des Endpunkts (`service`) verwendet werden;
     ]}
 />
 
-Das heißt, in der Konfiguration hat der im `endpoint` konfigurierte `path` den Wert `/{raumId}`, sodass der Client über die öffentliche Adresse verbinden kann:
+Das heißt, in der Konfiguration hat der im `endpoint` konfigurierte `path` den Wert `/{uid}`, sodass der Client über die öffentliche Adresse verbinden kann:
 
 - `/ws/raum/d641f095-30eb-4025-a39c-b2e3e497eab7`
 
-Dann ist der Wert von `raumId` `d641f095-30eb-4025-a39c-b2e3e497eab7`.
+Der Wert von `uid` ist dann `d641f095-30eb-4025-a39c-b2e3e497eab7`.
 
-Danach wird der Dienst unter der URL `/services/raum/teilnehmer/neu` ausgeführt und der Wert von `raumId` übergeben.
+Danach wird der Dienst unter der URL `/services/raum/teilnehmer/neu` ausgeführt, und der Wert von `uid` wird übergeben.
 
-Die `raumId` kann im Code des ausgeführten Dienstes als Parameter der HTTP-Anfrage ermittelt werden; siehe ein Beispiel:
+Der `uid` kann im Code des ausgeführten Dienstes als Parameter der HTTP-Anfrage abgerufen werden, siehe ein Beispiel:
 
 <PolyglotCode
     file="/server/services/raum/teilnehmer/neu"
@@ -471,8 +471,8 @@ Die `raumId` kann im Code des ausgeführten Dienstes als Parameter der HTTP-Anfr
         {
             lang: 'javascript',
             code: `
-                // Die gesendete raumId wird direkt aus dem Request ermittelt.
-                const raumId = _req.getString('raumId')
+                // Die gesendete UID wird direkt aus der Anfrage abgerufen.
+                const uid = _req.getString('uid')
             `
         },
     ]}
@@ -480,9 +480,9 @@ Die `raumId` kann im Code des ausgeführten Dienstes als Parameter der HTTP-Anfr
 
 ### broadcastService
 
-Für den Broadcast werden der Name des WebSocket-Endpunkts, der Pfad (`path`), falls zutreffend, und der auszuführende Dienst benötigt.
+Um den Broadcast durchzuführen, benötigt man den Namen des WebSocket-Endpunkts, die Angabe des Pfads (`path`), falls zutreffend, und den Dienst, der ausgeführt wird.
 
-> Die Ausgabe des Dienstes wird an alle aktiven Verbindungen im angegebenen `endpoint` gesendet.
+> Die Ausgabe des Dienstes wird an alle aktiven Verbindungen am angegebenen `endpoint` gesendet.
 
 #### Broadcast-Beispiel
 
@@ -507,7 +507,7 @@ In diesem Beispiel wird der vom Dienst `raum/teilnehmer/liste` erzeugte Ausgabei
 
 ## WS Client - NPM
 
-Für eine einfache Integration mit dem Frontend wird das NPM-Modul bereitgestellt:
+Zur einfachen Integration mit dem Frontend wird das NPM-Modul bereitgestellt:
 
 - https://www.npmjs.com/package/@netuno/ws-client
 
@@ -522,17 +522,17 @@ _ws.config({
     url: 'ws://localhost:9000/ws/beispiel/',
     servicesPrefix: '/services',
     autoReconnect: true,
-    connect: (ereignis) => {
-        console.info('WebSocket verbunden', ereignis);
+    connect: (event) => {
+        console.info('WebSocket verbunden', event);
     },
-    close: (ereignis) => {
-        console.warn('WebSocket geschlossen', ereignis);
+    close: (event) => {
+        console.warn('WebSocket geschlossen', event);
     },
-    error: (fehler) => {
-        console.error('WebSocket-Fehler', fehler);
+    error: (error) => {
+        console.error('WebSocket-Fehler', error);
     },
-    message: (daten, ereignis) => {
-        console.debug('WebSocket-Nachricht', daten);
+    message: (data, event) => {
+        console.debug('WebSocket-Nachricht', data);
     }
 });
 ```
@@ -553,36 +553,36 @@ _ws.connect();
 
 ### Dienst über WebSocket ausführen
 
-Wir können REST-API-Dienste über die WebSocket-Verbindung ausführen; das bedeutet, dass keine HTTP-Anfrage durchgeführt wird, sondern die Anfragedaten als Nachricht gesendet werden und die Antwort des Dienstes als zurückempfangene Nachricht erhalten wird.
+Wir können REST-API-Dienste über die WebSocket-Verbindung ausführen. Das bedeutet, dass keine HTTP-Anfrage durchgeführt wird; die Anfragedaten werden als Nachricht gesendet und die Antwort des Dienstes wird als zurückempfangene Nachricht abgerufen.
 
-Vor dem Start müssen wir einen Listener für die Antwort des Dienstes erstellen, zum Beispiel:
+Vor dem Start müssen wir einen Beobachter für die Dienstantwort erstellen, zum Beispiel:
 
 ```js
 const listenerReferenz = _ws.addListener({
-    method: 'GET', // Optional; weglassen, um alle Methoden abzuhören.
-    service: 'pfad/zu/meinem/dienst/hier',
-    success: (daten) => {
-        console.log('Antwort des über WebSocket ausgeführten Dienstes:', daten);
+    method: 'GET', // Optional; auslassen, um alle Methoden zu überwachen.
+    service: 'pfad/zu/meinem/service/hier',
+    success: (data) => {
+        console.log('Antwort des über WebSocket ausgeführten Dienstes:', data);
     },
-    fail: (fehler)=> {
-        console.log('Der über WebSocket ausgeführte Dienst ist fehlgeschlagen:', fehler);
+    fail: (error)=> {
+        console.log('Der über WebSocket ausgeführte Dienst ist fehlgeschlagen:', error);
     }
 });
 ```
 
-Jetzt können wir eine Anfrage zur Ausführung des Dienstes senden; die Antwort des Dienstes wird im oben erstellten Listener empfangen. Wir führen den Dienst so aus:
+Jetzt können wir eine Anfrage zur Ausführung des Dienstes senden; die Antwort des Dienstes wird im oben erstellten Beobachter abgerufen. Wir führen den Dienst so aus:
 
 ```js
 _ws.sendService({
-    method: 'GET', // Optional; Anfragen verwenden GET, wenn weggelassen.
-    service: 'pfad/zu/meinem/dienst/hier',
+    method: 'GET', // Optional; Anfragen verwenden GET, wenn ausgelassen.
+    service: 'pfad/zu/meinem/service/hier',
     data: {
         message: 'Hallo...'
     }
 });
 ```
 
-Um den hinzugefügten Listener zu entfernen, verwenden Sie:
+Um den hinzugefügten Beobachter zu entfernen, verwenden Sie:
 
 ```js
 _ws.removeListener(listenerReferenz);
@@ -613,11 +613,11 @@ In NGINX kann der Reverse-Proxy so konfiguriert werden:
     }
 ```
 
-> In Zeile 3, wo der `Host` definiert wird, muss der Teil `meine-app` an den entsprechenden Namen der Netuno-Anwendung angepasst werden. Wenn im Namen der Anwendung `_` vorkommt, wird es in der `Host`-Adresse durch `-` ersetzt; zum Beispiel erhält die Anwendung `meine_app` den `Host`-Wert `meine-app.local.netu.no`.
+> In Zeile 3, in der der `Host` definiert wird, muss der Teil `meine-app` auf den entsprechenden Namen der Netuno-Anwendung angepasst werden. Wenn im Anwendungsnamen `_` vorkommt, wird es in der `Host`-Adresse durch `-` ersetzt; zum Beispiel erhält die Anwendung `meine_app` dann den `Host`-Wert `meine-app.local.netu.no`.
 
 Starten Sie NGINX neu, damit die Konfiguration wirksam wird.
 
-Die in NGINX konfigurierten Domains, also die Parametrisierung von `server_name`, müssen nicht in den Hosts des Endpunkts in der Netuno-Anwendung stehen, weil in der obigen Proxy-Konfiguration der Host im HTTP-Header auf eine Standardadresse geändert wird, die von Netuno immer automatisch konfiguriert wird, sofern das Präfix mit dem Namen der Anwendung korrekt ist.
+Die in NGINX konfigurierten Domains, also die Parametrisierung des `server_name`, müssen nicht in den Hosts des Endpunkts in der Netuno-Anwendung stehen, weil in der obigen Proxy-Konfiguration der Host im HTTP-Header auf eine Standardadresse geändert wird, die von Netuno ohnehin immer automatisch konfiguriert wird, solange das Präfix mit dem Anwendungsnamen korrekt ist.
 
 Wenn der NGINX-Server Port 80 verwendet, lautet die endgültige URL:
 

@@ -19,7 +19,7 @@ Navigate within the application you are developing to the environment configurat
 
 - 📂 `config/_development.json`
 
-Check whether the URL configuration already exists; if it does not, add the URL configuration parameters at the end of the configuration file (in JSON format), for example:
+Check if the URL configuration already exists. If it doesn't, add the URL configuration parameters to the end of the configuration file (in JSON format), for example:
 
 ```json
 {
@@ -36,17 +36,17 @@ Check whether the URL configuration already exists; if it does not, add the URL 
 
 #### admin
 
-Defines the URL address prefix for the administration interface; the default is just `/`.
+Defines the URL prefix for the administration interface; the default is simply `/`.
 
 #### public
 
-Defines the URL address prefix for public static files such as images, CSS styles, and JavaScript code; the default is `/public`.
+Defines the URL prefix for static files that are public, such as images, CSS stylesheets, and JavaScript code; the default is `/public`.
 
 #### services
 
 Defines the initial URL address for the REST API web services; the default is `/services`.
 
-#### mcp
+### mcp
 
 Defines the initial URL address for the MCP protocol web endpoint; the default is `/mcp`.
 
@@ -56,16 +56,17 @@ Navigate within the application you are developing to the environment configurat
 
 - 📂 `config/_development.json`
 
-Check whether the Host (Domains) configuration already exists; if it does not, add the Host configuration parameters at the end of the configuration file (in JSON format), for example:
+Check if the Host (Domains) configuration already exists. If not, add the Host configuration parameters to the end of the configuration file (in JSON format), for example:
 
 - If there is only one host, use a string as the value:
 
 ```json
 {
-    ...
-    "host": "my-project.com",
-    ...
-}
+
+...
+"host": "my-project.com",
+
+... }
 ```
 
 - If there are multiple hosts, use an array of strings as the value:
@@ -81,40 +82,40 @@ Check whether the Host (Domains) configuration already exists; if it does not, a
 }
 ```
 
-This defines the application's global hosts/domains; any request with one of these hosts that arrives at Netuno will be processed by the application.
+This defines the global hosts/domains of the application. Any request with one of these hosts that reaches Netuno will be processed by the application.
 
-You can also define specific hosts/domains for each type of global services server that Netuno provides, for example:
+You can also define specific hosts/domains for each type of global service server that Netuno provides, for example:
 
 ```json
 {
-    ...
+...
     "host": {
         "admin": "admin.my-project.com",
         "services": ["api.my-project.com", "services.my-project.com"],
         "mcp": "mcp.my-project.com"
     },
-    ...
+...
 }
 ```
 
-If there is only one host/domain, use a string value; if there are multiple hosts/domains, use an array of strings; both are supported.
+If it's only one host/domain, use a string value; if it's multiple hosts/domains, use an array of strings. Both are supported.
 
 #### admin
 
-Defines the domain or host address for the administration interface address.
+Defines the domain or host address of the administration interface.
 
 #### services
 
-Defines the domain or host address for the REST API web services address.
+Defines the domain or host address of the REST API web services.
 
 #### mcp
 
-Defines the domain or host address for the MCP protocol endpoint address.
+Defines the domain or host address of the MCP protocol endpoint address.
 
 ## Conclusion
 
 Customizing URLs is important, both to make them more intuitive and to make them more complex and increase security.
 
-And associating the application with specific Hosts or Domains improves access management and availability.
+And associating the application with specific Hosts or Domains allows for improved access management and availability.
 
-For example, a prefix with a random sequence of characters can be added to the administration address, so only those who have memorized it will be able to access the address; this makes access harder and prevents attacks.
+For example, the administration address can be prefixed with a sequence of random characters, so only those who know it by heart will be able to access the address, making access more difficult and preventing attacks.

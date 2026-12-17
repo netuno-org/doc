@@ -1,7 +1,7 @@
 ---
-id: Column
-title: Column
-sidebar_label: Column
+id: DBColumn
+title: DBColumn
+sidebar_label: DBColumn
 ---
 
 Realiza a manipulação de colunas em base de dados.
@@ -22,7 +22,7 @@ if (!_db.checkExists().column("client", "description")) {
 
 ---
 
-#### <span style={{color: '#008000'}}>changeType</span>(<span style={{color: '#FF8000'}}>table</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
+#### <span style={{color: '#008000'}}>changeType</span>(<span style={{color: '#FF8000'}}>table</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
 ##### Attributes
 
 | NAME | TYPE | DESCRIPTION |
@@ -31,7 +31,7 @@ if (!_db.checkExists().column("client", "description")) {
 
 ##### Return
 
-( _[Column](/docs/library/objects/Column)_ )
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
 
 
 ---
@@ -58,7 +58,7 @@ if (!_db.checkExists().column("client", "description")) {
 
 ---
 
-#### <span style={{color: '#008000'}}>columnDataType</span>(<span style={{color: '#FF8000'}}>data</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>org.netuno.tritao.com.ComponentData</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
+#### <span style={{color: '#008000'}}>columnDataType</span>(<span style={{color: '#FF8000'}}>data</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>org.netuno.tritao.com.ComponentData</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
 ##### Attributes
 
 | NAME | TYPE | DESCRIPTION |
@@ -67,7 +67,7 @@ if (!_db.checkExists().column("client", "description")) {
 
 ##### Return
 
-( _[Column](/docs/library/objects/Column)_ )
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
 
 
 ---
@@ -95,7 +95,7 @@ if (!_db.checkExists().column("client", "description")) {
 
 ---
 
-#### <span style={{color: '#008000'}}>drop</span>(<span style={{color: '#FF8000'}}>table</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>column</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
+#### <span style={{color: '#008000'}}>drop</span>(<span style={{color: '#FF8000'}}>table</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>column</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
 ##### Attributes
 
 | NAME | TYPE | DESCRIPTION |
@@ -105,7 +105,7 @@ if (!_db.checkExists().column("client", "description")) {
 
 ##### Return
 
-( _[Column](/docs/library/objects/Column)_ )
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
 
 
 ---
@@ -148,6 +148,18 @@ if (!_db.checkExists().column("client", "description")) {
 | **data** | _org.netuno.tritao.com.ComponentData_ |   |
 | **value** | _string_ |   |
 
+##### Return
+
+( _string_ )
+
+
+---
+
+## getDatabaseName
+
+---
+
+#### <span style={{color: '#008000'}}>getDatabaseName</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>
 ##### Return
 
 ( _string_ )
@@ -275,14 +287,26 @@ if (!_db.checkExists().column("client", "description")) {
 
 ---
 
+## getTableName
+
+---
+
+#### <span style={{color: '#008000'}}>getTableName</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>
+##### Return
+
+( _string_ )
+
+
+---
+
 ## getType
 
 ---
 
-#### <span style={{color: '#008000'}}>getType</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>org.netuno.tritao.db.manager.Column$Type</span>
+#### <span style={{color: '#008000'}}>getType</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>org.netuno.tritao.db.manager.DBColumn$Type</span>
 ##### Return
 
-( _org.netuno.tritao.db.manager.Column$Type_ )
+( _org.netuno.tritao.db.manager.DBColumn$Type_ )
 
 
 ---
@@ -291,7 +315,7 @@ if (!_db.checkExists().column("client", "description")) {
 
 ---
 
-#### <span style={{color: '#008000'}}>insertInto</span>(<span style={{color: '#FF8000'}}>tableName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>data</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
+#### <span style={{color: '#008000'}}>insertInto</span>(<span style={{color: '#FF8000'}}>tableName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>data</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
 ##### Attributes
 
 | NAME | TYPE | DESCRIPTION |
@@ -301,7 +325,59 @@ if (!_db.checkExists().column("client", "description")) {
 
 ##### Return
 
-( _int_ )
+( _long_ )
+
+
+---
+
+## isClickHouse
+
+---
+
+#### <span style={{color: '#008000'}}>isClickHouse</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>
+##### Return
+
+( _boolean_ )
+
+
+---
+
+#### <span style={{color: '#008000'}}>isClickHouse</span>(<span style={{color: '#FF8000'}}>builder</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>org.netuno.tritao.db.Builder</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>
+##### Attributes
+
+| NAME | TYPE | DESCRIPTION |
+|---|---|---|
+| **builder** | _org.netuno.tritao.db.Builder_ |   |
+
+##### Return
+
+( _boolean_ )
+
+
+---
+
+## isDuckDB
+
+---
+
+#### <span style={{color: '#008000'}}>isDuckDB</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>
+##### Return
+
+( _boolean_ )
+
+
+---
+
+#### <span style={{color: '#008000'}}>isDuckDB</span>(<span style={{color: '#FF8000'}}>builder</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>org.netuno.tritao.db.Builder</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>
+##### Attributes
+
+| NAME | TYPE | DESCRIPTION |
+|---|---|---|
+| **builder** | _org.netuno.tritao.db.Builder_ |   |
+
+##### Return
+
+( _boolean_ )
 
 
 ---
@@ -414,6 +490,32 @@ if (!_db.checkExists().column("client", "description")) {
 
 ---
 
+## isOracle
+
+---
+
+#### <span style={{color: '#008000'}}>isOracle</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>
+##### Return
+
+( _boolean_ )
+
+
+---
+
+#### <span style={{color: '#008000'}}>isOracle</span>(<span style={{color: '#FF8000'}}>builder</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>org.netuno.tritao.db.Builder</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>
+##### Attributes
+
+| NAME | TYPE | DESCRIPTION |
+|---|---|---|
+| **builder** | _org.netuno.tritao.db.Builder_ |   |
+
+##### Return
+
+( _boolean_ )
+
+
+---
+
 ## isPostgreSQL
 
 ---
@@ -456,7 +558,7 @@ if (!_db.checkExists().column("client", "description")) {
 
 ---
 
-#### <span style={{color: '#008000'}}>rename</span>(<span style={{color: '#FF8000'}}>table</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>oldName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>newName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
+#### <span style={{color: '#008000'}}>rename</span>(<span style={{color: '#FF8000'}}>table</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>oldName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>newName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
 ##### Attributes
 
 | NAME | TYPE | DESCRIPTION |
@@ -467,7 +569,7 @@ if (!_db.checkExists().column("client", "description")) {
 
 ##### Return
 
-( _[Column](/docs/library/objects/Column)_ )
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
 
 
 ---
@@ -476,7 +578,7 @@ if (!_db.checkExists().column("client", "description")) {
 
 ---
 
-#### <span style={{color: '#008000'}}>renameIfExists</span>(<span style={{color: '#FF8000'}}>table</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>oldName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>newName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
+#### <span style={{color: '#008000'}}>renameIfExists</span>(<span style={{color: '#FF8000'}}>table</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>oldName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>, <span style={{color: '#FF8000'}}>newName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
 ##### Attributes
 
 | NAME | TYPE | DESCRIPTION |
@@ -487,7 +589,7 @@ if (!_db.checkExists().column("client", "description")) {
 
 ##### Return
 
-( _[Column](/docs/library/objects/Column)_ )
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
 
 
 ---
@@ -526,15 +628,15 @@ if (!_db.checkExists().column("client", "description")) {
 
 ---
 
-#### <span style={{color: '#008000'}}>setDefault</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
+#### <span style={{color: '#008000'}}>setDefault</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
 ##### Return
 
-( _[Column](/docs/library/objects/Column)_ )
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
 
 
 ---
 
-#### <span style={{color: '#008000'}}>setDefault</span>(<span style={{color: '#FF8000'}}>_default</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
+#### <span style={{color: '#008000'}}>setDefault</span>(<span style={{color: '#FF8000'}}>_default</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
 ##### Attributes
 
 | NAME | TYPE | DESCRIPTION |
@@ -543,12 +645,12 @@ if (!_db.checkExists().column("client", "description")) {
 
 ##### Return
 
-( _[Column](/docs/library/objects/Column)_ )
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
 
 
 ---
 
-#### <span style={{color: '#008000'}}>setDefault</span>(<span style={{color: '#FF8000'}}>_default</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>double</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
+#### <span style={{color: '#008000'}}>setDefault</span>(<span style={{color: '#FF8000'}}>_default</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>double</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
 ##### Attributes
 
 | NAME | TYPE | DESCRIPTION |
@@ -557,12 +659,12 @@ if (!_db.checkExists().column("client", "description")) {
 
 ##### Return
 
-( _[Column](/docs/library/objects/Column)_ )
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
 
 
 ---
 
-#### <span style={{color: '#008000'}}>setDefault</span>(<span style={{color: '#FF8000'}}>_default</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>float</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
+#### <span style={{color: '#008000'}}>setDefault</span>(<span style={{color: '#FF8000'}}>_default</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>float</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
 ##### Attributes
 
 | NAME | TYPE | DESCRIPTION |
@@ -571,26 +673,12 @@ if (!_db.checkExists().column("client", "description")) {
 
 ##### Return
 
-( _[Column](/docs/library/objects/Column)_ )
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
 
 
 ---
 
-#### <span style={{color: '#008000'}}>setDefault</span>(<span style={{color: '#FF8000'}}>_default</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
-##### Attributes
-
-| NAME | TYPE | DESCRIPTION |
-|---|---|---|
-| **_default** | _int_ |   |
-
-##### Return
-
-( _[Column](/docs/library/objects/Column)_ )
-
-
----
-
-#### <span style={{color: '#008000'}}>setDefault</span>(<span style={{color: '#FF8000'}}>_default</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
+#### <span style={{color: '#008000'}}>setDefault</span>(<span style={{color: '#FF8000'}}>_default</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
 ##### Attributes
 
 | NAME | TYPE | DESCRIPTION |
@@ -599,12 +687,12 @@ if (!_db.checkExists().column("client", "description")) {
 
 ##### Return
 
-( _[Column](/docs/library/objects/Column)_ )
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
 
 
 ---
 
-#### <span style={{color: '#008000'}}>setDefault</span>(<span style={{color: '#FF8000'}}>_default</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
+#### <span style={{color: '#008000'}}>setDefault</span>(<span style={{color: '#FF8000'}}>_default</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
 ##### Attributes
 
 | NAME | TYPE | DESCRIPTION |
@@ -613,7 +701,7 @@ if (!_db.checkExists().column("client", "description")) {
 
 ##### Return
 
-( _[Column](/docs/library/objects/Column)_ )
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
 
 
 ---
@@ -622,10 +710,10 @@ if (!_db.checkExists().column("client", "description")) {
 
 ---
 
-#### <span style={{color: '#008000'}}>setDefaultAsCurrentDate</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
+#### <span style={{color: '#008000'}}>setDefaultAsCurrentDate</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
 ##### Return
 
-( _[Column](/docs/library/objects/Column)_ )
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
 
 
 ---
@@ -634,10 +722,10 @@ if (!_db.checkExists().column("client", "description")) {
 
 ---
 
-#### <span style={{color: '#008000'}}>setDefaultAsCurrentTime</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
+#### <span style={{color: '#008000'}}>setDefaultAsCurrentTime</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
 ##### Return
 
-( _[Column](/docs/library/objects/Column)_ )
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
 
 
 ---
@@ -646,10 +734,10 @@ if (!_db.checkExists().column("client", "description")) {
 
 ---
 
-#### <span style={{color: '#008000'}}>setDefaultAsCurrentTimeStamp</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
+#### <span style={{color: '#008000'}}>setDefaultAsCurrentTimeStamp</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
 ##### Return
 
-( _[Column](/docs/library/objects/Column)_ )
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
 
 
 ---
@@ -658,10 +746,10 @@ if (!_db.checkExists().column("client", "description")) {
 
 ---
 
-#### <span style={{color: '#008000'}}>setDefaultAsNewUUID</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
+#### <span style={{color: '#008000'}}>setDefaultAsNewUUID</span>() : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
 ##### Return
 
-( _[Column](/docs/library/objects/Column)_ )
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
 
 
 ---
@@ -670,7 +758,7 @@ if (!_db.checkExists().column("client", "description")) {
 
 ---
 
-#### <span style={{color: '#008000'}}>setMaxLength</span>(<span style={{color: '#FF8000'}}>maxLength</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
+#### <span style={{color: '#008000'}}>setMaxLength</span>(<span style={{color: '#FF8000'}}>maxLength</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
 ##### Attributes
 
 | NAME | TYPE | DESCRIPTION |
@@ -679,7 +767,7 @@ if (!_db.checkExists().column("client", "description")) {
 
 ##### Return
 
-( _[Column](/docs/library/objects/Column)_ )
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
 
 
 ---
@@ -688,7 +776,7 @@ if (!_db.checkExists().column("client", "description")) {
 
 ---
 
-#### <span style={{color: '#008000'}}>setName</span>(<span style={{color: '#FF8000'}}>name</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
+#### <span style={{color: '#008000'}}>setName</span>(<span style={{color: '#FF8000'}}>name</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
 ##### Attributes
 
 | NAME | TYPE | DESCRIPTION |
@@ -697,7 +785,7 @@ if (!_db.checkExists().column("client", "description")) {
 
 ##### Return
 
-( _[Column](/docs/library/objects/Column)_ )
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
 
 
 ---
@@ -706,7 +794,7 @@ if (!_db.checkExists().column("client", "description")) {
 
 ---
 
-#### <span style={{color: '#008000'}}>setNotNull</span>(<span style={{color: '#FF8000'}}>notNull</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
+#### <span style={{color: '#008000'}}>setNotNull</span>(<span style={{color: '#FF8000'}}>notNull</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
 ##### Attributes
 
 | NAME | TYPE | DESCRIPTION |
@@ -715,7 +803,7 @@ if (!_db.checkExists().column("client", "description")) {
 
 ##### Return
 
-( _[Column](/docs/library/objects/Column)_ )
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
 
 
 ---
@@ -724,7 +812,7 @@ if (!_db.checkExists().column("client", "description")) {
 
 ---
 
-#### <span style={{color: '#008000'}}>setPrecision</span>(<span style={{color: '#FF8000'}}>precision</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
+#### <span style={{color: '#008000'}}>setPrecision</span>(<span style={{color: '#FF8000'}}>precision</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
 ##### Attributes
 
 | NAME | TYPE | DESCRIPTION |
@@ -733,7 +821,7 @@ if (!_db.checkExists().column("client", "description")) {
 
 ##### Return
 
-( _[Column](/docs/library/objects/Column)_ )
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
 
 
 ---
@@ -742,7 +830,7 @@ if (!_db.checkExists().column("client", "description")) {
 
 ---
 
-#### <span style={{color: '#008000'}}>setPrimaryKey</span>(<span style={{color: '#FF8000'}}>primaryKey</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
+#### <span style={{color: '#008000'}}>setPrimaryKey</span>(<span style={{color: '#FF8000'}}>primaryKey</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>boolean</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
 ##### Attributes
 
 | NAME | TYPE | DESCRIPTION |
@@ -751,7 +839,7 @@ if (!_db.checkExists().column("client", "description")) {
 
 ##### Return
 
-( _[Column](/docs/library/objects/Column)_ )
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
 
 
 ---
@@ -760,7 +848,7 @@ if (!_db.checkExists().column("client", "description")) {
 
 ---
 
-#### <span style={{color: '#008000'}}>setScale</span>(<span style={{color: '#FF8000'}}>scale</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
+#### <span style={{color: '#008000'}}>setScale</span>(<span style={{color: '#FF8000'}}>scale</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
 ##### Attributes
 
 | NAME | TYPE | DESCRIPTION |
@@ -769,7 +857,25 @@ if (!_db.checkExists().column("client", "description")) {
 
 ##### Return
 
-( _[Column](/docs/library/objects/Column)_ )
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
+
+
+---
+
+## setTableName
+
+---
+
+#### <span style={{color: '#008000'}}>setTableName</span>(<span style={{color: '#FF8000'}}>tableName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
+##### Attributes
+
+| NAME | TYPE | DESCRIPTION |
+|---|---|---|
+| **tableName** | _string_ |   |
+
+##### Return
+
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
 
 
 ---
@@ -778,7 +884,7 @@ if (!_db.checkExists().column("client", "description")) {
 
 ---
 
-#### <span style={{color: '#008000'}}>setType</span>(<span style={{color: '#FF8000'}}>typeName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
+#### <span style={{color: '#008000'}}>setType</span>(<span style={{color: '#FF8000'}}>typeName</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
 ##### Attributes
 
 | NAME | TYPE | DESCRIPTION |
@@ -787,21 +893,21 @@ if (!_db.checkExists().column("client", "description")) {
 
 ##### Return
 
-( _[Column](/docs/library/objects/Column)_ )
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
 
 
 ---
 
-#### <span style={{color: '#008000'}}>setType</span>(<span style={{color: '#FF8000'}}>type</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>org.netuno.tritao.db.manager.Column$Type</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Column](/docs/library/objects/Column)</span>
+#### <span style={{color: '#008000'}}>setType</span>(<span style={{color: '#FF8000'}}>type</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>org.netuno.tritao.db.manager.DBColumn$Type</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[DBColumn](/docs/library/objects/DBColumn)</span>
 ##### Attributes
 
 | NAME | TYPE | DESCRIPTION |
 |---|---|---|
-| **type** | _org.netuno.tritao.db.manager.Column$Type_ |   |
+| **type** | _org.netuno.tritao.db.manager.DBColumn$Type_ |   |
 
 ##### Return
 
-( _[Column](/docs/library/objects/Column)_ )
+( _[DBColumn](/docs/library/objects/DBColumn)_ )
 
 
 ---

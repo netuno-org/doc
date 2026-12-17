@@ -1,17 +1,17 @@
 ---
 sidebar_position: 9
 id: settings
-title: Configurazioni
-sidebar_label: Configurazioni
+title: Impostazioni
+sidebar_label: Impostazioni
 ---
 
-Il sistema di parametri chiave/valore gestiti dall'editor di contenuti, senza bisogno di codice.
+Il sistema di parametri chiave/valore gestiti dall'editor dei contenuti, senza bisogno di codice.
 
 ## Introduzione
 
-**Configurazioni** è un sistema di parametri chiave/valore, gestiti dall'editor di contenuti nel backoffice — pensato per valori del sito web che cambiano spesso o variano per lingua (es.: numero di telefono, indirizzo, link di social network, un'immagine di logo), senza dover mettere mano al codice.
+**Impostazioni** è un sistema di parametri chiave/valore, gestiti dall'editor dei contenuti nel backoffice — pensato per valori del sito web che cambiano spesso o variano per lingua (es.: numero di telefono, indirizzo, link ai social network, un'immagine del logo), senza dover mettere mano al codice.
 
-Comprende tre formulari nel backoffice:
+Coinvolge tre moduli nel backoffice:
 
 - **Tipo** (`configuration_parameter_type`)
 - **Parametro** (`configuration_parameter`)
@@ -19,7 +19,7 @@ Comprende tre formulari nel backoffice:
 
 ## Tipo
 
-Definisce che tipo di valore accetta un Parametro. Ha solo **Codice** (`code`) e **Nome** (`name`). Sono già creati per impostazione predefinita:
+Definisce quale tipo di valore accetta un Parametro. Ha solo **Codice** (`code`) e **Nome** (`name`). Sono già creati per impostazione predefinita:
 
 | Codice | Nome |
 |---|---|
@@ -40,16 +40,16 @@ Definisce una "chiave" di configurazione — **Codice** (`code`, usato nel codic
 
 ### Valori senza lingua (fallback generico)
 
-Se il campo **Lingua** di una Configurazione viene lasciato vuoto, quel valore diventa il **fallback per tutte le lingue** che non hanno un proprio valore definito per quel parametro. Questo evita di dover duplicare lo stesso valore (es.: un numero di telefono uguale in tutte le lingue) in ogni lingua separatamente — lo si definisce una volta, senza lingua associata, e si definisce un valore specifico per lingua solo dove è davvero diverso.
+Se il campo **Lingua** di una Configurazione rimane vuoto, quel valore viene usato come **fallback per tutte le lingue** che non hanno un valore proprio definito per quel parametro. Questo evita di dover duplicare lo stesso valore (es.: un numero di telefono uguale in tutte le lingue) per ogni lingua separatamente — si definisce una sola volta, senza lingua associata, e si definisce un valore specifico per lingua solo dove è davvero diverso.
 
 ## Programmaticamente
 
 La classe `website/src/common/Cluar.js` mette a disposizione funzioni per leggere le configurazioni:
 
-- `Cluar.configuration(parametro)` — ottiene il valore di un parametro nella lingua corrente; se non c'è un valore per quella lingua, usa il valore senza lingua (fallback); se non esiste nessuno dei due, restituisce il nome stesso del parametro (utile per notare rapidamente una configurazione mancante).
-- `Cluar.configurationNumber(parametro)` — come sopra, ma converte il valore in numero (0 se non è numerico).
-- `Cluar.configurationMultilines(parametro)` — come sopra, ma converte gli a capo in `<br>`.
+- `Cluar.configuration(parametro)` — ottiene il valore di un parametro nella lingua corrente; se non esiste un valore per quella lingua, usa il valore senza lingua (fallback); se non esiste nessuno dei due, restituisce il nome stesso del parametro (utile per notare rapidamente una configurazione mancante).
+- `Cluar.configurationNumber(parametro)` — analogo, ma converte il valore in numero (0 se non è numerico).
+- `Cluar.configurationMultilines(parametro)` — analogo, ma converte le interruzioni di riga in `<br>`.
 
-## Passo successivo
+## Prossimo passo
 
-Esplora le [Traduzioni](/docs/academy/cluar/translations).
+Esplora i [Dizionari](/docs/academy/cluar/translations).

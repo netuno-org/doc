@@ -4,25 +4,25 @@ title: Oracle
 sidebar_label: Oracle
 ---
 
-## DockerでのOracleの設定
+## Oracle Configuration in Docker
 
-Dockerがインストールされている環境では、Oracle Database Freeをコンテナで実行できます。これには、単一の`docker run`コマンドを使用する方法と、`docker-compose.yml`ファイルを使用する方法の2つがあります。
+With Docker installed, you can run Oracle Database Free in a container. There are two ways to do it: with a single `docker run` command, or with a `docker-compose.yml` file.
 
-#### オプション1: Docker run
+#### Option 1: Docker run
 
-次のコマンドを実行してOracleイメージをダウンロードし、コンテナを起動します:
+Run the following command to download the Oracle image and start the container:
 
 ```shell
 docker run -d --name oracle-free -p 1521:1521 -e ORACLE_PWD=secret123 container-registry.oracle.com/database/free
 ```
 
-- `--name oracle-free` はコンテナ名です。
-- `-p 1521:1521` はOracleの標準ポートをマシンに公開します。
-- `-e ORACLE_PWD=secret123` は管理者ユーザー `sys` のパスワードを設定します。
+- `--name oracle-free` is the name of the container.
+- `-p 1521:1521` exposes Oracle's default port on your machine.
+- `-e ORACLE_PWD=secret123` sets the password of the `sys` administrator user.
 
-#### オプション2: Docker Compose
+#### Option 2: Docker Compose
 
-次の内容で `docker-compose.yml` ファイルを作成します:
+Create a `docker-compose.yml` file with the following content:
 
 ```yaml
 services:
@@ -41,99 +41,99 @@ volumes:
   oracle-data:
 ```
 
-`oracle-data` ボリュームはデータベースのファイルを保存するため、コンテナが削除されてもデータは失われません。
+The `oracle-data` volume keeps the database files, so your data is not lost when the container is removed.
 
-次にコンテナを起動します:
+Then start the container:
 
 ```shell
 docker compose up -d
 ```
 
-#### Oracleの準備完了を確認する
+#### Check that Oracle is ready
 
-初回起動/初期化には数分かかる場合があります。コンテナのログを確認してください:
+The first startup can take a few minutes. Follow the container logs:
 
 ```shell
 docker logs -f oracle-free
 ```
 
-`DATABASE IS READY TO USE!` というメッセージが表示されたら、Oracleの準備は完了です。
+When the message `DATABASE IS READY TO USE!` appears, Oracle is ready.
 
-## Netuno用のユーザーを作成する
+## Create a User for Netuno
 
-NetunoがOracleに接続するには、データベースに専用のユーザーが必要です。Oracleではユーザーとそのスキーマは同じものなので、Netunoが作成するテーブルはこのユーザーに属します。
+Netuno needs its own database user to connect to Oracle. In Oracle, a user and its schema are the same thing, so the tables created by Netuno will belong to this user.
 
-#### 1. 管理者としてデータベースに接続する
+#### 1. Connect to the database as administrator
 
-コンテナ内でSQL\*Plusを開き、`sys` ユーザーと `ORACLE_PWD` で定義したパスワードで認証します:
+Open SQL\*Plus inside the container, logged in as the `sys` user with the password defined in `ORACLE_PWD`:
 
 ```shell
 docker exec -it oracle-free sqlplus sys/secret123@//localhost:1521/FREEPDB1 as sysdba
 ```
 
-- `oracle-free` はコンテナ名です。
-- `sys/secret123` は管理者ユーザーとそのパスワードです。
-- `//localhost:1521/FREEPDB1` はOracle Database Freeでそのまま利用できるプラガブルデータベース（PDB）`FREEPDB1` に接続します。
-- `as sysdba` は管理者権限でセッションを開きます。
+- `oracle-free` is the name of the container.
+- `sys/secret123` is the administrator user and its password.
+- `//localhost:1521/FREEPDB1` connects to `FREEPDB1`, the pluggable database (PDB) that comes ready to use in Oracle Database Free.
+- `as sysdba` opens the session with administrator privileges.
 
-#### 2. プラガブルデータベースを選択する
+#### 2. Select the pluggable database
 
-セッションが `FREEPDB1` 内で動作していることを確認してください。これにより、ユーザーはルートコンテナ（`CDB$ROOT`）ではなく、ここに作成されます:
+Make sure the session is working inside `FREEPDB1`, so that the user is created there and not in the root container (`CDB$ROOT`):
 
 ```sql
 ALTER SESSION SET CONTAINER = FREEPDB1;
 ```
 
-> 上記の接続はすでに `FREEPDB1` を指しているため、このコマンドは確認のみになりますが、PDBを指定せずに接続した場合は必須です。
+> Since the connection above already points to `FREEPDB1`, this command only confirms it, but it is required if you connected without specifying the PDB.
 
-#### 3. ユーザーを作成する
+#### 3. Create the user
 
-`netuno` ユーザーをパスワード付きで作成し、テーブルが保存される `users` 表領域（テーブルスペース）を使用できるようにします:
+Create the `netuno` user with its password and allow it to use space in the `users` tablespace, where its tables will be stored:
 
 ```sql
 CREATE USER netuno IDENTIFIED BY "secret123" QUOTA UNLIMITED ON users;
 ```
 
-#### 4. 権限を付与する
+#### 4. Grant the permissions
 
-Netunoが接続し、自身の構造を管理するために必要な権限をユーザーに付与します:
+Give the user the permissions needed for Netuno to connect and manage its own structure:
 
 ```sql
 GRANT CREATE SESSION, CREATE TABLE, CREATE SEQUENCE, CREATE VIEW TO netuno;
 ```
 
-- `CREATE SESSION` はユーザーがデータベースに接続できるようにします。
-- `CREATE TABLE` はユーザーがテーブルを作成できるようにします。
-- `CREATE SEQUENCE` はID生成に使用されるシーケンスを作成できるようにします。
-- `CREATE VIEW` はビューを作成できるようにします。
+- `CREATE SESSION` allows the user to connect to the database.
+- `CREATE TABLE` allows the user to create tables.
+- `CREATE SEQUENCE` allows the user to create sequences, used to generate the IDs.
+- `CREATE VIEW` allows the user to create views.
 
-#### 5. SQL\*Plusを終了する
+#### 5. Exit SQL\*Plus
 
 ```sql
 EXIT;
 ```
 
-`netuno` ユーザーは、Netunoアプリケーションの設定で使用する準備ができました。
+The `netuno` user is now ready to be used in the Netuno application configuration.
 
-## 新しいアプリケーションを作成する
+## Create a new application
 
-Oracleに接続する新しいアプリケーションをNetunoで作成するには、Netunoで新しいアプリケーションを作成する通常の手順に従い、データベースエンジンとして *oracle* を選択します。
+To create a new application in Netuno connected to Oracle, follow the normal steps for creating a new application in Netuno and choose the *oracle* database engine.
 
-その後、チュートリアルの手順に従ってください:
+So follow the tutorial steps:
 
-Oracleデータベースエンジンを選択すると、Oracleデータベースへの接続に必要な情報の入力が求められます。
+After choosing the Oracle database engine, you will be asked for the data to make the connection to the Oracle database.
 
-## アプリケーション設定を変更する
+## Change the application configuration
 
-アプリケーションがOracleで動作し、Oracleをアプリケーションのメインデータベースとして使用するようにするには、次の環境設定を変更します:
+For an application to work with Oracle and thus start using Oracle as the application's main database, change the environment settings in:
 
 ```
-/web/app/あなたのアプリ/config/_development.json
-/web/app/あなたのアプリ/config/_production.json
-/web/app/あなたのアプリ/config/_あなたの環境.json
+/web/app/YOUR_APP/config/_development.json
+/web/app/YOUR_APP/config/_production.json
+/web/app/YOUR_APP/config/_YOUR_ENVIRONMENT.json
 ```
 
-設定は次のように行います:
+The configuration should be done as follows:
 
 ```
     ...
@@ -151,4 +151,4 @@ Oracleデータベースエンジンを選択すると、Oracleデータベー�
     ...
 ```
 
-代替データベースとして接続し、メインデータベースとして使用しない場合は、_"default"_ をこの接続に希望する名前に変更してください。
+If you want to connect as an alternative rather than the main database, then change _"default"_ to the desired name for this connection.

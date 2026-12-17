@@ -4,25 +4,25 @@ title: Oracle
 sidebar_label: Oracle
 ---
 
-## Configurarea Oracle în Docker
+## Oracle Configuration in Docker
 
-Cu Docker instalat, este posibil să rulați Oracle Database Free într-un container. Există două moduri de a face acest lucru: cu o singură comandă `docker run` sau cu un fișier `docker-compose.yml`.
+With Docker installed, you can run Oracle Database Free in a container. There are two ways to do it: with a single `docker run` command, or with a `docker-compose.yml` file.
 
-#### Opțiunea 1: Docker run
+#### Option 1: Docker run
 
-Rulați următoarea comandă pentru a descărca imaginea Oracle și a porni containerul:
+Run the following command to download the Oracle image and start the container:
 
 ```shell
 docker run -d --name oracle-free -p 1521:1521 -e ORACLE_PWD=secret123 container-registry.oracle.com/database/free
 ```
 
-- `--name oracle-free` este numele containerului.
-- `-p 1521:1521` expune portul standard Oracle pe mașina dvs.
-- `-e ORACLE_PWD=secret123` definește parola utilizatorului administrator `sys`.
+- `--name oracle-free` is the name of the container.
+- `-p 1521:1521` exposes Oracle's default port on your machine.
+- `-e ORACLE_PWD=secret123` sets the password of the `sys` administrator user.
 
-#### Opțiunea 2: Docker Compose
+#### Option 2: Docker Compose
 
-Creați un fișier `docker-compose.yml` cu următorul conținut:
+Create a `docker-compose.yml` file with the following content:
 
 ```yaml
 services:
@@ -41,99 +41,99 @@ volumes:
   oracle-data:
 ```
 
-Volumul `oracle-data` păstrează fișierele bazei de date, astfel încât datele să nu se piardă atunci când containerul este eliminat.
+The `oracle-data` volume keeps the database files, so your data is not lost when the container is removed.
 
-Apoi porniți containerul:
+Then start the container:
 
 ```shell
 docker compose up -d
 ```
 
-#### Verificați dacă Oracle este gata
+#### Check that Oracle is ready
 
-Prima pornire/inițializare poate dura câteva minute. Urmăriți logurile containerului:
+The first startup can take a few minutes. Follow the container logs:
 
 ```shell
 docker logs -f oracle-free
 ```
 
-Când apare mesajul `DATABASE IS READY TO USE!`, Oracle este gata.
+When the message `DATABASE IS READY TO USE!` appears, Oracle is ready.
 
-## Creați un utilizator pentru Netuno
+## Create a User for Netuno
 
-Netuno are nevoie de propriul utilizator în baza de date pentru a se conecta la Oracle. În Oracle, un utilizator și schema sa sunt același lucru, așa că tabelele create de Netuno vor aparține acestui utilizator.
+Netuno needs its own database user to connect to Oracle. In Oracle, a user and its schema are the same thing, so the tables created by Netuno will belong to this user.
 
-#### 1. Conectați-vă la baza de date ca administrator
+#### 1. Connect to the database as administrator
 
-Deschideți SQL\*Plus în interiorul containerului, autentificat cu utilizatorul `sys` și parola definită în `ORACLE_PWD`:
+Open SQL\*Plus inside the container, logged in as the `sys` user with the password defined in `ORACLE_PWD`:
 
 ```shell
 docker exec -it oracle-free sqlplus sys/secret123@//localhost:1521/FREEPDB1 as sysdba
 ```
 
-- `oracle-free` este numele containerului.
-- `sys/secret123` este utilizatorul administrator și parola sa.
-- `//localhost:1521/FREEPDB1` se conectează la `FREEPDB1`, baza de date plugabilă (PDB) care vine gata de utilizare în Oracle Database Free.
-- `as sysdba` deschide sesiunea cu privilegii de administrator.
+- `oracle-free` is the name of the container.
+- `sys/secret123` is the administrator user and its password.
+- `//localhost:1521/FREEPDB1` connects to `FREEPDB1`, the pluggable database (PDB) that comes ready to use in Oracle Database Free.
+- `as sysdba` opens the session with administrator privileges.
 
-#### 2. Selectați baza de date plugabilă
+#### 2. Select the pluggable database
 
-Asigurați-vă că sesiunea lucrează în `FREEPDB1`, astfel încât utilizatorul să fie creat acolo și nu în containerul rădăcină (`CDB$ROOT`):
+Make sure the session is working inside `FREEPDB1`, so that the user is created there and not in the root container (`CDB$ROOT`):
 
 ```sql
 ALTER SESSION SET CONTAINER = FREEPDB1;
 ```
 
-> Deoarece conexiunea de mai sus indică deja `FREEPDB1`, această comandă doar o confirmă, dar este obligatorie dacă v-ați conectat fără a specifica PDB-ul.
+> Since the connection above already points to `FREEPDB1`, this command only confirms it, but it is required if you connected without specifying the PDB.
 
-#### 3. Creați utilizatorul
+#### 3. Create the user
 
-Creați utilizatorul `netuno` cu parola sa și permiteți-i să folosească spațiu în tablespace-ul `users`, unde vor fi stocate tabelele sale:
+Create the `netuno` user with its password and allow it to use space in the `users` tablespace, where its tables will be stored:
 
 ```sql
 CREATE USER netuno IDENTIFIED BY "secret123" QUOTA UNLIMITED ON users;
 ```
 
-#### 4. Acordați permisiunile
+#### 4. Grant the permissions
 
-Acordați utilizatorului permisiunile necesare pentru ca Netuno să se conecteze și să își gestioneze propria structură:
+Give the user the permissions needed for Netuno to connect and manage its own structure:
 
 ```sql
 GRANT CREATE SESSION, CREATE TABLE, CREATE SEQUENCE, CREATE VIEW TO netuno;
 ```
 
-- `CREATE SESSION` permite utilizatorului să se conecteze la baza de date.
-- `CREATE TABLE` permite utilizatorului să creeze tabele.
-- `CREATE SEQUENCE` permite utilizatorului să creeze secvențe, utilizate pentru generarea ID-urilor.
-- `CREATE VIEW` permite utilizatorului să creeze view-uri.
+- `CREATE SESSION` allows the user to connect to the database.
+- `CREATE TABLE` allows the user to create tables.
+- `CREATE SEQUENCE` allows the user to create sequences, used to generate the IDs.
+- `CREATE VIEW` allows the user to create views.
 
-#### 5. Ieșiți din SQL\*Plus
+#### 5. Exit SQL\*Plus
 
 ```sql
 EXIT;
 ```
 
-Utilizatorul `netuno` este acum gata pentru a fi utilizat în configurarea aplicației Netuno.
+The `netuno` user is now ready to be used in the Netuno application configuration.
 
-## Creați o aplicație nouă
+## Create a new application
 
-Pentru a crea o aplicație nouă în Netuno conectată la Oracle, urmați pașii normali de creare a unei aplicații noi în Netuno și alegeți motorul de bază de date *oracle*.
+To create a new application in Netuno connected to Oracle, follow the normal steps for creating a new application in Netuno and choose the *oracle* database engine.
 
-Așadar, urmați pașii tutorialului:
+So follow the tutorial steps:
 
-După ce alegeți motorul de bază de date Oracle, vi se vor solicita datele pentru realizarea conexiunii la baza de date Oracle.
+After choosing the Oracle database engine, you will be asked for the data to make the connection to the Oracle database.
 
-## Modificarea configurației aplicațiilor
+## Change the application configuration
 
-Pentru ca o aplicație să poată lucra cu Oracle și să înceapă astfel să utilizeze Oracle ca bază de date principală a aplicației, modificați configurațiile de mediu în:
+For an application to work with Oracle and thus start using Oracle as the application's main database, change the environment settings in:
 
 ```
-/web/app/APLICATIA_TA/config/_development.json
-/web/app/APLICATIA_TA/config/_production.json
-/web/app/APLICATIA_TA/config/_AMBIENTUL_TAU.json
+/web/app/YOUR_APP/config/_development.json
+/web/app/YOUR_APP/config/_production.json
+/web/app/YOUR_APP/config/_YOUR_ENVIRONMENT.json
 ```
 
-Configurația trebuie făcută în felul următor:
+The configuration should be done as follows:
 
 ```
     ...
@@ -151,4 +151,4 @@ Configurația trebuie făcută în felul următor:
     ...
 ```
 
-Dacă doriți să vă conectați ca o bază de date alternativă și nu principală, atunci schimbați _"default"_ cu numele dorit pentru această conexiune.
+If you want to connect as an alternative rather than the main database, then change _"default"_ to the desired name for this connection.

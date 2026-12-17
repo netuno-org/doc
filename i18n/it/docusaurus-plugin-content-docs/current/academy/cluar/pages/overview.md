@@ -14,18 +14,18 @@ Ogni pagina appartiene a un'organizzazione. Le pagine possono avere sottopagine 
 | Campo | Descrizione |
 |---|---|
 | **Titolo** (`title`) | Titolo della pagina. |
-| **Collegamento** (`link`) | L'URL della pagina (es.: `/chi-siamo`). |
+| **Link** (`link`) | L'URL della pagina (es.: `/chi-siamo`). |
 | **Lingua** (`language_id`) | Lingua a cui appartiene questa pagina. |
-| **Padre** (`parent_id`) | Pagina padre, usata per costruire gerarchia/breadcrumb e sottomenu. |
-| **Template** (`template`) | Template usato per renderizzare la pagina (vedi [Template](/docs/academy/cluar/templates)). È un select nel modulo, popolato dinamicamente con le cartelle esistenti in `website/src/pages/Template/`. |
-| **Stato** (`status_id`) | Bozza o Pubblicata — riflette lo stato della versione attuale. |
+| **Genitore** (`parent_id`) | Pagina genitore, usata per costruire gerarchia/breadcrumb e sottomenu. |
+| **Template** (`template`) | Template usato per renderizzare la pagina (vedi [Template](/docs/academy/cluar/templates)). È una select nel modulo, popolata dinamicamente con le cartelle esistenti in `website/src/pages/Template/`. |
+| **Stato** (`status_id`) | Bozza o Pubblicata — riflette lo stato della versione corrente. |
 | **Menu** (`menu`) | Se selezionato, la pagina appare nel menu di navigazione. |
-| **Titolo Menu** (`menu_title`) | Titolo alternativo da mostrare nel menu (se vuoto, usa il Titolo della pagina). |
+| **Titolo menu** (`menu_title`) | Titolo alternativo da mostrare nel menu (se vuoto, usa il Titolo della pagina). |
 | **Navigabile** (`navigable`) | Controlla se la pagina è accessibile direttamente (anche senza apparire nel menu). |
 | **Ordine** (`sorter`) | Posizione della pagina tra le sue "sorelle" (stesso `parent_id`). |
 | **Descrizione** / **Parole chiave** | Meta tag SEO (`<meta name="description">` / `<meta name="keywords">`). |
-| **Descrizione per i Social Network** / **Immagine per i Social Network** | Usate nei tag Open Graph (`og:description`, `og:image`) quando la pagina viene condivisa. |
+| **Descrizione per i social media** / **Immagine per i social media** | Usate nei tag Open Graph (`og:description`, `og:image`) quando la pagina viene condivisa. |
 
-## Passo successivo
+## Prossimo passo
 
-Ogni pagina ha più versioni e passa attraverso un flusso di pubblicazione — vedi [Versioni e Pubblicazione](/docs/academy/cluar/pages/versions-publishing).
+Ogni pagina ha diverse versioni e segue un flusso di pubblicazione — vedi [Versioni e pubblicazione](/docs/academy/cluar/pages/versions-publishing).
