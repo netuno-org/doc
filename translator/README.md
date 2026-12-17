@@ -41,22 +41,44 @@ Or from inside the `translator/` folder:
 bun run translate
 ```
 
-The script asks for the target language (the prompts are in Portuguese):
+The script asks for the target languages (the prompts are in Portuguese):
 
 ```
-Escolha o idioma de destino:
+Escolha o(s) idioma(s) de destino:
 
 1. English (US)
-2. English (UK)
-3. Português (Portugal)
+2. Spanish (Spain)
+3. French
 ...
 
-Idioma:
+Vários: separados por vírgula ou espaço (2,3,5), intervalo (2-5) ou "todos".
+
+Idioma(s):
 ```
 
-Type the language number and press Enter. The script prints how many files
-need translating (`X de Y ficheiros para traduzir.`), then each translated
-file, and `Tradução concluída.` ("Translation complete.") at the end.
+Type one or more language numbers and press Enter:
+
+| Answer | Languages |
+|---|---|
+| `2` | Spanish only |
+| `2,3,5` or `2 3 5` | Spanish, French and Italian |
+| `2-5` | from 2 to 5 |
+| `1, 4-6` | numbers and ranges can be mixed |
+| `todos` | every language in the list |
+
+The selected languages are translated at the same time. Every line the script
+prints starts with the language code (`[es] 11 de 128 ficheiros para
+traduzir.`), followed by each translated file and `Tradução concluída.`
+("Translation complete.") when that language ends. With several languages,
+`Tradução concluída: N idiomas.` is printed when all of them end.
+
+At most 30 files are translated at the same time (`CONCURRENCY`), counting
+every language together, so choosing many languages doesn't send more
+requests to DeepSeek at once.
+
+If one language stops with an error (for example `Pasta de consulta não
+encontrada`), the others keep going. The script lists what failed at the end
+and exits with code 1.
 
 Only files whose Portuguese source changed since the last run are translated
 (see [Incremental translation](#incremental-translation)). To translate every
@@ -95,7 +117,7 @@ Portuguese is always the source language.
 
 ## Docusaurus configuration
 
-On every run, the language code is added to `i18n.locales` in
+On every run, the selected language codes are added to `i18n.locales` in
 `docusaurus.config.js` and `docusaurus.config.sample.js` (in the project root),
 if it isn't there yet, so the language shows up in the site's language menu.
 
@@ -230,6 +252,6 @@ Existing translations only get translated anchors after running with
 | Source and destination folders | `src/index.ts` |
 | Copied library folders (`LIBRARY_FOLDERS`) | `src/library/index.ts` |
 | Reference library folders | `library/<code>/` |
-| Number of files translated in parallel (`CONCURRENCY`, 30) | `src/index.ts` |
+| Number of files translated in parallel, all languages together (`CONCURRENCY`, 30) | `src/index.ts` |
 | Model and prompt | `src/llm/index.ts` |
 | Translation hashes | `hashes/<code>.json` |

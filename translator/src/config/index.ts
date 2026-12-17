@@ -5,13 +5,14 @@ export const CONFIG_FILES = ["docusaurus.config.js", "docusaurus.config.sample.j
 
 const LOCALES_PATTERN = /(locales:\s*\[)([^\]]*)(\])/;
 
-// Adds the language code to `i18n.locales` in each config file that doesn't have it yet.
-// Returns the files that were changed.
-export async function addLocale(
+// Adds the language codes to `i18n.locales` in each config file that doesn't have them yet.
+// Every file is written once, so it is safe to call with several languages.
+// Returns the codes added to each changed file.
+export async function addLocales(
   projectPath: string,
-  languageCode: string,
-): Promise<string[]> {
-  const changed: string[] = [];
+  languageCodes: string[],
+): Promise<Record<string, string[]>> {
+  const changed: Record<string, string[]> = {};
 
   for (const fileName of CONFIG_FILES) {
     const filePath = path.join(projectPath, fileName);
@@ -30,16 +31,17 @@ export async function addLocale(
     }
 
     const [, start, list, end] = match;
-    const locales = [...list!.matchAll(/['"]([^'"]+)['"]/g)].map(([, code]) => code);
+    const locales = [...list!.matchAll(/['"]([^'"]+)['"]/g)].map(([, code]) => code!);
+    const added = languageCodes.filter((code) => !locales.includes(code));
 
-    if (locales.includes(languageCode)) {
+    if (added.length === 0) {
       continue;
     }
 
-    const newList = [...locales, languageCode].map((code) => `'${code}'`).join(", ");
+    const newList = [...locales, ...added].map((code) => `'${code}'`).join(", ");
 
     await Bun.write(filePath, content.replace(LOCALES_PATTERN, `${start}${newList}${end}`));
-    changed.push(fileName);
+    changed[fileName] = added;
   }
 
   return changed;
