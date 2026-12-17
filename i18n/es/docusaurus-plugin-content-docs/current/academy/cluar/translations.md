@@ -1,24 +1,24 @@
 ---
 sidebar_position: 10
 id: translations
-title: Diccionarios
-sidebar_label: Diccionarios
+title: Traducciones
+sidebar_label: Traducciones
 ---
 
 Cómo traducir los textos fijos de la interfaz del sitio web.
 
 ## Introducción
 
-**Diccionarios** es el sistema de traducciones de textos fijos de la interfaz del sitio web — etiquetas, mensajes, textos de botones — cosas que no son contenido de página, sino texto "incorporado" en el código, y que aun así necesita existir en cada idioma.
+**Diccionarios** es el sistema de traducciones de textos fijos de la interfaz del sitio web — etiquetas, mensajes, textos de botones — cosas que no son contenido de página, sino texto "incrustado" en el código, y que aun así necesita existir en cada idioma.
 
-Involucra dos formularios en el backoffice:
+Implica dos formularios en el backoffice:
 
 - **Entrada** (`translation_entry`)
 - **Diccionario** (`translation`)
 
 ## Entrada
 
-Define una "clave" de traducción — **Código** (`code`, usado en el código para obtener el valor) y **Descripción**. Ej.: una entrada `formulario-contacto-exito`, usada para el mensaje de éxito del formulario de contacto (es exactamente la que aparece en el [`ContactForm`](/docs/academy/cluar/components/functionality) de la Funcionalidad).
+Define una "clave" de traducción — **Código** (`code`, usado en el código para obtener el valor) y **Descripción**. Ej.: una entrada `formulario-contacto-exito`, usada para el mensaje de éxito del formulario de contacto (es exactamente esta la que aparece en el [`ContactForm`](/docs/academy/cluar/components/functionality) de la Funcionalidad).
 
 ## Diccionario
 

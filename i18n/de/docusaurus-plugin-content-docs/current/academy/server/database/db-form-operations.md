@@ -1,52 +1,52 @@
 ---
 id: db-form-operations
-title: Form und grundlegende Datenbankoperationen
+title: Formular und Datenbankoperationen
 sidebar_label: DB Form
 ---
 
 ## Bevor Sie beginnen
 
-Bevor Sie fortfahren, stellen Sie sicher, dass Sie Kenntnisse in SQL sowie in Beziehungen zwischen Tabellen wie „eins zu vielen“ und „vielen zu eins“ haben.
+Stellen Sie vor dem Fortfahren sicher, dass Sie Grundkenntnisse in SQL und Tabellenbeziehungen wie „Eins-zu-vielen“ und „Vielen-zu-eins“ haben.
 
-Außerdem sind Vorkenntnisse über die `Forms` von Netuno und deren Organisation erforderlich, um das Maximum aus dem DB Form herauszuholen.
+Darüber hinaus sind Vorkenntnisse über die `Forms` von Netuno und deren Organisation erforderlich, um das Maximum aus DB Form herauszuholen.
 
 ## Einführung
 
-In der Softwareentwicklung müssen wir häufig Informationen aus Datenbanken abrufen, und dies mit reinem SQL zu tun, macht die Sache oft massiv und stressig. Query verwandelt die Erstellung von SQL-Abfragen in eine intuitive und stressfreie Erfahrung. Damit können Sie leistungsstarke Abfragen mit benutzerfreundlichen Methoden erstellen, die die Komplexität von rohem SQL abstrahieren und einen Ansatz zur Abfrageentwicklung bieten, der mit Ihrem Denkfluss übereinstimmt.
+In der Softwareentwicklung müssen wir oft Informationen aus einer Datenbank abrufen, und dies mit reinem SQL zu tun, macht die Sache ziemlich aufwendig und stressig. Query verwandelt den Aufbau von SQL-Abfragen in eine intuitive und stressfreie Erfahrung. Damit können Sie leistungsstarke Abfragen mit benutzerfreundlichen Methoden erstellen, die die Komplexität von rohem SQL abstrahieren und einen Ansatz zur Abfrageentwicklung liefern, der sich an Ihrem Denkprozess orientiert.
 
-## Wie es funktioniert
+## Funktionsweise
 
-Im Kern des DB Form steht die Fähigkeit, SQL-Befehle mithilfe von Objekten und Methoden zu strukturieren. Anstatt die SQL-Befehle direkt zu schreiben, ermöglicht Ihnen das DB Form, einen objektorientierten Mechanismus zu verwenden, um Abfragen und Operationen programmatisch zu definieren.
+Im Kern von DB Form steht die Fähigkeit, SQL-Befehle mithilfe von Objekten und Methoden zu strukturieren. Anstatt SQL-Befehle direkt zu schreiben, ermöglicht DB Form die Verwendung eines objektorientierten Mechanismus, um Abfragen und Operationen programmatisch zu definieren.
 
 Jede Abfrage oder Datenbankoperation wird als Objekt dargestellt.
 
-Sie erstellen Instanzen von Abfrageklassen, die verschiedene Teile des SQL kapseln, wie Auswahl, Filterung, Gruppierung usw. Und Sie führen auch die Operationen zum Löschen, Einfügen und Aktualisieren von Datensätzen aus.
+Sie erstellen Instanzen von Abfrageklassen, die verschiedene Teile von SQL kapseln, wie Auswahl, Filterung, Gruppierung usw. Außerdem führen Sie Operationen zum Löschen, Einfügen und Aktualisieren von Datensätzen aus.
 
 ## Initialisierung
 
-Alles beginnt mit der Initialisierung des DB Form, das wissen muss, welcher Basis- oder Hauptformularname verwendet wird; das heißt, die Formulare in Netuno repräsentieren immer Tabellen in der Datenbank, daher ist es gleichbedeutend damit, welche Basistabelle oder Haupttabelle verwendet wird.
+Alles beginnt mit der Initialisierung von DB Form, das wissen muss, wie der Name des Basis- oder Hauptformulars lautet, das verwendet wird. Mit anderen Worten: Formulare in Netuno repräsentieren immer Datenbanktabellen, daher ist es dasselbe, als würde man die Basistabelle oder Haupttabelle angeben.
 
-In diesem Beispiel initialisieren wir das DB Form aus dem Formular/der Tabelle `personen`:
+In diesem Beispiel initialisieren wir DB Form über das Formular/die Tabelle `personen`:
 
 ```javascript
 const dbFormPersonen = _db.form("personen")
 ```
 
-Mit dem initialisierten DB Form können wir Abfragen oder Operationen durchführen.
+Nachdem DB Form initialisiert wurde, können wir Abfragen oder Operationen ausführen.
 
 ## Einfache Abfrage
 
-Das DB Form bietet zwei sehr gebräuchliche Methoden zum Abrufen von Daten, zusätzlich zur Paginierung und zu unterschiedlichen Ergebnissen, nämlich:
+DB Form bietet zwei sehr gängige Methoden zum Abrufen von Daten, zusätzlich zu Paginierung und eindeutigen Ergebnissen, nämlich:
 
-- `all` – Alle Datensätze als Liste.
-- `first` – Ruft nur den ersten Datensatz ab.
+- `all` - Alle Datensätze als Liste.
+- `first` - Ruft nur den ersten Datensatz ab.
 
-Siehe die folgenden Beispiele.
+Sehen Sie sich die folgenden Beispiele an.
 
 Um alle Personen abzurufen:
 
 ```javascript
-const dbPersonen = _db.form("personen")
+const dbPersonenListe = _db.form("personen")
     .all()
 ```
 
@@ -59,18 +59,18 @@ const dbPerson = _db.form("personen")
 
 ## Filter und Bedingungen
 
-Mit where können wir die Daten filtern, die bestimmte Bedingungen erfüllen.
+Mit `where` können wir Daten filtern, die bestimmte Bedingungen erfüllen.
 
-Siehe einige Beispiele:
+Hier einige Beispiele:
 
 ```js
 const dbPerson = _db.form("personen")
-    .where(_db.where("personen_user_id").equals(_user.id))
+    .where(_db.where("personen_benutzer_id").equals(_user.id))
     .first()
 ```
 
 ```js
-const dbPersonen = _db.form("personen")
+const dbPersonenListe = _db.form("personen")
     .where(
         _db.where("typ").in(_val.list().add("kunde").add("admin"))
             .and("email").notEqual(null)
@@ -79,40 +79,40 @@ const dbPersonen = _db.form("personen")
 
 ## Where-Vergleiche
 
-Das `_db.where` stellt das [Where](/docs/library/objects/Where)-Objekt bereit, das die folgenden Vergleichsoperationen unterstützt:
+`_db.where` liefert das Objekt [DBFormWhere](/docs/library/objects/DBFormWhere), das die folgenden Vergleichsoperationen unterstützt:
 
 Vergleiche mit numerischen und textuellen Operatoren:
 
--  `equal(...)` oder `equals(...)` – Prüft die Gleichheit, entspricht `=`.
--  `notEqual(...)` oder `notEquals(...)` – Ob es sich vom übergebenen Wert unterscheidet, entspricht `<>`.
--  `greaterThan(...)` – Ob es größer als der übergebene Wert ist, entspricht `>`.
--  `lessThan(...)` – Ob es kleiner als der übergebene Wert ist, entspricht `<`.
--  `greaterOrEqualsThan(...)` – Ob es größer oder gleich dem übergebenen Wert ist, entspricht `>=`.
--  `lessOrEqualsThan(...)` – Ob es kleiner oder gleich dem übergebenen Wert ist, entspricht `<=`.
+-  `equal(...)` oder `equals(...)` - Prüft Gleichheit; entspricht `=`.
+-  `notEqual(...)` oder `notEquals(...)` - Ob es sich vom übergebenen Wert unterscheidet; entspricht `<>`.
+-  `greaterThan(...)` - Ob es größer als der übergebene Wert ist; entspricht `>`.
+-  `lessThan(...)` - Ob es kleiner als der übergebene Wert ist; entspricht `<`.
+-  `greaterOrEqualsThan(...)` - Ob es größer oder gleich dem übergebenen Wert ist; entspricht `>=`.
+-  `lessOrEqualsThan(...)` - Ob es kleiner oder gleich dem übergebenen Wert ist; entspricht `<=`.
 
 Textbedingungen mit dem Operator `LIKE`:
 
--  `startsWith('text')` – Wenn es mit dem angegebenen Präfix beginnt, entspricht `LIKE '...%'`.
--  `endsWith('text')` – Wenn es mit dem angegebenen Suffix endet, entspricht `LIKE '%...'`.
--  `contains('text')` – Wenn es den Begriff enthält, entspricht `LIKE '%...%'`.
+-  `startsWith('text')` - Ob es mit dem angegebenen Präfix beginnt; entspricht `LIKE '...%'`.
+-  `endsWith('text')` - Ob es mit dem angegebenen Suffix endet; entspricht `LIKE '%...'`.
+-  `contains('text')` - Ob es den Begriff enthält; entspricht `LIKE '%...%'`.
 
-Bedingungen mit Listen mit dem Operator `IN`:
+Bedingungen mit Listen und dem Operator `IN`:
 
--  `in(_val.list()...)` – Wenn es gleich einem Wert der Liste ist, entspricht der Bedingung `IN (...)`.
--  `notIn(_val.list()...)` – Wenn es keinem Wert der Liste entspricht, entspricht der Bedingung `NOT IN (...)`.
+-  `in(_val.list()...)` - Ob es einem beliebigen Wert in der Liste entspricht; entspricht der Bedingung `IN (...)`.
+-  `notIn(_val.list()...)` - Ob es keinem Wert in der Liste entspricht; entspricht der Bedingung `NOT IN (...)`.
 
 ## Praktische Abfragebeispiele
 
-Das `DB Form` ist über die Ressource `_db.form('formular')` zugänglich; nach dem Aufruf haben Sie die Basisabfrage in der Hand, die mit den verfügbaren Methoden und Objekten konfiguriert werden kann.
+`DB Form` ist über die Ressource `_db.form('form')` erreichbar; nach dem Aufruf haben Sie die Basisabfrage zur Hand, die mit den verfügbaren Methoden und Objekten konfiguriert werden kann.
 
-### Viele zu einem und unterschiedliche Ergebnisse
+### Viele-zu-eins und eindeutige Ergebnisse
 
 ```javascript
 const abfrage = _db.form('personen')
     .where(
-        _db.where('name').startsWith('jail')
+        _db.where('name').startsWith('max')
         .and(
-             _db.where('email').contains('jai')
+             _db.where('email').contains('max')
              .or('email').endsWith('com')
          )
     )
@@ -120,12 +120,12 @@ const abfrage = _db.form('personen')
     .join(
         _db.manyToOne(
             'netuno_user', 
-            'personen_user_id',  
-            _db.where('mail').startsWith('jai')
+            'personen_benutzer_id',  
+            _db.where('mail').startsWith('max')
         ).join(
             _db.manyToOne(
                 'netuno_group',
-                'group_id',
+                'gruppe_id',
                 _db.where('code').equal('personen')
             )
         )
@@ -139,25 +139,25 @@ const abfrage = _db.form('personen')
 const ergebnisse = abfrage.all();
 ```
 
-Im obigen Beispiel führen wir eine Abfrage für die Tabelle `personen` durch, die mit zwei weiteren Tabellen verknüpft wird, `beruf` und `netuno_user`, wobei `beruf` über die Methode `link` und `netuno_user` über den `join` verknüpft wird. Es ist zu erkennen, dass `link` viel einfacher als `join` ist; das liegt daran, dass `link` die Beziehung des Netuno-`Form` wiederverwendet, um die Relation abzubilden, während `join` nur die in der Methode angegebenen Informationen verwendet. Außerdem lassen sich die weiteren verwendeten Methoden und Objekte erkennen wie:
+Im obigen Beispiel führen wir eine Abfrage für die Tabelle `personen` durch und verknüpfen sie mit zwei weiteren Tabellen, `beruf` und `netuno_user`, wobei `beruf` über die Methode `link` und `netuno_user` über `join` verknüpft wird. Es ist zu erkennen, dass `link` viel einfacher ist als `join`, weil `link` die Beziehung des Netuno-Formulars wiederverwendet, um die Relation abzubilden, während `join` nur die in der Methode angegebenen Informationen verwendet. Ebenso sind die weiteren verwendeten Methoden und Objekte erkennbar, wie:
 
-- `where` : Objekt, das bereitgestellt wird, um Bedingungen für eine Tabelle zu erstellen.
-- `link` : Methode, die die Haupttabelle mit einer anderen Tabelle unter Verwendung der Kriterien des Netuno-`Form` verknüpft.
-- `join` : Methode, die ein Beziehungsobjekt zwischen Tabellen erhält.
-- `get` : Methode, die definiert, welche Felder in der Abfrage zurückgegeben werden.
-- `manyToOne` : Objekt, das den Beziehungstyp zwischen Tabellen definiert, in diesem Fall eine Beziehung vom Typ `Many To One`.
-- `debug` : Methode, die bestimmt, ob die erstellte Abfrage in der Konsole ausgegeben wird.
-- `distinct` : Methode, die bestimmt, ob der Befehl `DISTINCT` auf die Abfrage angewendet wird.
+- `where` : Objekt zum Erstellen von Bedingungen für eine Tabelle.
+- `link` : Methode, die die Haupttabelle anhand der Kriterien des Netuno-Formulars mit einer anderen Tabelle verknüpft.
+- `join` : Methode, die ein Tabellenbeziehungsobjekt entgegennimmt.
+- `get` : Methode, die festlegt, welche Felder in der Abfrage zurückgegeben werden.
+- `manyToOne` : Objekt, das den Typ der Beziehung zwischen Tabellen definiert, in diesem Fall eine `Many To One`-Beziehung.
+- `debug` : Methode, die festlegt, ob die aufgebaute Abfrage in der Konsole ausgegeben wird.
+- `distinct` : Methode, die festlegt, ob der Befehl `DISTINCT` auf die Abfrage angewendet wird.
 - `all` : Methode, die die Abfrage ausführt und die Ergebnisse als Liste zurückgibt.
 
-> Die Methode `link` sollte nur verwendet werden, wenn die Tabellen bereits über das Netuno-`Form` in Beziehung stehen.
+> Die Methode `link` sollte nur verwendet werden, wenn die Tabellen bereits über das Netuno-Formular in Beziehung stehen.
 
 ### Erster Datensatz mit Beziehung und Sortierung
 
 ```javascript
 const abfrage = _db.form('personen')
     .where(
-        _db.where('name').startsWith('jail')
+        _db.where('name').startsWith('max')
         .and('email').in(
             _val.list().add('erste@mail.com').add('zweite@mail.com'))
     )
@@ -170,7 +170,7 @@ const abfrage = _db.form('personen')
 
 const erstesErgebnis = abfrage.first();
 ```
-Am Ende des obigen Beispiels rufen wir die Methode `first()` auf; diese gibt das erste bei der Ausführung der Abfrage gefundene Vorkommen zurück; falls keines gefunden wird, wird `null` zurückgegeben.
+Am Ende des obigen Beispiels rufen wir die Methode `first()` auf. Sie gibt das erste bei der Ausführung der Abfrage gefundene Vorkommen zurück; wird keines gefunden, wird `null` zurückgegeben.
 
 ### Paginierung
 
@@ -189,9 +189,9 @@ const abfrage = _db.form('personen')
 const seite = abfrage.page(_db.pagination(1, 10));
 ```
 
-> Die Seitennummer im Pagination-Objekt beginnt bei 1, daher entspricht das obige Beispiel: `offset = 0` und `limit = 10`.
+> Die Seitennummer im Objekt Pagination beginnt bei 1, daher entspricht das obige Beispiel: `offset = 0` und `limit = 10`.  
 
-Am Ende des obigen Beispiels rufen wir die Methode `page()` auf und übergeben als Parameter das `pagination`-Objekt, das die Paginierungseinstellungen enthält. Dies gibt ein Seitenobjekt mit den entsprechenden Attributen zurück, zum Beispiel:
+Am Ende des obigen Beispiels rufen wir die Methode `page()` auf und übergeben als Parameter das Objekt `pagination`, das die Paginierungseinstellungen enthält. Sie gibt ein Seitenobjekt mit den entsprechenden Attributen zurück, zum Beispiel:
 
 ```json
 {
@@ -201,12 +201,12 @@ Am Ende des obigen Beispiels rufen wir die Methode `page()` auf und übergeben a
 		{
 			"beruf_code": "trainee",
 			"personen_aktiv": true,
-			"personen_name": "Junior Freitas"
+			"personen_name": "Erika Mustermann"
 		},
 		{
 			"beruf_code": "manager",
 			"personen_aktiv": true,
-			"personen_name": "Caio Andrade"
+			"personen_name": "Max Mustermann"
 		}
 	],
 	"pageNumber": 1,
@@ -218,26 +218,26 @@ Am Ende des obigen Beispiels rufen wir die Methode `page()` auf und übergeben a
 
 ## Datensätze einfügen
 
-Um Daten in die Datenbank einzufügen, verwenden wir die Methode `insert`, zum Beispiel:
+Zum Einfügen von Daten in die Datenbank verwenden wir die Methode `insert`, zum Beispiel:
 
 ```javascript
 const dbPersonEingefuegt = _db.form("personen")
-    .set("name", "Caio Andrade")
-    .set("email", "caio@mail.com")
+    .set("name", "Max Mustermann")
+    .set("email", "max@mail.com")
     .insert();
 ```
 
-Mit dem Ergebnis von `insert` können wir die ID des Datensatzes abrufen, der in die Datenbank eingefügt wurde.
+Mit dem Ergebnis von `insert` können wir die ID des in die Datenbank eingefügten Datensatzes abrufen.
 
-Daher erhält man in `dbPersonEingefuegt` die `id` des eingefügten Datensatzes wie folgt:
+Daher erhält man aus `dbPersonEingefuegt` die `id` des eingefügten Datensatzes wie folgt:
 
 ```javascript
-_log.info("Personen-ID eingefügt: "+ dbPersonEingefuegt.getInt('id'))
+_log.info("Eingefügte Personen-ID: "+ dbPersonEingefuegt.getInt('id'))
 ```
 
 ## Datensätze bearbeiten
 
-Über das DB Form können Sie die Datensätze der Abfrage einfach und intuitiv aktualisieren.
+Über das DB-Form-Objekt können Sie die Datensätze der Abfrage einfach und intuitiv aktualisieren.
 
 ```javascript
 _db.form('personen')
@@ -250,13 +250,13 @@ _db.form('personen')
     .update();
 ```
 
-> `Wichtig`. Die Methode `update()` aktualisiert alle Vorkommen der Abfrage, daher Vorsicht bei der Verwendung.
+> `Wichtig`. Die Methode `update()` aktualisiert alle Vorkommen der Abfrage, seien Sie daher vorsichtig bei ihrer Verwendung.
 
 > Darüber hinaus können Sie andere Methoden wie `order()` und `limit()` kombinieren, um Ihre Abfragen zu verbessern.
 
 ## Datensätze löschen
 
-Das DB Form ermöglicht es Ihnen außerdem, in der Abfrage zurückgegebene Datensätze einfach zu löschen.
+DB Form ermöglicht es Ihnen außerdem, die von der Abfrage zurückgegebenen Datensätze auf einfache Weise zu löschen.
 
 ```javascript
 _db.form('personen')
@@ -267,6 +267,6 @@ _db.form('personen')
     .delete();
 ```
 
-> `Wichtig`. Die Methode `delete()` löscht alle Vorkommen der Abfrage, daher Vorsicht bei der Verwendung.
+> `Wichtig`. Die Methode `delete()` löscht alle Vorkommen der Abfrage, seien Sie daher vorsichtig bei ihrer Verwendung.
 
-> Wie bei den anderen ist es möglich, andere Methoden wie `order()` und `limit()` zu kombinieren, um die Ergebnisse zu verbessern.
+> Wie bei den anderen können Sie auch hier andere Methoden wie `order()` und `limit()` kombinieren, um die Ergebnisse zu verbessern.

@@ -215,7 +215,7 @@ Auxiliary code of the logged user.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_user</span>.<span style={{color: '#008000'}}>create</span>(<span style={{color: '#FF8000'}}>dataUser</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>
+#### <span style={{fontWeight: 'normal'}}>_user</span>.<span style={{color: '#008000'}}>create</span>(<span style={{color: '#FF8000'}}>dataUser</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>
 ##### Description
 
 Creates the new user.
@@ -244,7 +244,7 @@ const group = _group.firstByCode("samle")_user.create(
 
 ##### Return
 
-( _int_ )
+( _long_ )
 
 User ID that was created.
 
@@ -442,33 +442,6 @@ User data found with username.
 
 ---
 
-#### <span style={{fontWeight: 'normal'}}>_user</span>.<span style={{color: '#008000'}}>get</span>(<span style={{color: '#FF8000'}}>id</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>int</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>
-##### Description
-
-Gets a user's data from the ID (numeric identifier).
-
-##### How To Use
-
-```javascript
-// User obtained from the ID.
-const user = _user.get(1)
-_out.json(user)
-```
-
-##### Attributes
-
-| NAME | TYPE | DESCRIPTION |
-|---|---|---|
-| **id** | _int_ | Numeric identifier of the user. |
-
-##### Return
-
-( _[Values](/docs/library/objects/Values)_ )
-
-User data found.
-
----
-
 #### <span style={{fontWeight: 'normal'}}>_user</span>.<span style={{color: '#008000'}}>get</span>(<span style={{color: '#FF8000'}}>idOrUidOrUsername</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>string</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>
 ##### Description
 
@@ -487,6 +460,33 @@ _out.json(user)
 | NAME | TYPE | DESCRIPTION |
 |---|---|---|
 | **idOrUidOrUsername** | _string_ | It can be either an ID, or a UUID, or the username. |
+
+##### Return
+
+( _[Values](/docs/library/objects/Values)_ )
+
+User data found.
+
+---
+
+#### <span style={{fontWeight: 'normal'}}>_user</span>.<span style={{color: '#008000'}}>get</span>(<span style={{color: '#FF8000'}}>id</span>: <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>long</span>) : <span style={{fontWeight: 'normal', fontStyle: 'italic'}}>[Values](/docs/library/objects/Values)</span>
+##### Description
+
+Gets a user's data from the ID (numeric identifier).
+
+##### How To Use
+
+```javascript
+// User obtained from the ID.
+const user = _user.get(1)
+_out.json(user)
+```
+
+##### Attributes
+
+| NAME | TYPE | DESCRIPTION |
+|---|---|---|
+| **id** | _long_ | Numeric identifier of the user. |
 
 ##### Return
 

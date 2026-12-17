@@ -10,34 +10,34 @@ Directe berichten tussen de server en de client.
 
 ## Inleiding
 
-Met WebSocket is het mogelijk een permanente verbinding tot stand te brengen tussen de server en de browser van de client.
+Met WebSocket is het mogelijk een permanente verbinding tussen de server en de browser van de client tot stand te brengen.
 
-Dit betekent dat de browser op elk moment de via WebSocket tot stand gebrachte verbinding kan gebruiken om gegevens naar de server te sturen, zonder dat een antwoord verplicht is. Hetzelfde geldt voor de server, die de browser van de client kan contacteren door onmiddellijk gegevens te sturen.
+Dit betekent dat de browser op elk moment de via WebSocket tot stand gebrachte verbinding kan gebruiken om gegevens naar de server te sturen, zonder dat een antwoord verplicht is. Hetzelfde geldt voor de server, die de browser van de client kan benaderen door onmiddellijk gegevens te sturen.
 
-> De communicatie gebeurt onmiddellijk en op elk moment is het mogelijk gegevens van de ene kant naar de andere te laten gaan, onafhankelijk en direct.
+> De communicatie verloopt direct en op elk moment is het mogelijk om gegevens onafhankelijk en onmiddellijk van de ene kant naar de andere over te brengen.
 
-Het is zeer nuttig voor realtimebewerkingen met onmiddellijke communicatie; het is alsof het een chat is, een gesprek tussen de browser en de server, waarbij op elk moment elk van beide een bericht kan sturen en de andere het ontvangt.
+Het is zeer nuttig voor realtime-operaties met directe communicatie; het is alsof er een chat is tussen de browser en de server, waarbij op elk moment een van beide een bericht kan sturen en de andere dit ontvangt.
 
-Het wordt bijvoorbeeld veel gebruikt, van algemene chatoplossingen tot games, en we gebruiken het ook om gegevenswijzigingen live weer te geven, dus wanneer er behoefte is aan zo onmiddellijk mogelijke communicatie.
+Het wordt bijvoorbeeld veel gebruikt, van algemene chatoplossingen tot games; we gebruiken het ook om live gegevenswijzigingen te tonen, dat wil zeggen wanneer communicatie zo onmiddellijk mogelijk moet plaatsvinden.
 
-Vereenvoudigd weergegeven het verschil tussen klassieke HTTP-communicatie en WebSocket:
+Vereenvoudigd weergegeven is het verschil tussen klassieke HTTP-communicatie en WebSocket:
 
 ![klassieke-http-vs-websocket](/docs/assets/academy/server/services/websocket/comparison-pt.png)
 
-Aan de serverzijde wordt een `endpoint` aangemaakt, een adres waarmee WebSocket-verbindingen tot stand kunnen worden gebracht.
+Aan de serverzijde wordt een `endpoint` aangemaakt, een adres waarmee WebSocket-verbindingen kunnen worden opgezet.
 
-De server kan gegevens naar slechts één specifieke verbinding sturen, dat wil zeggen dat het mogelijk is nieuwe berichten naar een specifieke chatdeelnemer te sturen.
+De server kan gegevens alleen naar een specifieke verbinding sturen, dat wil zeggen dat het mogelijk is om nieuwe berichten naar een specifieke chatdeelnemer te sturen.
 
-Ook kan de server een `broadcast` doen, dat is het verzenden van gegevens naar alle actieve verbindingen op een bepaald adres, dus wanneer een bericht wordt gestuurd naar alle chatdeelnemers die zich in een kamer of een groep bevinden.
+De server kan ook een `broadcast` uitvoeren, dat is het verzenden van gegevens naar alle actieve verbindingen op een bepaald adres, dat wil zeggen wanneer een bericht wordt verzonden naar alle chatdeelnemers die zich in een kamer of groep bevinden.
 
 ## Activering en configuratie
 
-Om WebSocket in je Netuno-applicatie te activeren en configureren, moet je het configuratiebestand van de applicatie voor de gebruikte omgeving bewerken, zoals:
+Om WebSocket in uw Netuno-applicatie te activeren en configureren, moet u het configuratiebestand van de applicatie voor de gebruikte omgeving bewerken, zoals:
 
 - `📂 config/_development.json`
 - `📂 config/_production.json`
 
-Voeg de volgende parameters in en pas ze aan:
+Voer de volgende parameters in en pas ze aan:
 
 ```json
     ...
@@ -45,14 +45,14 @@ Voeg de volgende parameters in en pas ze aan:
         "hosts": [...], "<-- OPTIONEEL": "meer hierover in de documentatie hieronder.",
         "endpoints": [
             {
-                "name": "pool",
+                "name": "groep",
                 "enabled": true,
                 "sendTimeout": 10000,
                 "idleTimeout": 0,
                 "maxText": 15000,
-                "public": "/ws/pool",
+                "public": "/ws/groep",
                 "path": "/",
-                "service": "/services/ws/pool"
+                "service": "/services/ws/groep"
             },
             {
                 "name": "kamer",
@@ -61,7 +61,7 @@ Voeg de volgende parameters in en pas ze aan:
                 "idleTimeout": 0,
                 "maxText": 15000,
                 "public": "/ws/kamer",
-                "path": "/{uid}",
+                "path": "/{id}",
                 "service": "/services/ws/kamer"
             }
         ]
@@ -71,7 +71,7 @@ Voeg de volgende parameters in en pas ze aan:
 
 #### endpoints
 
-Het is een array waarmee kan worden gedefinieerd dat de server WebSocket ondersteunt via de meerdere opgegeven openbare adressen (_endpoints_); elke endpoint is dus een openbaar adres dat verbindingen via WebSockets vanuit browsers kan ontvangen.
+Het is een array waarmee kan worden gedefinieerd dat de server WebSocket ondersteunt via meerdere opgegeven openbare adressen (_endpoints_); elk endpoint is dus een openbaar adres dat verbindingen via WebSockets van browsers kan ontvangen.
 
 #### name
 
@@ -79,7 +79,7 @@ Naam ter identificatie van het endpoint.
 
 #### enabled
 
-Maakt het mogelijk het endpoint in en uit te schakelen; de standaardwaarde is `true` (actief).
+Hiermee kunt u het endpoint in- en uitschakelen; de standaardwaarde is `true` (actief).
 
 #### sendTimeout
 
@@ -91,73 +91,73 @@ Maximale tijdslimiet voor inactiviteit op de verbinding; de standaardwaarde is `
 
 #### maxText
 
-Limiet in bytes voor de maximale lengte van het bericht; de standaardwaarde is `1048576`, gelijk aan 1 megabyte.
+Byte-limiet voor de maximale berichtlengte; de standaardwaarde is `1048576`, equivalent aan 1 megabyte.
 
 #### public
 
-Definieert de basis van het openbare adres waarmee verbindingen via WebSocket vanuit browsers kunnen worden ontvangen.
+Definieert de basis van het openbare adres waarmee WebSocket-verbindingen van browsers kunnen worden ontvangen.
 
-Het uiteindelijke adres bestaat uit de waarde van de configuratie `public` gevolgd door wat in `path` is gedefinieerd.
+Het uiteindelijke adres bestaat uit de configuratiewaarde `public` gevolgd door wat in `path` is gedefinieerd.
 
 #### path
 
-Definieert het laatste deel van het pad van het openbare adres; dit kan dynamisch zijn, wat het bijvoorbeeld mogelijk maakt meerdere afzonderlijke kanalen te creëren, bijvoorbeeld nuttig om meerdere kamers te maken.
+Definieert het laatste deel van het pad van het openbare adres; dit kan dynamisch zijn, wat het mogelijk maakt om bijvoorbeeld meerdere afzonderlijke kanalen te creëren. Het is bijvoorbeeld nuttig om meerdere kamers te maken.
 
-> Let op: `path` moet altijd met `/` beginnen, en in de verbindingsconfiguratie aan de front-end is het zeer belangrijk de schuine streep precies zoals gedefinieerd in `path` op te nemen.
+> Let op: `path` moet altijd met `/` beginnen, en in de front-end-verbindingsconfiguratie is het zeer belangrijk om de slash precies op te nemen zoals gedefinieerd in `path`.
 
 In de front-end is het uiteindelijke adres `public` + `path`, zie het voorbeeld:
 
 ```json
     ...
-    "public": "/ws/pool",
+    "public": "/ws/groep",
     "path": "/",
     ...
 ```
 
-Dan is het uiteindelijke adres in de front-end `/ws/pool/`, met de schuine streep aan het einde.
+Dan is het uiteindelijke adres in de front-end `/ws/groep/`, met de slash aan het einde.
 
 ##### service
 
-Adres van de back-end-servicebasis van de applicatie die de verbindingen en de communicatie via WebSocket verwerkt.
+Adres van de back-end-servicebasis van de applicatie die de WebSocket-verbindingen en -communicatie verwerkt.
 
 #### hosts
 
-Optioneel kunnen we de hosts definiëren waarop onze endpoints beschikbaar zijn; bij de verbinding komt het hostadres in de HTTP-header mee, waarbij alleen de domein- of IP-informatie wordt beschouwd en de poortaanduiding wordt genegeerd; dit wordt gebruikt om het overeenkomstige endpoint te associëren en te vinden.
+Optioneel kunnen we de hosts definiëren waarop onze endpoints beschikbaar zijn; dat wil zeggen dat bij de verbinding het Host-adres in de HTTP-header wordt meegestuurd, en precies deze host wordt gebruikt waarbij alleen de domein- of IP-informatie wordt beschouwd en de poortaanduiding wordt genegeerd. Dit is wat wordt gebruikt om het overeenkomstige endpoint te associëren en te vinden.
 
-> Daarom moet het endpoint om correct te werken `host` en `public` + `path` combineren, als volgt:
+> Daarom moet het endpoint, om correct te werken, `host` en `public` + `path` combineren, als volgt:
 >
 > `ws://[host]:9000[public][path]`
 >
-> Bij productie met NGINX, reverse proxy en SSL moet het er zo uitzien:
+> In productie met NGINX, reverse proxy en SSL moet het er als volgt uitzien:
 >
 > `wss://[host][public][path]`
 
-Netuno definieert enkele lokale domeinen met het prefix van de appnaam, die automatisch als standaardwaarde aan de hosts van de endpoints worden gekoppeld; bovendien voegt Netuno bij de app in ontwikkeling ook `localhost` en `127.0.0.1` aan de standaardhosts toe. Daarom is het definiëren van hosts optioneel, omdat deze automatische configuratie bestaat.
+Netuno definieert enkele lokale domeinen met het prefix van de app-naam, die automatisch als standaardwaarde voor de hosts van endpoints worden gekoppeld. Bovendien voegt het in de app in ontwikkeling ook `localhost` en `127.0.0.1` toe aan de standaardhosts. Daarom is het definiëren van hosts optioneel, omdat deze automatische configuratie bestaat.
 
-De volgende hosts worden automatisch voor de endpoints gedefinieerd als de appnaam `mijnapp` is:
+De volgende hosts worden automatisch gedefinieerd voor endpoints, als de app-naam `mijnapp` is:
 
-- Deze verwijst direct naar het lokale IP 127.0.0.1:
+- Deze verwijst rechtstreeks naar het lokale IP 127.0.0.1:
   - `mijnapp.local.netu.no`
-- Deze werken alleen als je ze registreert in het hosts-bestand van het besturingssysteem:
+- Deze moeten worden geregistreerd in het hosts-bestand van het besturingssysteem om te werken:
   - `mijnapp.localhost`
   - `mijnapp.local`
 
-Als de appnaam `mijn_app` is, dan worden dit de automatische hosts:
+Als de app-naam `mijn_app` is, worden dit de automatische hosts:
 
-- Deze verwijst direct naar het lokale IP 127.0.0.1:
+- Deze verwijst rechtstreeks naar het lokale IP 127.0.0.1:
   - `mijn-app.local.netu.no`
-- Deze werken alleen als je ze registreert in het hosts-bestand van het besturingssysteem:
+- Deze moeten worden geregistreerd in het hosts-bestand van het besturingssysteem om te werken:
   - `mijn-app.localhost`
   - `mijn-app.local`
 
-> In het domein is `_` (underscore) niet toegestaan en in appnamen is `-` (koppelteken) niet toegestaan; daarom gebruiken we extern `-` (koppelteken) in het adres, maar Netuno zet automatisch `-` (koppelteken) om in `_` (underscore) om de juiste applicatie te vinden.
+> In het domein is `_` (underscore) niet toegestaan, en in app-namen is `-` (koppelteken) niet toegestaan. Daarom gebruiken we extern `-` (koppelteken) in het adres, maar Netuno zet `-` (koppelteken) automatisch om in `_` (underscore) om de juiste applicatie te vinden.
 
-De standaardapplicatie of de applicatie die bij het opstarten van de Netuno-server is gedefinieerd, heeft daarnaast de volgende hosts:
+De standaardapplicatie of de applicatie die bij het starten van de Netuno-server is gedefinieerd, heeft daarnaast de volgende hosts:
 
 - `localhost`
 - `127.0.0.1`
 
-Om aangepaste hosts te definiëren gebruiken we de volgende configuraties:
+Om aangepaste hosts te definiëren, gebruiken we de volgende configuraties:
 
 ```json
     ...
@@ -176,7 +176,7 @@ Om aangepaste hosts te definiëren gebruiken we de volgende configuraties:
     ...
 ```
 
-Als alle endpoints voor dezelfde hosts werken, kunnen we dit globaal als volgt definiëren:
+Als alle endpoints voor dezelfde hosts werken, kunnen we ze globaal als volgt definiëren:
 
 ```json
     ...
@@ -189,13 +189,13 @@ Als alle endpoints voor dezelfde hosts werken, kunnen we dit globaal als volgt d
     ...
 ```
 
-Zorg ervoor dat je in het uiteindelijke WebSocket-adres altijd een domein of IP gebruikt dat een geldige host is; anders werkt het niet, omdat het endpoint intern niet gevonden kan worden.
+Zorg ervoor dat het uiteindelijke WebSocket-adres altijd een domein of IP gebruikt dat een geldige host is; anders werkt het niet omdat het endpoint intern niet kan worden gevonden.
 
 ## Service voor de endpoints
 
 ### POST = nieuwe verbinding
 
-De geconfigureerde service met de methode `POST` wordt uitgevoerd wanneer een nieuwe verbinding tot stand wordt gebracht, bijvoorbeeld:
+De service die met de methode `POST` is geconfigureerd, wordt uitgevoerd wanneer een nieuwe verbinding wordt opgezet, bijvoorbeeld:
 
 <PolyglotCode
     file="server/services/ws/kamer/post"
@@ -203,11 +203,11 @@ De geconfigureerde service met de methode `POST` wordt uitgevoerd wanneer een ni
         {
             lang: 'javascript',
             code: `
-                const uidKamer = _ws.path().getString("uid")
-                const dbKamer = _db.get("kamer", uidKamer)
+                const kamerId = _ws.path().getString("id")
+                const dbKamer = _db.get("kamer", kamerId)
 
                 if (dbKamer == null) {
-                    _log.warn(\`Ongeldige kamer \${uidKamer}.\`)
+                    _log.warn(\`Ongeldige kamer \${kamerId}.\`)
                     _ws.close()
                 } else {
                     _log.info(\`Nieuwe WebSocket-sessie: \${_ws.sessionId()}\`)
@@ -217,11 +217,11 @@ De geconfigureerde service met de methode `POST` wordt uitgevoerd wanneer een ni
         {
             lang: 'python',
             code: `
-                uidKamer = _ws.path().getString("uid")
-                dbKamer = _db.get("kamer", uidKamer)
+                kamerId = _ws.path().getString("id")
+                dbKamer = _db.get("kamer", kamerId)
 
                 if dbKamer == null:
-                    _log.warn(f"Ongeldige kamer {uidKamer}.")
+                    _log.warn(f"Ongeldige kamer {kamerId}.")
                     _ws.close()
                 else:
                     _log.info(f"Nieuwe WebSocket-sessie: {_ws.sessionId()}")
@@ -230,11 +230,11 @@ De geconfigureerde service met de methode `POST` wordt uitgevoerd wanneer een ni
         {
             lang: 'ruby',
             code: `
-                uidKamer = _ws.path().getString("uid")
-                dbKamer = _db.get("kamer", uidKamer)
+                kamerId = _ws.path().getString("id")
+                dbKamer = _db.get("kamer", kamerId)
 
                 if dbKamer == null
-                    _log.warn("Ongeldige kamer #{uidKamer}.")
+                    _log.warn("Ongeldige kamer #{kamerId}.")
                     _ws.close()
                 else
                     _log.info("Nieuwe WebSocket-sessie: #{_ws.sessionId()}")
@@ -244,11 +244,11 @@ De geconfigureerde service met de methode `POST` wordt uitgevoerd wanneer een ni
         {
             lang: 'kotlin',
             code: `
-                val uidKamer = _ws.path().getString("uid")
-                val dbKamer = _db.get("kamer", uidKamer)
+                val kamerId = _ws.path().getString("id")
+                val dbKamer = _db.get("kamer", kamerId)
 
                 if (dbKamer == null) {
-                    _log.warn("Ongeldige kamer \${uidKamer}.")
+                    _log.warn("Ongeldige kamer \${kamerId}.")
                     _ws.close()
                 } else {
                     _log.info("Nieuwe WebSocket-sessie: \${_ws.sessionId()}")
@@ -258,11 +258,11 @@ De geconfigureerde service met de methode `POST` wordt uitgevoerd wanneer een ni
         {
             lang: 'groovy',
             code: `
-                def uidKamer = _ws.path().getString("uid")
-                def dbKamer = _db.get("kamer", uidKamer)
+                def kamerId = _ws.path().getString("id")
+                def dbKamer = _db.get("kamer", kamerId)
 
                 if (dbKamer == null) {
-                    _log.warn("Ongeldige kamer \${uidKamer}.")
+                    _log.warn("Ongeldige kamer \${kamerId}.")
                     _ws.close()
                 } else {
                     _log.info("Nieuwe WebSocket-sessie: \${_ws.sessionId()}")
@@ -272,11 +272,11 @@ De geconfigureerde service met de methode `POST` wordt uitgevoerd wanneer een ni
     ]}
 />
 
-> Normaal gesproken wordt `_ws.sessionId()` in de database opgeslagen om in toekomstige communicatie te worden gebruikt.
+> Meestal wordt `_ws.sessionId()` in de database opgeslagen om in toekomstige communicatie te worden gebruikt.
 
 ### PUT = nieuw bericht
 
-Als het ontvangen bericht niet in JSON-formaat is, of als het een JSON is die niet het ondersteunde formaat heeft voor uitvoering van een specifieke service (`service`), dan wordt deze generieke service uitgevoerd:
+Als het ontvangen bericht niet in JSON-formaat is, of als het een JSON is die niet het formaat ondersteunt voor het uitvoeren van een specifieke service (`service`), dan wordt deze generieke service uitgevoerd:
 
 <PolyglotCode
     file="server/services/ws/kamer/put"
@@ -316,7 +316,7 @@ Als het ontvangen bericht niet in JSON-formaat is, of als het een JSON is die ni
 
 ### DELETE = verbinding gesloten
 
-Wordt uitgevoerd wanneer de browser van de client de verbinding verbreekt.
+Deze wordt uitgevoerd wanneer de browser van de client de verbinding verbreekt.
 
 <PolyglotCode
     file="server/services/ws/kamer/delete"
@@ -324,31 +324,31 @@ Wordt uitgevoerd wanneer de browser van de client de verbinding verbreekt.
         {
             lang: 'javascript',
             code: `
-                _log.info(\`Sessie \${_ws.sessionId()} heeft de verbinding verbroken.\`)
+                _log.info(\`Sessie \${_ws.sessionId()} is verbroken.\`)
             `
         },
         {
             lang: 'python',
             code: `
-                _log.info(f"Sessie {_ws.sessionId()} heeft de verbinding verbroken.")
+                _log.info(f"Sessie {_ws.sessionId()} is verbroken.")
             `
         },
         {
             lang: 'ruby',
             code: `
-                _log.info("Sessie #{_ws.sessionId()} heeft de verbinding verbroken.")
+                _log.info("Sessie #{_ws.sessionId()} is verbroken.")
             `
         },
         {
             lang: 'kotlin',
             code: `
-                _log.info("Sessie \${_ws.sessionId()} heeft de verbinding verbroken.")
+                _log.info("Sessie \${_ws.sessionId()} is verbroken.")
             `
         },
         {
             lang: 'groovy',
             code: `
-                _log.info("Sessie \${_ws.sessionId()} heeft de verbinding verbroken.")
+                _log.info("Sessie \${_ws.sessionId()} is verbroken.")
             `
         },
     ]}
@@ -357,9 +357,9 @@ Wordt uitgevoerd wanneer de browser van de client de verbinding verbreekt.
 
 ### GET = continue berichtenstroom
 
-Start de uitvoering wanneer een nieuwe verbinding van de browser van de client tot stand komt, en de uitvoering blijft actief tot de verbinding eindigt.
+Start de uitvoering wanneer een nieuwe verbinding van de clientbrowser plaatsvindt, en de uitvoering wordt voortgezet totdat de verbinding eindigt.
 
-Met andere woorden, de service voor de HTTP-methode `GET` blijft continu berichten ontvangen die van de client komen in een `stream`; het is dus een open en continue berichtenstroom die zowel kan ontvangen als verzenden.
+Dat wil zeggen dat de service voor de HTTP-methode `GET` continu berichten van de client ontvangt in een `stream`; met andere woorden, het is een open en continue stroom van berichten die zowel kan ontvangen als verzenden.
 
 <PolyglotCode
     file="server/services/ws/kamer/get"
@@ -374,7 +374,7 @@ Met andere woorden, de service voor de HTTP-methode `GET` blijft continu bericht
                         } else if (_ws.isTextStreamed()) {
                             _log.info("Nieuw tekstbericht ontvangen: "+ _ws.textStreamed())
                         }
-                        _ws.sendText("Oké! Het bericht is met succes ontvangen.")
+                        _ws.sendText("Ok! Het bericht is met succes ontvangen.")
                     }
                 }
             `
@@ -388,7 +388,7 @@ Met andere woorden, de service voor de HTTP-methode `GET` blijft continu bericht
                             _log.info("Nieuw binair bericht ontvangen: "+ _convert.textFromBytes(_ws.binaryStreamed()))
                         elif _ws.isTextStreamed():
                             _log.info("Nieuw tekstbericht ontvangen: "+ _ws.textStreamed())
-                        _ws.sendText("Oké! Het bericht is met succes ontvangen.")
+                        _ws.sendText("Ok! Het bericht is met succes ontvangen.")
             `
         },
         {
@@ -401,7 +401,7 @@ Met andere woorden, de service voor de HTTP-methode `GET` blijft continu bericht
                         elsif _ws.isTextStreamed()
                             _log.info("Nieuw tekstbericht ontvangen: "+ _ws.textStreamed())
                         end
-                        _ws.sendText("Oké! Het bericht is met succes ontvangen.")
+                        _ws.sendText("Ok! Het bericht is met succes ontvangen.")
                     end
                 end
             `
@@ -409,17 +409,17 @@ Met andere woorden, de service voor de HTTP-methode `GET` blijft continu bericht
     ]}
 />
 
-De `if` met `_ws.isStream()` zorgt ervoor dat wordt gecontroleerd of het echt een intern verzoek is dat door WebSocket wordt beheerd om de stream uit te voeren.
+De `if` met `_ws.isStream()` controleert of het echt een interne aanvraag is die door WebSocket wordt beheerd om de stream uit te voeren.
 
-In de `while` met `_ws.awaitStream()` wordt gewacht tot een nieuwe berichtenstroom arriveert, dat wil zeggen tot een nieuw bericht binnenkomt. Zodra er een nieuw bericht is, wordt de interne code van de `while` uitgevoerd.
+In de `while` met `_ws.awaitStream()` wordt gewacht tot een nieuwe berichtenstroom binnenkomt, dat wil zeggen tot een nieuw bericht arriveert. Zodra er een nieuw bericht is, wordt de interne code van de `while` uitgevoerd.
 
-> `_ws.awaitStream()` werkt als een oneindige lus die op een nieuw bericht wacht.
+> `_ws.awaitStream()` werkt als een oneindige lus die wacht op een nieuw bericht.
 
-Vervolgens wordt in de interne `if`s van de `while` het berichttype gecontroleerd: of het bericht binair of tekst is; in beide gevallen wordt de inhoud van deze berichten in de logs weergegeven. Merk op dat elk berichtformaat kan worden gebruikt en op elke gewenste manier kan worden verwerkt.
+Vervolgens wordt in de interne `ifs` van de `while` het type bericht gecontroleerd: of het bericht binair of tekst is. In beide gevallen wordt de inhoud van deze berichten in de logs weergegeven. Merk op dat elk berichtformaat kan worden gebruikt en op elke handige manier kan worden verwerkt.
 
-Ten slotte wordt in `_ws.sendText` een antwoordbericht naar de client gestuurd, dat de ontvangst bevestigt.
+Ten slotte wordt met `_ws.sendText` een antwoordbericht naar de client gestuurd dat de ontvangst bevestigt.
 
-> Elke uitvoering van de `GET`-service is één actieve verbinding.
+> Elke uitvoering van de service `GET` is een actieve verbinding.
 
 Wanneer de verbinding met het WebSocket-endpoint wordt beëindigd, wordt de uitvoering van deze service intern beëindigd.
 
@@ -429,25 +429,25 @@ Wanneer de verbinding met het WebSocket-endpoint wordt beëindigd, wordt de uitv
 
 Voert de service uit en stuurt de gegenereerde output naar een specifieke client die via WebSocket is verbonden; gebruikt de verbindings-ID van de client (`sessionId`).
 
-#### Voorbeeld van de serviceaanroep
+#### Voorbeeld van serviceaanroep
 
-De onderstaande code kan worden gebruikt in de PUT-service van het endpoint (`service`); merk op dat `_ws.sessionId()` wordt gebruikt, dat de sessie-ID van de clientverbinding ophaalt. Als de sessie-identificatie in de database is opgeslagen, zou `sendService` op elk moment in elke andere service kunnen worden uitgevoerd.
+De onderstaande code kan worden gebruikt in de service van de PUT-methode van het endpoint (`service`). Merk op dat `_ws.sessionId()` wordt gebruikt, dat de sessie-ID van de clientverbinding ophaalt. Als de sessie-identificatie in de database is opgeslagen, kan `sendService` op elk moment in elke andere service worden uitgevoerd.
 
 <PolyglotCode
     codes={[
         {
             lang: 'javascript',
             code: `
-                const uid = _ws.path().getString("uid")
+                const id = _ws.path().getString("id")
                 _ws.sendService(
                     _ws.sessionId(), // Identificatie van de huidige WebSocket-verbinding.
-                    _val.map() // Parametrisering van de service die wordt uitgevoerd.
+                    _val.map() // Parameters voor de service die wordt uitgevoerd.
                         .set("method", "POST")
                         .set("service", "/services/kamer/deelnemer/nieuw")
                         .set(
                             "data", // Parameters die aan de service worden doorgegeven en via _req worden ontvangen.
                             _val.map()
-                                .set("uid", uid)
+                                .set("id", id)
                         )
                 )
             `
@@ -455,15 +455,15 @@ De onderstaande code kan worden gebruikt in de PUT-service van het endpoint (`se
     ]}
 />
 
-Met andere woorden, in de configuratie heeft de `path` die in het `endpoint` is geconfigureerd de waarde `/{uid}`, waardoor de client via het openbare adres kan verbinden:
+Dat wil zeggen, in de configuratie heeft de `path` die in het `endpoint` is geconfigureerd de waarde `/{id}`, waardoor de client via het openbare adres kan verbinden:
 
 - `/ws/kamer/d641f095-30eb-4025-a39c-b2e3e497eab7`
 
-Dan is de waarde van `uid` `d641f095-30eb-4025-a39c-b2e3e497eab7`.
+Dan is de waarde van `id` `d641f095-30eb-4025-a39c-b2e3e497eab7`.
 
-Daarna wordt de service uitgevoerd die op de URL `/services/kamer/deelnemer/nieuw` staat en wordt de waarde van `uid` doorgegeven.
+Daarna wordt de service op de URL `/services/kamer/deelnemer/nieuw` uitgevoerd en wordt de waarde van `id` doorgegeven.
 
-De `uid` kan in de code van de uitgevoerde service worden opgehaald, als parameter van het HTTP-verzoek; zie een voorbeeld:
+De `id` kan in de code van de uitgevoerde service als HTTP-aanvraagparameter worden opgehaald; zie een voorbeeld:
 
 <PolyglotCode
     file="/server/services/kamer/deelnemer/nieuw"
@@ -471,8 +471,8 @@ De `uid` kan in de code van de uitgevoerde service worden opgehaald, als paramet
         {
             lang: 'javascript',
             code: `
-                // De verzonden UID wordt rechtstreeks uit het request gehaald.
-                const uid = _req.getString('uid')
+                // De verzonden ID wordt rechtstreeks uit het request gehaald.
+                const id = _req.getString('id')
             `
         },
     ]}
@@ -480,7 +480,7 @@ De `uid` kan in de code van de uitgevoerde service worden opgehaald, als paramet
 
 ### broadcastService
 
-Om de broadcast uit te voeren is de naam van het WebSocket-endpoint nodig, moet het pad (`path`) worden gedefinieerd indien van toepassing, en de service die wordt uitgevoerd.
+Voor het uitvoeren van een broadcast zijn de naam van het WebSocket-endpoint, het pad (`path`) indien van toepassing, en de service die wordt uitgevoerd nodig.
 
 > De output van de service wordt naar alle actieve verbindingen op het opgegeven `endpoint` gestuurd.
 
@@ -494,8 +494,8 @@ Om de broadcast uit te voeren is de naam van het WebSocket-endpoint nodig, moet 
             code: `
                 _ws.broadcastService(
                     "beheerder", // Naam van het WebSocket-endpoint.
-                    "/", // Pad geconfigureerd in het endpoint (path).
-                    _val.map() // Parametrisering van de service die wordt uitgevoerd.
+                    "/", // Pad dat in het endpoint is geconfigureerd (path).
+                    _val.map() // Parameters voor de service die wordt uitgevoerd.
                         .set("service", "/services/kamer/deelnemer/lijst")
                 )
             `
@@ -503,9 +503,9 @@ Om de broadcast uit te voeren is de naam van het WebSocket-endpoint nodig, moet 
     ]}
 />
 
-In dit voorbeeld wordt de output die door de service `kamer/deelnemer/lijst` wordt gegenereerd, naar iedereen gestuurd die met het endpoint `beheerder` is verbonden.
+In dit voorbeeld wordt de outputinhoud die door de service `kamer/deelnemer/lijst` wordt gegenereerd, naar iedereen gestuurd die met het endpoint `beheerder` is verbonden.
 
-## WS Client - NPM
+## WS-client - NPM
 
 Om de integratie met de frontend gemakkelijk te maken, is de NPM-module beschikbaar:
 
@@ -522,30 +522,30 @@ _ws.config({
     url: 'ws://localhost:9000/ws/voorbeeld/',
     servicesPrefix: '/services',
     autoReconnect: true,
-    connect: (event) => {
-        console.info('WebSocket verbonden', event);
+    connect: (gebeurtenis) => {
+        console.info('WebSocket verbonden', gebeurtenis);
     },
-    close: (event) => {
-        console.warn('WebSocket gesloten', event);
+    close: (gebeurtenis) => {
+        console.warn('WebSocket gesloten', gebeurtenis);
     },
-    error: (error) => {
-        console.error('WebSocket-fout', error);
+    error: (fout) => {
+        console.error('WebSocket-fout', fout);
     },
-    message: (data, event) => {
-        console.debug('WebSocket-bericht', data);
+    message: (gegevens, gebeurtenis) => {
+        console.debug('WebSocket-bericht', gegevens);
     }
 });
 ```
 
-> Zorg ervoor dat de URL de geconfigureerde waarden voor `host` en `public` + `path` in het endpoint correct combineert, als volgt:
+> Zorg ervoor dat de URL de waarden die in het endpoint zijn geconfigureerd voor `host` en `public` + `path` correct combineert, als volgt:
 >
 > `ws://[host]:9000[public][path]`
 >
-> De productie-URL met NGINX-integratie, reverse proxy en SSL zal waarschijnlijk als volgt zijn:
+> De productie-URL met NGINX-integratie, reverse proxy en SSL ziet er waarschijnlijk als volgt uit:
 >
 > `wss://[host][public][path]`
 
-Vervolgens kun je de verbinding starten:
+Vervolgens kunt u de verbinding starten:
 
 ```js
 _ws.connect();
@@ -553,39 +553,39 @@ _ws.connect();
 
 ### Service uitvoeren via WebSocket
 
-We kunnen REST-API-services uitvoeren via de WebSocket-verbinding; dat betekent dat er geen HTTP-verzoek wordt gedaan, dus de verzoekgegevens worden als bericht verzonden en het antwoord van de service wordt als ontvangen bericht teruggekregen.
+We kunnen REST API-services via de WebSocket-verbinding uitvoeren, wat betekent dat er geen HTTP-aanvraag wordt gedaan; de aanvraaggegevens worden als bericht verzonden en de service-respons wordt als bericht retour ontvangen.
 
-Voordat we beginnen, moeten we een observer voor het antwoord van de service maken, bijvoorbeeld:
+Voordat we beginnen, moeten we een observer voor de service-respons maken, bijvoorbeeld:
 
 ```js
-const listenerRef = _ws.addListener({
-    method: 'GET', // Optioneel; laat weg om alle methoden te beluisteren.
-    service: 'pad/van/mijn/service/hier',
-    success: (data) => {
-        console.log('Antwoord van de via WebSocket uitgevoerde service:', data);
+const luisteraarRef = _ws.addListener({
+    method: 'GET', // Optioneel; laat weg om naar alle methoden te luisteren.
+    service: 'pad/naar/mijn/dienst/hier',
+    success: (gegevens) => {
+        console.log('Antwoord van de service die via WebSocket is uitgevoerd:', gegevens);
     },
-    fail: (error)=> {
-        console.log('De via WebSocket uitgevoerde service is mislukt:', error);
+    fail: (fout)=> {
+        console.log('De service die via WebSocket is uitgevoerd, is mislukt:', fout);
     }
 });
 ```
 
-Nu kunnen we een verzoek sturen om de service uit te voeren; het antwoord van de service wordt opgevangen in de hierboven gemaakte observer. We voeren de service als volgt uit:
+Nu kunnen we een aanvraag voor service-uitvoering sturen; de service-respons wordt verkregen in de hierboven gemaakte observer. We voeren de service als volgt uit:
 
 ```js
 _ws.sendService({
-    method: 'GET', // Optioneel; verzoeken gebruiken GET wanneer weggelaten.
-    service: 'pad/van/mijn/service/hier',
+    method: 'GET', // Optioneel; aanvragen gebruiken GET wanneer weggelaten.
+    service: 'pad/naar/mijn/dienst/hier',
     data: {
-        message: 'Hallo...'
+        bericht: 'Hallo...'
     }
 });
 ```
 
-Om de toegevoegde observer te verwijderen, gebruik:
+Om de toegevoegde observer te verwijderen, gebruikt u:
 
 ```js
-_ws.removeListener(listenerRef);
+_ws.removeListener(luisteraarRef);
 ```
 
 En om de WebSocket-verbinding te sluiten:
@@ -613,16 +613,16 @@ In NGINX kan de reverse proxy als volgt worden geconfigureerd:
     }
 ```
 
-> Op regel 3, waar de `Host` wordt gedefinieerd, moet het deel `mijn-app` worden aangepast aan de overeenkomstige naam van de Netuno-applicatie. Als er `_` in de applicatienaam voorkomt, wordt dit in het adres van de `Host` vervangen door `-`; bijvoorbeeld de applicatie `mijn_app` krijgt dan als waarde voor de `Host` `mijn-app.local.netu.no`.
+> Op regel 3 waar `Host` wordt gedefinieerd, moet het deel `mijn-app` worden aangepast aan de overeenkomstige naam van de Netuno-applicatie. Als er `_` in de applicatienaam staat, wordt dit in het `Host`-adres vervangen door `-`; bijvoorbeeld de applicatie `mijn_app` krijgt dan de `Host`-waarde `mijn-app.local.netu.no`.
 
-Herstart NGINX zodat de configuratie van kracht wordt.
+Start NGINX opnieuw om de configuratie van kracht te laten worden.
 
-De domeinen die in NGINX zijn geconfigureerd, dat wil zeggen de parametrisering van `server_name`, hoeven niet in de hosts van het endpoint in de Netuno-applicatie te staan, omdat in de bovenstaande proxyconfiguratie de Host in de HTTP-header wordt gewijzigd naar een standaardadres dat altijd al automatisch door Netuno wordt geconfigureerd, zolang het prefix met de applicatienaam correct is.
+De domeinen die in NGINX zijn geconfigureerd, dat wil zeggen de parametrisering van `server_name`, hoeven niet in de hosts van het endpoint in de Netuno-applicatie te staan, omdat in de proxyconfiguratie hierboven de Host in de HTTP-header wordt gewijzigd naar een standaardadres dat altijd al automatisch door Netuno wordt geconfigureerd, zolang het prefix met de applicatienaam correct is.
 
-Als de NGINX-server poort 80 gebruikt, dan is de uiteindelijke URL:
+Als de NGINX-server poort 80 gebruikt, is de uiteindelijke URL:
 
 - `ws://[host][public][path]`
 
-En met SSL/HTTPS, als de NGINX-server poort 443 gebruikt, dan is de uiteindelijke URL:
+En met SSL/HTTPS, als de NGINX-server poort 443 gebruikt, is de uiteindelijke URL:
 
 - `wss://[host][public][path]`

@@ -1,0 +1,603 @@
+---
+id: clickhouse
+title: ClickHouse
+sidebar_label: ClickHouse
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+## Introducere
+
+ClickHouse este o bază de date colunară OLAP (procesare analitică online) open-source, cu viteză
+extrem de mare a interogărilor pe volume mari de date; în schimb, nu este recomandată pentru tranzacții
+și actualizări frecvente, fiind nepotrivită pentru scenarii OLTP (procesare tranzacțională online) tradiționale.
+
+Principalele avantaje sunt:
+
+1. **Performanță extrem de ridicată pentru interogări analitice:** Stocarea pe coloane, execuția vectorizată și
+  indexarea sparsă ating viteze de 10 până la 100 de ori mai mari decât bazele de date orientate pe rânduri atunci
+  când se realizează agregări pe miliarde de rânduri de date (cum ar fi GROUP BY sau funcții de fereastră).
+2. **Rată mare de compresie și reducerea spațiului de stocare:** Stocarea pe coloane este în mod natural potrivită
+  pentru compresie; combinată cu codecuri specializate (cum ar fi LZ4, ZSTD, DoubleDelta), reduce drastic consumul
+  de spațiu pe disc și reduce, de asemenea, efortul de citire și scriere.
+3. **Ingestie de date de mare viteză:** Suportă scrierea în loturi de milioane de rânduri de date pe
+  secundă, iar datele devin disponibile pentru interogare imediat după ingestie, ideal pentru
+  scenarii în timp real precum logurile și monitorizarea.
+4. **Scalabilitate orizontală bună:** Prin mecanismele de fragmentare (Sharding) și replicare (Replication),
+  se poate scala orizontal la sute de noduri, gestionând volume de date la nivel de petabyți.
+
+## Instalare pentru dezvoltare
+
+Pentru a instala ClickHouse pe Linux sau macOS, executați:
+
+```bash
+curl https://clickhouse.com/ | sh
+```
+
+Executabilul `clickhousectl` și scurtătura sa `chctl` se află în `~/.local/bin`, așadar, dacă nu există deja, trebuie
+să îl adăugați în variabila de terminal `PATH`:
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+### Server local
+
+Pentru a porni serverul, executați comanda în directorul rădăcină al utilizatorului dvs. `~`:
+
+```bash
+chctl local server start --tcp-port 9900
+```
+
+> Deoarece atât Netuno, cât și ClickHouse folosesc implicit portul `9000`, în cazul ClickHouse este mai puțin
+> relevant să modificați, de exemplu, la portul `9900`, deoarece la conexiune se utilizează portul său HTTP implicit `8123`.
+
+Trebuie să configurăm serviciul Keeper pentru generarea incrementală automată de ID-uri.
+
+Creați fișierul `~/.clickhouse/configs/main.yaml` cu următorul conținut:
+
+```yaml
+storage_configuration:
+  disks:
+    backups:
+      type: local
+      path: ../../../backups/
+backups:
+  allowed_disk: backups
+  allowed_path: ../../../backups/
+
+keeper_server:
+  tcp_port: 9181
+  server_id: 1
+  heart_beat_interval_ms: 0
+  election_timeout_lower_bound_ms: 0
+  election_timeout_upper_bound_ms: 0
+  raft_configuration:
+    server:
+      id: 1
+      hostname: localhost
+      port: 9234
+  feature_flags:
+    filtered_list: 1
+    multi_read: 1
+    check_not_exists: 1
+    create_if_not_exists: 1
+    remove_recursive: 1
+keeper:
+  node:
+    host: 127.0.0.1
+    port: 9181
+```
+
+Observați că în configurația de mai sus calea pentru backup-uri este îndreptată către `../../../backups`, care este relativă
+la directorul implicit al serverului `~/.clickhouse/servers/default/data`, prin urmare trebuie să creăm directorul final
+pentru backup-uri în:
+
+- `mkdir ~/.clickhouse/backups`
+
+Opriți serverul cu comanda:
+
+```bash
+chctl local server stop
+```
+
+> Toate comenzile de terminal ClickHouse trebuie executate din directorul rădăcină al utilizatorului `~`, deoarece
+> acolo se află directorul `.clickhouse`.
+
+Acum porniți serverul indicând că trebuie să utilizeze configurația `main`, care conține
+parametrizările de mai sus pentru backup și Keeper:
+
+```bash
+chctl local server start --tcp-port 9900 --config main
+```
+
+Verificați dacă serverul rulează cu comanda:
+
+```bash
+chctl local server list
+```
+
+### Utilizarea clientului
+
+Pentru a vă conecta și a utiliza clientul local:
+
+```bash
+chctl local client
+```
+
+### Crearea de scurtături
+
+Pentru a facilita utilizarea locală, putem crea aliasuri în `~/.zshrc` sau `~/.bashrc`, de exemplu:
+
+```bash
+alias ch-start='PWD=`pwd` cd ~ && chctl local server start --tcp-port 9900 --config main && cd $PWD'
+alias ch-stop='PWD=`pwd` cd ~ && chctl local server stop && cd $PWD'
+alias ch-list='PWD=`pwd` cd ~ && chctl local server list && cd $PWD'
+alias ch-client='PWD=`pwd` cd ~ && chctl local client && cd $PWD'
+```
+
+Astfel, putem executa direct în terminal scurtăturile de comandă: `ch-start`, `ch-stop`, `ch-list` și `ch-client`.
+
+## Instalare pentru producție
+
+### Debian/Ubuntu
+
+Configurați depozitul care pune la dispoziție binarele de instalare:
+
+```bash
+sudo apt-get install -y apt-transport-https ca-certificates curl gnupg
+curl -fsSL 'https://packages.clickhouse.com/rpm/lts/repodata/repomd.xml.key' | sudo gpg --dearmor -o /usr/share/keyrings/clickhouse-keyring.gpg
+ARCH=$(dpkg --print-architecture)
+echo "deb [signed-by=/usr/share/keyrings/clickhouse-keyring.gpg arch=${ARCH}] https://packages.clickhouse.com/deb stable main" | sudo tee /etc/apt/sources.list.d/clickhouse.list
+sudo apt-get update
+```
+
+Instalați serverul, clientul și Keeper:
+
+```bash
+sudo apt-get install -y clickhouse-server clickhouse-client
+```
+
+Activați serviciile pentru a porni automat la boot:
+
+```bash
+sudo systemctl enable clickhouse-server
+sudo systemctl enable clickhouse-keeper
+```
+
+Porniți serviciile:
+
+```bash
+sudo systemctl start clickhouse-server
+sudo systemctl start clickhouse-keeper
+```
+
+### Redhat/CentOS
+
+Configurați depozitul care pune la dispoziție binarele de instalare:
+
+<Tabs>
+  <TabItem value="yum" label="Yum" default>
+```bash
+sudo yum install -y yum-utils
+sudo yum-config-manager --add-repo https://packages.clickhouse.com/rpm/clickhouse.repo
+```
+  </TabItem>
+  <TabItem value="zypper" label="Zypper" default>
+```bash
+sudo zypper addrepo -r https://packages.clickhouse.com/rpm/clickhouse.repo -g
+sudo zypper --gpg-auto-import-keys refresh clickhouse-stable
+```
+  </TabItem>
+</Tabs>
+
+Instalați serverul, clientul și Keeper:
+
+<Tabs>
+  <TabItem value="yum" label="Yum" default>
+```bash
+sudo yum install -y clickhouse-server clickhouse-client
+```
+  </TabItem>
+  <TabItem value="zypper" label="Zypper" default>
+```bash
+sudo zypper install -y clickhouse-server clickhouse-client
+```
+  </TabItem>
+</Tabs>
+
+Activați serviciile pentru a porni automat la boot:
+
+```bash
+sudo systemctl enable clickhouse-server
+sudo systemctl enable clickhouse-keeper
+```
+
+Porniți serviciile:
+
+```bash
+sudo systemctl start clickhouse-server
+sudo systemctl start clickhouse-keeper
+```
+
+### Configurarea serverului
+
+Netuno și ClickHouse folosesc implicit același port `9000`, așadar, dacă ambele sunt instalate pe
+același sistem, va fi necesar să modificați unul dintre ele; portul `9000` al ClickHouse este mai puțin relevant deoarece la
+conexiune se utilizează portul său HTTP `8123`.
+
+Creați fișierul de configurare pentru portul serverului ClickHouse:
+
+```yaml title="/etc/clickhouse-server/config.d/network.yaml"
+tcp_port: 9900
+```
+
+Keeper serve pentru a gestiona generarea incrementală de ID-uri; acest serviciu este instalat împreună cu serverul, iar
+configurația sa se află în:
+
+```bash
+cat /etc/clickhouse-keeper/keeper_config.xml
+```
+
+Totuși, serverul nu știe că Keeper este activ local și nu este utilizat, astfel încât nu va fi posibilă
+incrementarea automată a ID-urilor.
+
+> Pentru a rezolva acest lucru, trebuie să indicăm serverului ClickHouse să utilizeze Keeper-ul local.
+
+Creați fișierul de configurare pentru Keeper, care indică integrarea cu serviciul local pentru gestionarea seriilor
+de ID-uri:
+
+```yaml title="/etc/clickhouse-server/config.d/keeper.yaml"
+keeper:
+  node:
+    host: 127.0.0.1
+    port: 9181
+```
+
+Creați, de asemenea, configurația pentru backup-uri, utilă pentru generarea și restaurarea backup-urilor bazelor de date:
+
+```yaml title="/etc/clickhouse-server/config.d/backup_disk.yaml"
+clickhouse:
+  storage_configuration:
+    disks:
+      backups:
+        type: local
+        path: /backups/clickhouse/
+  backups:
+    allowed_disk: backups
+    allowed_path: /backups/clickhouse/
+```
+
+Creați directorul pentru backup-uri și acordați permisiuni utilizatorului serverului `clickhouse`:
+
+```bash
+mkdir -p /backups/clickhouse
+chown clickhouse /backups/clickhouse
+```
+
+Reporniți serverul:
+
+```bash
+sudo systemctl restart clickhouse-server
+```
+
+### Utilizarea clientului
+
+Pentru a utiliza și conecta clientul pe portul alternativ și cu parola definită la instalare:
+
+```bash
+clickhouse-client --password --port 9900
+```
+
+> Dacă nu a fost definită nicio parolă, eliminați pur și simplu `--password`
+
+## Creare utilizator
+
+Folosind clientul ClickHouse, creați un utilizator specific:
+
+```sql
+CREATE USER IF NOT EXISTS utilizator_aplicatie
+    IDENTIFIED WITH sha256_password BY '$parola' HOST ANY;
+```
+
+> Modificați numele de utilizator și parola în ceea ce are cel mai mult sens în cazul dvs.
+
+Deoarece Netuno gestionează întreaga schemă de date în ClickHouse, este necesar să acordați diverse permisiuni specifice utilizatorului:
+
+```sql
+GRANT TABLE ENGINE ON MergeTree TO utilizator_aplicatie;
+GRANT SELECT ON INFORMATION_SCHEMA.tables TO utilizator_aplicatie;
+GRANT SELECT ON INFORMATION_SCHEMA.columns TO utilizator_aplicatie;
+GRANT SELECT ON INFORMATION_SCHEMA.indexes TO utilizator_aplicatie;
+GRANT SELECT ON system.parts TO utilizator_aplicatie;
+GRANT SELECT ON system.zookeeper TO utilizator_aplicatie;
+```
+
+## Creare bază de date
+
+Folosind clientul ClickHouse, creați baza de date:
+
+```sql
+CREATE DATABASE IF NOT EXISTS baza_aplicatie;
+```
+
+> Modificați numele bazei de date în ceea ce are cel mai mult sens în cazul dvs.
+
+Și acordați utilizatorului permisiunea de a gestiona baza de date:
+
+```sql
+GRANT ALL ON baza_aplicatie.* TO utilizator_aplicatie WITH GRANT OPTION;
+```
+
+## Configurare în aplicație
+
+Netuno suportă utilizarea ClickHouse ca bază de date principală.
+
+Pentru a utiliza ClickHouse, trebuie specificat motorul bazei de date în configurația aplicației, parametrul
+`engine`, ca `clickhouse` sau doar `ch`.
+
+Vedeți exemplul de configurare a ClickHouse în aplicație:
+
+```json title="config/_AMBIENTE.json"
+  ...
+  "db": {
+    "default":  {
+      "engine": "ch",
+      "host": "localhost",
+      "port": "8123",
+      "name": "baza_aplicatie",
+      "username": "utilizator_aplicatie",
+      "password": "$parola"
+    }
+  },
+  ...
+```
+
+Alternativ, puteți configura cu URL-ul JDBC, astfel:
+
+```json title="config/_AMBIENTE.json"
+  ...
+  "db": {
+    "default":  {
+      "engine": "ch",
+      "url": "jdbc:clickhouse:http://localhost:8123",
+      "name": "baza_aplicatie",
+      "username": "utilizator_aplicatie",
+      "password": "$parola"
+    }
+  },
+  ...
+```
+
+## Backup
+
+Pentru a realiza backupul, vedeți acest exemplu:
+
+```sql
+BACKUP DATABASE baza_aplicatie
+TO Disk('backups', concat('baza_aplicatie_', formatDateTime(now(), '%Y%m%d'), '.zip'));
+```
+
+Fișierul ZIP de backup va fi generat în configurația de disc marcată ca `backups`.
+
+> Rețineți că în configurația serverului de dezvoltare locală a fost definit în `~/.clickhouse/backups`,
+> iar pe serverul de producție a fost configurat în `/backups/clickhouse`.
+>
+> Prin urmare, fișierul ZIP de backup generat va fi găsit în directorul corespunzător.
+
+De asemenea, este posibil să faceți backupul tabelelor individual, vedeți exemplul:
+
+```sql
+BACKUP TABLE baza_aplicatie.tabel_meu
+TO Disk('backups', 'baza_aplicatie_tabel_meu.zip');
+```
+
+### Fișiere cu parolă
+
+Pentru a genera fișiere de backup protejate cu parolă, este posibil să adăugați următoarea indicație:
+
+```sql
+... SETTINGS password='...Parola_Ta_Aici...'
+```
+
+Vedeți exemplul complet:
+
+<Tabs>
+    <TabItem value="database" label="Bază de date completă" default>
+```sql
+BACKUP DATABASE baza_aplicatie
+TO Disk('backups', concat('baza_aplicatie_', formatDateTime(now(), '%Y%m%d'), '.zip'))
+SETTINGS password='...Parola_Ta_Aici...';
+```
+    </TabItem>
+    <TabItem value="table" label="Doar un tabel" default>
+```sql
+BACKUP TABLE baza_aplicatie.tabel_meu
+TO Disk('backups', 'baza_aplicatie_tabel_meu.zip')
+SETTINGS password='...Parola_Ta_Aici...';
+```
+    </TabItem>
+</Tabs>
+
+### Script de automatizare
+
+Exemplu de cod script SHELL pentru automatizarea backup-urilor zilnice:
+
+```bash title="/etc/cron.daily/ch-backup.sh"
+#!/bin/sh
+PAROLA_BD=fkwR2Vdyg4BA7dnr
+PORT_BD=9900
+DATA_BACKUP=$(date +%Y%m%d)
+clickhouse-client --password "${PAROLA_BD}" --port ${PORT_BD} \
+  --query "SELECT name FROM system.databases WHERE LOWER(name) NOT IN ('system', 'default', 'information_schema')" \
+| while read NUME_BD
+do
+  echo "${NUME_BD} începe backupul..."
+  clickhouse-client --password "${PAROLA_BD}" --port ${PORT_BD} \
+    --query "BACKUP DATABASE ${NUME_BD} TO Disk('backups', '${NUME_BD}_${DATA_BACKUP}.zip')"
+  echo "  >> terminat."
+done
+find /backups/clickhouse -mtime +20 -delete
+```
+
+> Ultima linie execută eliminarea automată a backup-urilor mai vechi de 20 de zile.
+
+## Recuperare
+
+Pentru a realiza recuperarea unei baze de date, creați mai întâi o nouă bază de date goală ca de obicei, apoi
+executați o comandă similară cu acest exemplu:
+
+```sql
+RESTORE DATABASE baza_aplicatie
+FROM Disk('backups', 'baza_aplicatie.zip');
+```
+
+Fișierul ZIP de backup trebuie să se afle în directorul asociat discului definit în configurație și marcat
+ca `backups`.
+
+> Rețineți că în configurația serverului de dezvoltare locală a fost definit în `~/.clickhouse/backups`,
+> iar pe serverul de producție a fost configurat în `/backups/clickhouse`.
+>
+> Prin urmare, fișierul ZIP de backup va fi căutat de comandă în acest director corespunzător.
+
+De asemenea, este posibil să recuperați backupul tabelelor individual, vedeți exemplul:
+
+```sql
+RESTORE TABLE baza_aplicatie.tabel_meu
+FROM Disk('backups', 'baza_aplicatie_tabel_meu.zip');
+```
+
+### Fișiere cu parolă
+
+Pentru a recupera fișiere de backup protejate cu parolă, este posibil să adăugați următoarea indicație:
+
+```sql
+... SETTINGS password='...Parola_Ta_Aici...';
+```
+
+Vedeți exemplul complet:
+
+<Tabs>
+    <TabItem value="database" label="Bază de date completă" default>
+```sql
+RESTORE DATABASE baza_aplicatie
+FROM Disk('backups', 'baza_aplicatie.zip')
+SETTINGS password='...Parola_Ta_Aici...';
+```
+    </TabItem>
+    <TabItem value="table" label="Doar un tabel" default>
+```sql
+RESTORE TABLE baza_aplicatie.tabel_meu
+FROM Disk('backups', 'baza_aplicatie_tabel_meu.zip');
+SETTINGS password='...Parola_Ta_Aici...';
+```
+    </TabItem>
+</Tabs>
+
+## Keeper/Zookeeper
+
+Deoarece Netuno trebuie în mod obligatoriu să genereze ID-uri folosind funcția `generateSerialID`, unde seria este înregistrată
+în Keeper pentru a gestiona numărătoarea ID-urilor numerice și unice.
+
+> În backup-uri nu includem backupul Keeper-ului, deoarece este prea complicat!
+
+Alternativ, Netuno implementează un mecanism care verifică lipsa seriilor în Keeper la inițializarea
+aplicației, când se execută Setup-ul datelor. Dacă seria nu există, atunci noua serie este creată automat
+cu valoarea inițială pornind de la cel mai mare ID existent în tabel.
+
+> Prin urmare, nu este necesar să vă preocupați de Keeper.
+
+Seriile sunt create cu următorul model de denumire:
+
+- `nume_baza_date.nume_tabel.id`
+
+Funcția `generateSerialID` va fi utilizată în SQL astfel:
+
+- `generateSerialID('nume_baza_date.nume_tabel.id')`
+
+> Punctele sunt convertite în Keeper în `%2E`, din cauza codificării URL.
+
+Atunci, în Keeper, seria ar fi stocată în această cale de exemplu:
+
+- `/clickhouse/series/nume_baza_date%2Enume_tabel%2Eid`
+
+Totuși, când un formular este eliminat în Netuno, seria corespunzătoare ID-ului său din Keeper nu este ștearsă,
+deoarece ClickHouse permite doar crearea și utilizarea seriilor direct, dar nu permite eliminarea prin SQL.
+
+Pentru a elimina seriile neutilizate, va fi necesar să faceți acest lucru manual, direct în Keeper; acest lucru va fi explicat în continuare.
+
+### Conectare la Keeper
+
+Pentru a vă conecta la serverul Keeper, se utilizează clientul furnizat de ClickHouse.
+
+##### Dezvoltare locală
+
+În dezvoltarea locală, folosim binarul generat cu comanda:
+
+```bash
+curl https://clickhouse.com/ | CLICKHOUSE_ONLY=1 sh
+```
+
+Și ne conectăm cu comanda:
+
+```bash
+./clickhouse keeper-client -h localhost -p 9181
+```
+
+##### Producție
+
+Iar pe serverul de producție, folosim următoarea comandă:
+
+```bash
+clickhouse-keeper-client -h localhost -p 9181
+```
+
+### Listare serii
+
+Listați toate seriile existente:
+
+```
+ls '/clickhouse/series/'
+```
+
+### Verificarea valorii seriilor
+
+Poate fi verificată valoarea actuală a unei serii:
+
+```
+get '/clickhouse/series/baza_aplicatie%2Etabel_meu%2Eid'
+```
+
+### Eliminarea seriilor neutilizate
+
+Pentru a elimina o serie specifică, adaptați următoarea comandă de exemplu:
+
+```
+rmr '/clickhouse/series/baza_aplicatie%2Etabel_meu%2Eid'
+```
+
+## Concluzie
+
+În rezumat, ClickHouse este un server puternic pentru analiza datelor la scară largă. Nu înlocuiește în
+totalitate un server de baze de date tranzacționale.
+
+ClickHouse are următoarele limitări:
+
+1. **Suport slab pentru tranzacții (nu este o bază de date OLTP):** Nu suportă tranzacții ACID complete și nu este
+  potrivit pentru operațiuni frecvente de actualizare sau ștergere a unor rânduri individuale, nefiind adecvat pentru
+  operațiuni masive de comenzi și plăți.
+2. **Performanță slabă pentru interogări punctuale:** Datorită utilizării indexului spars, nu este la fel de eficient
+  ca bazele de date tradiționale atunci când se interoghează un singur rând după cheia primară (interogare punctuală),
+  având o latență mai mare.
+3. **Cost de învățare, operare și mentenanță:** Ajustarea configurațiilor precum utilizarea memoriei și modelul
+  de date precum cheile de sortare și indexurile de salt necesită cunoștințe practice, iar implementarea clusterului
+  și gestionarea ZooKeeper/Keeper prezintă, de asemenea, complexitate.
+
+Scenariul adecvat pentru utilizarea ClickHouse este analiza logurilor/evenimentelor, analiza comportamentului utilizatorilor,
+panouri de monitorizare în timp real, data warehouse OLAP.
+
+Dacă accentul principal este pe „scriere o dată, interogare și agregare de multe ori” în date masive și obținerea în
+câteva secunde sau chiar milisecunde a rezultatelor interogărilor, ClickHouse va fi o alegere excelentă. Dar dacă
+aveți nevoie de „scriere și modificare frecventă” cu garanție tranzacțională, trebuie să continuați să folosiți baze de date
+relaționale tradiționale (precum PostgreSQL sau MariaDB).

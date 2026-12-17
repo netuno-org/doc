@@ -1,15 +1,15 @@
 ---
 sidebar_position: 12
 id: permissions
-title: Machtigingen
-sidebar_label: Machtigingen
+title: Rechten
+sidebar_label: Rechten
 ---
 
-Hoe de toegang tot de backoffice wordt beheerd op basis van rollen en organisaties.
+Hoe de toegang tot de backoffice wordt beheerd via rollen en organisaties.
 
 ## Inleiding
 
-CLUAR beheert de toegang tot de backoffice via **rollen** (groepen), die aan personen binnen een **organisatie** worden toegewezen. Elke REST-service van de server wordt ingedeeld in een toegangscategorie, en alleen wie de juiste rol heeft, binnen de juiste organisatie, kan deze gebruiken.
+CLUAR beheert de toegang tot de backoffice via **rollen** (groepen), toegewezen aan personen binnen een **organisatie**. Elke REST-service van de server is ingedeeld in een toegangscategorie, en alleen wie de juiste rol heeft, binnen de juiste organisatie, kan deze gebruiken.
 
 ## Rollen
 
@@ -18,88 +18,88 @@ Er zijn 5 vooraf aangemaakte rollen (`user_group`):
 | Code | Naam |
 |---|---|
 | `administrator` | Beheerder |
-| `editor` | Editor |
+| `editor` | Redacteur |
 | `author` | Auteur |
 | `contributor` | Bijdrager |
 | `subscriber` | Abonnee |
 
-:::info Nog niet alle rollen hebben machtigingen toegewezen
-Momenteel hebben alleen **Beheerder** en **Editor** daadwerkelijk ergens toegang toe — het zijn de enige rollen die in de toegangsregels worden genoemd (zie hieronder). Auteur, Bijdrager en Abonnee bestaan al als optie in het formulier, maar hebben nog geen enkele toegang geconfigureerd; het toewijzen van een van deze rollen aan iemand geeft die persoon momenteel geen toegang tot iets in de backoffice.
+:::info Niet alle rollen hebben nog rechten toegewezen
+Vandaag hebben alleen **Beheerder** en **Redacteur** daadwerkelijk ergens toegang toe — het zijn de enige rollen die in de toegangsregels worden genoemd (zie hieronder). Auteur, Bijdrager en Abonnee bestaan al als optie in het formulier, maar hebben nog geen enkele toegang geconfigureerd; iemand een van deze rollen geven geeft hem vandaag geen toegang tot iets in de backoffice.
 :::
 
 ## Organisatie
 
-Een persoon heeft alleen een rol **binnen de context van een organisatie** — de koppeling gebeurt in `Organisatie > Leden` (`organization_people`), door Persoon + Organisatie + Rol aan elkaar te koppelen.
+Een persoon heeft alleen een rol **binnen de context van een organisatie** — de koppeling wordt gemaakt in `Organisatie > Leden` (`organization_people`), waarbij Persoon + Organisatie + Rol worden gekoppeld.
 
-Momenteel bestaat er slechts één organisatie, met de code `admins`, en daarin worden alle machtigingen gecontroleerd. De entiteit `organization` ondersteunt hiërarchie (`parent_id`, 'bovenliggende' organisaties), maar die hiërarchie wordt nog niet gebruikt in de huidige machtigingsregels — alle controles verwijzen rechtstreeks naar de organisatie `admins`.
+Vandaag bestaat er maar één organisatie, met de code `admins`, en het is daarin dat alle rechten worden gecontroleerd. De entiteit `organization` ondersteunt hiërarchie (`parent_id`, "ouder"-organisaties), maar deze hiërarchie wordt nog niet gebruikt in de huidige rechtenregels — alle controles wijzen rechtstreeks naar de organisatie `admins`.
 
 ## Eerste toegang tot de bewerkingsmodus
 
-CLUAR onderscheidt twee verschillende plekken waar wordt ingelogd:
+CLUAR onderscheidt twee verschillende plaatsen waar je kunt inloggen:
 
-- De **Netuno-backoffice** (poort `9000` in ontwikkeling) — hier worden rechtstreeks de Netuno-gebruikers beheerd (`netuno_user`, het paar gebruikersnaam/wachtwoord) en alle entiteiten, inclusief Persoon en Rollen.
-- Het **besloten gedeelte** van de website zelf (`/login`, poort `3000` in ontwikkeling) — hier logt de contentredacteur dagelijks in om toegang te krijgen tot de bewerkingsmodus van de pagina's.
+- De **backoffice van Netuno** (poort `9000` in ontwikkeling) — hier worden rechtstreeks de Netuno-gebruikers (`netuno_user`, het paar gebruikersnaam/wachtwoord) en alle entiteiten beheerd, inclusief Persoon en Rollen.
+- Het **Besloten gedeelte** van de website zelf (`/login`, poort `3000` in ontwikkeling) — hier logt de inhoudsredacteur dagelijks in om toegang te krijgen tot de bewerkingsmodus van de pagina's.
 
-Om het besloten gedeelte binnen te gaan en de bewerkingsmodus beschikbaar te hebben, is een Netuno-gebruiker met login nodig die gekoppeld is aan een Persoon, verbonden aan de organisatie `admins` met de rol **Beheerder** of **Editor** (zie [Organisatie](#organisatie) hierboven).
+Om het Besloten gedeelte binnen te gaan en de bewerkingsmodus beschikbaar te hebben, is een Netuno-gebruiker met login nodig die gekoppeld is aan een **Persoon**, die op zijn beurt is gekoppeld aan de organisatie `admins` met de rol **Beheerder** of **Redacteur** (zie [Organisatie](#organisatie) hierboven).
 
 ### Standaardgebruiker
 
-Het `server/setup/030-people.js` van CLUAR maakt standaard al een Persoon 'admin' aan die gekoppeld is aan de Netuno-gebruiker met `id: 2`, en het `server/setup/050-organization_people.js` koppelt die Persoon al aan de organisatie `admins` met de rol **Beheerder** — met andere woorden, deze gebruiker heeft vanaf het begin volledige toegang.
+De `server/setup/030-people.js` van CLUAR maakt standaard al een Persoon "admin" aan die gekoppeld is aan de Netuno-gebruiker met `id: 2`, en de `server/setup/050-organization_people.js` koppelt die Persoon al aan de organisatie `admins` met de rol **Beheerder** — met andere woorden, deze gebruiker heeft dus vanaf het begin volledige toegang.
 
-De login van deze standaardgebruiker is:
+De inloggegevens van deze standaardgebruiker zijn:
 
 ```
-gebruiker: admin
+gebruikersnaam: admin
 wachtwoord: admin
 ```
 
-Met deze inloggegevens kun je direct in het besloten gedeelte (`/login`) inloggen als Beheerder — zonder eerst extra stappen in de Netuno-backoffice te hoeven uitvoeren.
+Met deze inloggegevens kun je rechtstreeks als Beheerder in het Besloten gedeelte (`/login`) inloggen — zonder eerst een extra stap in de backoffice van Netuno te hoeven doen.
 
 :::info Wijzig het standaardwachtwoord in productie
-`admin`/`admin` zijn bekende en voorspelbare inloggegevens. Voordat een site in productie gaat, wijzig je het wachtwoord van deze gebruiker (of maak je een nieuwe Beheerder aan en schakel je deze uit).
+`admin`/`admin` is een bekende en voorspelbare combinatie van inloggegevens. Voordat een site naar productie gaat, wijzig je het wachtwoord van deze gebruiker (of maak je een nieuwe Beheerder aan en deactiveer je deze).
 :::
 
 ### Nieuwe gebruikers aanmaken
 
-Er zijn twee mogelijke manieren:
+Er zijn twee mogelijke wegen:
 
-**Via het besloten gedeelte (aanbevolen):** in `Gebruikers > Gebruiker aanmaken` vraagt één formulier om naam, gebruikersnaam, wachtwoord, e-mail, Organisatie en Rol — en maakt alles in één keer aan: de Netuno-gebruiker, de Persoon (al gekoppeld aan die gebruiker) en de koppeling aan de gekozen organisatie/rol. Je hoeft niet via de Netuno-backoffice te gaan.
+**Via het Besloten gedeelte (aanbevolen):** in `Gebruikers > Gebruiker aanmaken` vraagt één enkel formulier om naam, gebruikersnaam, wachtwoord, e-mail, Organisatie en Rol — en maakt alles in één keer aan: de Netuno-gebruiker, de Persoon (al gekoppeld aan die gebruiker) en de koppeling aan de gekozen organisatie/rol. Je hoeft niet via de backoffice van Netuno te gaan.
 
-**Alleen via de Netuno-backoffice:** aangezien de backoffice directe toegang geeft tot alle entiteiten, is het ook mogelijk dezelfde 3 stappen handmatig uit te voeren, zonder daar weg te gaan:
+**Alleen via de backoffice van Netuno:** omdat de backoffice rechtstreekse toegang geeft tot alle entiteiten, kun je dezelfde 3 stappen ook handmatig uitvoeren zonder daar weg te gaan:
 
-1. Maak de Netuno-gebruiker aan (`netuno_user`), met de gekozen gebruikersnaam en het gekozen wachtwoord.
+1. Maak de Netuno-gebruiker (`netuno_user`) aan, met de gekozen gebruikersnaam/wachtwoord.
 2. Maak een **Persoon** aan en koppel deze aan die Netuno-gebruiker.
-3. Koppel in `Organisatie > Leden` die Persoon aan de organisatie `admins`, met de rol Beheerder of Editor.
+3. Koppel in `Organisatie > Leden` die Persoon aan de organisatie `admins`, met de rol Beheerder of Redacteur.
 
 In beide gevallen kan de aangemaakte persoon al inloggen op `/login` en toegang krijgen tot de bewerkingsmodus.
 
-## Hoe machtigingen worden toegepast
+## Hoe rechten worden toegepast
 
-Elke service van de server wordt ingedeeld in een van deze categorieën, gedefinieerd in `server/core/cluar.permission.*`:
+Elke service van de server is ingedeeld in een van deze categorieën, gedefinieerd in `server/core/cluar.permission.*`:
 
 | Categorie | Wie heeft toegang | Voorbeelden |
 |---|---|---|
 | **Openbaar** | Iedereen, zonder login | Contact, avatar, login |
-| **Contentbeheer** | Beheerder + Editor | Pagina's, versies, componenten, woordenboek, acties |
-| **Sitebeheer** | Alleen beheerder | Instellingen, talen, synchronisatie |
-| **Toegangsbeheer** | Alleen beheerder | Organisaties, personen, gebruikers |
+| **Inhoudsbeheer** | Beheerder + Redacteur | Pagina's, versies, componenten, woordenboek, acties |
+| **Sitebeheer** | Alleen Beheerder | Instellingen, talen, synchronisatie |
+| **Toegangsbeheer** | Alleen Beheerder | Organisaties, personen, gebruikers |
 
-Elke service die niet in een van deze categorieën staat, wordt **standaard geweigerd** — een bewuste keuze in de code (expliciet als commentaar in het bestand vermeld), zodat vergeten een nieuwe service te classificeren tot blokkering leidt, en niet tot vrije toegang door onoplettendheid.
+Elke service die niet in een van deze categorieën is vermeld, wordt **standaard geweigerd** — dit is een bewuste keuze in de code (expliciet in het bestand becommentarieerd), zodat het vergeten te classificeren van een nieuwe service leidt tot blokkering en niet tot vrije toegang uit onachtzaamheid.
 
-:::info Machtigingen worden niet toegepast in de ontwikkelomgeving
-In de `dev`-omgeving geeft `cluar.permission.*` alle services meteen aan het begin vrij, vóór enige controle — met andere woorden, **de machtigingen worden alleen echt toegepast in productie/staging**. Bij lokaal testen heeft elke ingelogde gebruiker toegang tot alles, ongeacht de rol.
+:::info De rechten worden niet toegepast in de ontwikkelomgeving
+In de omgeving `dev` geeft `cluar.permission.*` alle services meteen vrij, vóór elke controle — met andere woorden, **de rechten worden alleen echt toegepast in productie/staging**. Bij lokaal testen heeft elke ingelogde gebruiker toegang tot alles, ongeacht de rol.
 :::
 
-## Interface: het menu filtert ook op machtiging
+## Interface: het menu filtert ook op rechten
 
-Naast de blokkering op de server filtert ook het zijmenu van het besloten gedeelte (`website/src/components/SideMenu`) de zichtbare items op basis van de rol van de ingelogde persoon — om geen opties te tonen die deze persoon niet zou mogen gebruiken.
+Naast de blokkering op de server filtert het zijmenu van het Besloten gedeelte (`website/src/components/SideMenu`) ook de zichtbare items op basis van de rol van de ingelogde persoon — om geen opties te tonen die deze persoon niet zou mogen gebruiken.
 
 :::info Houd de twee lijsten gesynchroniseerd
-De lijst met 'wie wat mag zien' in de `SideMenu` wordt handmatig afgestemd op `cluar.permission.*`, `cluar.permission.*` en `cluar.permission.*` uit `cluar.permission.*` — het zijn twee afzonderlijke lijsten, één in de frontend en één in de backend. Bij het toevoegen van een nieuwe beveiligde service moeten beide worden bijgewerkt; alleen de server aanpassen verbergt de fout (het menu blijft een optie tonen die in de praktijk wordt geweigerd), en alleen het menu aanpassen beveiligt feitelijk niets.
+De lijst van "wie wat mag zien" in `SideMenu` wordt handmatig afgestemd op `cluar.permission.*`, `cluar.permission.*` en `cluar.permission.*` van `cluar.permission.*` — het zijn twee afzonderlijke lijsten, één in de frontend en één in de backend. Wanneer je een nieuwe beveiligde service toevoegt, moet je beide bijwerken; alleen de server wijzigen verbergt de fout (het menu blijft een optie tonen die in de praktijk wordt geweigerd), en alleen het menu wijzigen beveiligt niets.
 :::
 
-## Hoe een nieuwe service te beveiligen
+## Een nieuwe service beveiligen
 
 1. Maak de service normaal aan in `server/services/`.
-2. Voeg het pad van de service (`path/method`) toe aan de juiste lijst in `server/core/cluar.permission.*` — `cluar.permission.*`, `cluar.permission.*` of `cluar.permission.*` — afhankelijk van wie hem moet kunnen gebruiken. Als de service openbaar is, voeg je hem toe aan `cluar.permission.*`.
-3. Als de service een overeenkomstig item in het menu van het besloten gedeelte heeft, werk dan ook de `SideMenu` bij zodat het filter overeenkomt met de werkelijke machtiging.
+2. Voeg het servicepad (`path/method`) toe aan de juiste lijst in `server/core/cluar.permission.*` — `cluar.permission.*`, `cluar.permission.*` of `cluar.permission.*` — afhankelijk van wie het moet kunnen gebruiken. Als het openbaar is, voeg je het toe aan `cluar.permission.*`.
+3. Als de service een overeenkomstig item heeft in het menu van het Besloten gedeelte, werk dan ook de `SideMenu` bij zodat het filter overeenkomt met de werkelijke rechten.

@@ -5,11 +5,11 @@ title: Instellingen
 sidebar_label: Instellingen
 ---
 
-Het systeem van sleutel/waarde-parameters, beheerd door de inhoudseditor, zonder code.
+Het sleutel/waarde-parametersysteem dat door de contenteditor wordt beheerd, zonder code nodig te hebben.
 
 ## Inleiding
 
-**Instellingen** is een systeem van sleutel/waarde-parameters, beheerd door de inhoudseditor in de backoffice — bedoeld voor websitewaarden die vaak veranderen of per taal verschillen (bijv. telefoonnummer, adres, links naar sociale media, een logo-afbeelding), zonder code te hoeven aanpassen.
+**Instellingen** is een systeem van sleutel/waarde-parameters, beheerd door de contenteditor in de backoffice — bedoeld voor waarden van de website die vaak veranderen of per taal verschillen (bijv.: telefoonnummer, adres, links naar sociale media, een logoafbeelding), zonder aan code te hoeven raken.
 
 Het omvat drie formulieren in de backoffice:
 
@@ -19,12 +19,12 @@ Het omvat drie formulieren in de backoffice:
 
 ## Type
 
-Bepaalt welk type waarde een Parameter accepteert. Het heeft alleen **Code** (`code`) en **Naam** (`name`). Deze zijn al standaard aangemaakt:
+Bepaalt welk type waarde een Parameter accepteert. Het heeft alleen **Code** (`code`) en **Naam** (`name`). De volgende zijn standaard al aangemaakt:
 
 | Code | Naam |
 |---|---|
-| `boolean` | Boolean |
-| `number` | Nummer |
+| `boolean` | Booleaans |
+| `number` | Getal |
 | `image` | Afbeelding |
 | `color` | Kleur |
 | `text` | Tekst |
@@ -32,7 +32,7 @@ Bepaalt welk type waarde een Parameter accepteert. Het heeft alleen **Code** (`c
 
 ## Parameter
 
-Bepaalt een configuratie-"sleutel" — **Code** (`code`, gebruikt in de code om de waarde op te halen), **Beschrijving** en het **Type** (welk van de bovenstaande typen). Bijv. een parameter `telefoonnummer`, van het type Tekst.
+Definieert een configuratiesleutel — **Code** (`code`, gebruikt in de code om de waarde op te halen), **Beschrijving** en het **Type** (welk van de bovenstaande typen). Bijv.: een parameter `telefoonnummer`, van het type Tekst.
 
 ## Configuratie
 
@@ -40,16 +40,16 @@ Het is de **waarde** van een Parameter, voor een bepaalde **Taal** — **Waarde*
 
 ### Waarden zonder taal (generieke fallback)
 
-Als het veld **Taal** van een Configuratie leeg blijft, wordt die waarde gebruikt als **fallback voor alle talen** die geen eigen waarde voor die parameter hebben gedefinieerd. Dit voorkomt dat je dezelfde waarde (bijv. een telefoonnummer dat in alle talen hetzelfde is) apart in elke taal moet dupliceren — je definieert ze één keer, zonder gekoppelde taal, en definieert alleen een specifieke waarde per taal waar die echt anders is.
+Als het veld **Taal** van een Configuratie leeg blijft, wordt die waarde gebruikt als **fallback voor alle talen** die geen eigen waarde hebben gedefinieerd voor die parameter. Dit voorkomt dat dezelfde waarde (bijv.: een telefoonnummer dat in alle talen hetzelfde is) voor elke taal afzonderlijk moet worden gedupliceerd — je definieert het één keer, zonder gekoppelde taal, en definieert alleen per taal een specifieke waarde waar die echt verschilt.
 
 ## Programmatisch
 
 De klasse `website/src/common/Cluar.js` biedt functies om configuraties te lezen:
 
-- `Cluar.configuration(parameter)` — haalt de waarde van een parameter op in de huidige taal; als er geen waarde voor die taal is, wordt de waarde zonder taal (fallback) gebruikt; als geen van beide bestaat, wordt de naam van de parameter zelf teruggegeven (handig om snel een ontbrekende configuratie op te merken).
+- `Cluar.configuration(parameter)` — haalt de waarde van een parameter op in de huidige taal; als er geen waarde is voor die taal, gebruikt het de waarde zonder taal (fallback); als geen van beide bestaat, retourneert het de parameternaam zelf (handig om snel een ontbrekende configuratie op te merken).
 - `Cluar.configurationNumber(parameter)` — hetzelfde, maar converteert de waarde naar een getal (0 als deze niet numeriek is).
 - `Cluar.configurationMultilines(parameter)` — hetzelfde, maar converteert regeleinden naar `<br>`.
 
 ## Volgende stap
 
-Verken de [Woordenboeken](/docs/academy/cluar/translations).
+Verken de [Vertalingen](/docs/academy/cluar/translations).

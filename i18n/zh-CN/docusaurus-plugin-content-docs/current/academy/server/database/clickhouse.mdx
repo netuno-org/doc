@@ -1,0 +1,563 @@
+---
+id: clickhouse
+title: ClickHouse
+sidebar_label: ClickHouse
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+## 简介
+
+ClickHouse 是一个开源的列式 OLAP（联机分析处理）数据库，在大量数据上具有极快的查询速度；但反过来，它不适合频繁的事务和更新，因此不适用于传统的 OLTP（联机事务处理）场景。
+
+主要优势包括：
+
+1. **极快的分析查询性能：** 通过列式存储、向量化执行和稀疏索引，在对数十亿行数据执行聚合（如 `GROUP BY` 或窗口函数）时，速度比行式数据库快 10 到 100 倍。
+2. **高压缩率和降低存储：** 列式存储天然适合压缩，结合专用编解码器（如 LZ4、ZSTD、DoubleDelta），可大幅降低磁盘空间消耗，同时也降低读写开销。
+3. **高速数据摄入：** 支持每秒批量写入数百万行数据，数据摄入后立即可查询，非常适合日志和监控等实时场景。
+4. **良好的水平扩展性：** 通过分片（Sharding）和副本（Replication）机制，可水平扩展到数百个节点，处理 PB 级数据量。
+
+## 开发环境安装
+
+要在 Linux 或 macOS 上安装 ClickHouse，请执行：
+
+```bash
+curl https://clickhouse.com/ | sh
+```
+
+`clickhousectl` 可执行文件及其快捷方式 `chctl` 位于 `~/.local/bin`，因此如果尚未添加，应将其加入终端的 `PATH` 变量：
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+### 本地服务器
+
+要启动服务器，请在用户根目录 `~` 下执行命令：
+
+```bash
+chctl local server start --tcp-port 9900
+```
+
+> 由于 Netuno 和 ClickHouse 默认都使用端口 `9000`，对 ClickHouse 来说将端口改为例如 `9900` 影响较小，因为连接使用的是其默认 HTTP 端口 `8123`。
+
+我们需要配置 Keeper 服务，以自动增量生成 ID。
+
+创建文件 `~/.clickhouse/configs/主配置.yaml`，内容如下：
+
+```yaml
+storage_configuration:
+  disks:
+    backups:
+      type: local
+      path: ../../../backups/
+backups:
+  allowed_disk: backups
+  allowed_path: ../../../backups/
+
+keeper_server:
+  tcp_port: 9181
+  server_id: 1
+  heart_beat_interval_ms: 0
+  election_timeout_lower_bound_ms: 0
+  election_timeout_upper_bound_ms: 0
+  raft_configuration:
+    server:
+      id: 1
+      hostname: localhost
+      port: 9234
+  feature_flags:
+    filtered_list: 1
+    multi_read: 1
+    check_not_exists: 1
+    create_if_not_exists: 1
+    remove_recursive: 1
+keeper:
+  node:
+    host: 127.0.0.1
+    port: 9181
+```
+
+请注意，上述配置中的备份路径指向 `../../../backups`，这是相对于服务器默认目录 `~/.clickhouse/servers/default/data` 的路径，因此我们需要在以下位置创建最终备份文件夹：
+
+- `mkdir ~/.clickhouse/backups`
+
+使用以下命令停止服务器：
+
+```bash
+chctl local server stop
+```
+
+> ClickHouse 的所有终端命令都必须在用户根目录 `~` 下执行，因为 `.clickhouse` 文件夹位于该目录。
+
+现在启动服务器，并指定使用 `主配置` 配置，其中包含上述备份和 Keeper 参数：
+
+```bash
+chctl local server start --tcp-port 9900 --config 主配置
+```
+
+使用以下命令查看服务器是否正在运行：
+
+```bash
+chctl local server list
+```
+
+### 使用客户端
+
+要连接并使用本地客户端：
+
+```bash
+chctl local client
+```
+
+### 创建快捷方式
+
+为方便本地使用，我们可以在 `~/.zshrc` 或 `~/.bashrc` 中创建快捷方式，例如：
+
+```bash
+alias ch-qidong='PWD=`pwd` cd ~ && chctl local server start --tcp-port 9900 --config 主配置 && cd $PWD'
+alias ch-tingzhi='PWD=`pwd` cd ~ && chctl local server stop && cd $PWD'
+alias ch-liebiao='PWD=`pwd` cd ~ && chctl local server list && cd $PWD'
+alias ch-kehuduan='PWD=`pwd` cd ~ && chctl local client && cd $PWD'
+```
+
+这样我们就可以直接在终端中执行命令快捷方式：`ch-qidong`、`ch-tingzhi`、`ch-liebiao` 和 `ch-kehuduan`。
+
+## 生产环境安装
+
+### Debian/Ubuntu
+
+配置提供安装二进制包的软件源：
+
+```bash
+sudo apt-get install -y apt-transport-https ca-certificates curl gnupg
+curl -fsSL 'https://packages.clickhouse.com/rpm/lts/repodata/repomd.xml.key' | sudo gpg --dearmor -o /usr/share/keyrings/clickhouse-keyring.gpg
+ARCH=$(dpkg --print-architecture)
+echo "deb [signed-by=/usr/share/keyrings/clickhouse-keyring.gpg arch=${ARCH}] https://packages.clickhouse.com/deb stable main" | sudo tee /etc/apt/sources.list.d/clickhouse.list
+sudo apt-get update
+```
+
+安装服务器、客户端和 Keeper：
+
+```bash
+sudo apt-get install -y clickhouse-server clickhouse-client
+```
+
+启用服务，使其在启动时自动运行：
+
+```bash
+sudo systemctl enable clickhouse-server
+sudo systemctl enable clickhouse-keeper
+```
+
+启动服务：
+
+```bash
+sudo systemctl start clickhouse-server
+sudo systemctl start clickhouse-keeper
+```
+
+### Redhat/CentOS
+
+配置提供安装二进制包的软件源：
+
+<Tabs>
+  <TabItem value="yum" label="Yum" default>
+```bash
+sudo yum install -y yum-utils
+sudo yum-config-manager --add-repo https://packages.clickhouse.com/rpm/clickhouse.repo
+```
+  </TabItem>
+  <TabItem value="zypper" label="Zypper" default>
+```bash
+sudo zypper addrepo -r https://packages.clickhouse.com/rpm/clickhouse.repo -g
+sudo zypper --gpg-auto-import-keys refresh clickhouse-stable
+```
+  </TabItem>
+</Tabs>
+
+安装服务器、客户端和 Keeper：
+
+<Tabs>
+  <TabItem value="yum" label="Yum" default>
+```bash
+sudo yum install -y clickhouse-server clickhouse-client
+```
+  </TabItem>
+  <TabItem value="zypper" label="Zypper" default>
+```bash
+sudo zypper install -y clickhouse-server clickhouse-client
+```
+  </TabItem>
+</Tabs>
+
+启用服务，使其在启动时自动运行：
+
+```bash
+sudo systemctl enable clickhouse-server
+sudo systemctl enable clickhouse-keeper
+```
+
+启动服务：
+
+```bash
+sudo systemctl start clickhouse-server
+sudo systemctl start clickhouse-keeper
+```
+
+### 服务器配置
+
+Netuno 和 ClickHouse 默认都使用端口 `9000`，因此如果两者安装在同一系统上，需要更改其中一个；ClickHouse 的 `9000` 端口相对不那么重要，因为连接使用的是其 HTTP 端口 `8123`。
+
+创建 ClickHouse 服务器端口的配置文件：
+
+```yaml title="/etc/clickhouse-server/config.d/network.yaml"
+tcp_port: 9900
+```
+
+Keeper 用于管理 ID 的增量生成，该服务随服务器一起安装，其配置位于：
+
+```bash
+cat /etc/clickhouse-keeper/keeper_config.xml
+```
+
+但是，服务器并不知道 Keeper 已在本地启用但未被使用，因此无法自动递增 ID。
+
+> 为解决此问题，我们需要告知 ClickHouse 服务器使用本地 Keeper。
+
+创建 Keeper 配置文件，指定其应与本地服务集成以管理 ID 序列：
+
+```yaml title="/etc/clickhouse-server/config.d/keeper.yaml"
+keeper:
+  node:
+    host: 127.0.0.1
+    port: 9181
+```
+
+同时创建备份配置，这将有助于生成和恢复数据库备份：
+
+```yaml title="/etc/clickhouse-server/config.d/backup_disk.yaml"
+clickhouse:
+  storage_configuration:
+    disks:
+      backups:
+        type: local
+        path: /backups/clickhouse/
+  backups:
+    allowed_disk: backups
+    allowed_path: /backups/clickhouse/
+```
+
+创建备份文件夹，并将权限授予 `clickhouse` 服务器用户：
+
+```bash
+mkdir -p /backups/clickhouse
+chown clickhouse /backups/clickhouse
+```
+
+重启服务器：
+
+```bash
+sudo systemctl restart clickhouse-server
+```
+
+### 使用客户端
+
+要通过备用端口并使用安装时设置的密码来使用和连接客户端：
+
+```bash
+clickhouse-client --password --port 9900
+```
+
+> 如果未设置任何密码，只需移除 `--password`
+
+## 创建用户
+
+使用 ClickHouse 客户端创建一个特定用户：
+
+```sql
+CREATE USER IF NOT EXISTS `应用用户`
+    IDENTIFIED WITH sha256_password BY '$示例密码' HOST ANY;
+```
+
+> 请根据你的实际情况修改用户名和密码。
+
+由于 Netuno 会在 ClickHouse 中管理整个数据模式，需要为该用户授予多项特定权限：
+
+```sql
+GRANT TABLE ENGINE ON MergeTree TO `应用用户`;
+GRANT SELECT ON INFORMATION_SCHEMA.tables TO `应用用户`;
+GRANT SELECT ON INFORMATION_SCHEMA.columns TO `应用用户`;
+GRANT SELECT ON INFORMATION_SCHEMA.indexes TO `应用用户`;
+GRANT SELECT ON system.parts TO `应用用户`;
+GRANT SELECT ON system.zookeeper TO `应用用户`;
+```
+
+## 创建数据库
+
+使用 ClickHouse 客户端创建数据库：
+
+```sql
+CREATE DATABASE IF NOT EXISTS `应用数据库`;
+```
+
+> 请根据你的实际情况修改数据库名称。
+
+并授予该用户管理数据库的权限：
+
+```sql
+GRANT ALL ON `应用数据库`.* TO `应用用户` WITH GRANT OPTION;
+```
+
+## 应用配置
+
+Netuno 支持将 ClickHouse 作为主数据库使用。
+
+要使用 ClickHouse，必须在应用配置中通过 `engine` 参数指定数据库引擎，值为 `clickhouse` 或简写 `ch`。
+
+请参见在应用中配置 ClickHouse 的示例：
+
+```json title="config/_AMBIENTE.json"
+  ...
+  "db": {
+    "default":  {
+      "engine": "ch",
+      "host": "localhost",
+      "port": "8123",
+      "name": "应用数据库",
+      "username": "应用用户",
+      "password": "$示例密码"
+    }
+  },
+  ...
+```
+
+或者，也可以使用 JDBC URL 进行配置，如下所示：
+
+```json title="config/_AMBIENTE.json"
+  ...
+  "db": {
+    "default":  {
+      "engine": "ch",
+      "url": "jdbc:clickhouse:http://localhost:8123",
+      "name": "应用数据库",
+      "username": "应用用户",
+      "password": "$示例密码"
+    }
+  },
+  ...
+```
+
+## 备份
+
+要执行备份，请参见以下示例：
+
+```sql
+BACKUP DATABASE `应用数据库`
+TO Disk('backups', concat('应用数据库_', formatDateTime(now(), '%Y%m%d'), '.zip'));
+```
+
+备份 ZIP 文件将生成在标记为 `backups` 的磁盘配置中。
+
+> 请记住，本地开发服务器配置为使用 `~/.clickhouse/backups`，而生产服务器配置为使用 `/backups/clickhouse`。
+>
+> 因此，生成的 ZIP 备份文件将在相应目录中找到。
+
+也可以单独备份表，请参见示例：
+
+```sql
+BACKUP TABLE `应用数据库`.`示例表`
+TO Disk('backups', '应用数据库_示例表.zip');
+```
+
+### 带密码的文件
+
+要生成受密码保护的备份文件，可以添加以下设置：
+
+```sql
+... SETTINGS password='...你的密码...'
+```
+
+完整示例如下：
+
+<Tabs>
+    <TabItem value="database" label="完整数据库" default>
+```sql
+BACKUP DATABASE `应用数据库`
+TO Disk('backups', concat('应用数据库_', formatDateTime(now(), '%Y%m%d'), '.zip'))
+SETTINGS password='...你的密码...';
+```
+    </TabItem>
+    <TabItem value="table" label="仅一个表" default>
+```sql
+BACKUP TABLE `应用数据库`.`示例表`
+TO Disk('backups', '应用数据库_示例表.zip')
+SETTINGS password='...你的密码...';
+```
+    </TabItem>
+</Tabs>
+
+### 自动化脚本
+
+用于自动化每日备份的 shell 脚本示例：
+
+```bash title="/etc/cron.daily/ch-beifen.sh"
+#!/bin/sh
+DB_MIMA=fkwR2Vdyg4BA7dnr
+DB_DUANKOU=9900
+BEIFEN_RIQI=$(date +%Y%m%d)
+clickhouse-client --password "${DB_MIMA}" --port ${DB_DUANKOU} \
+  --query "SELECT name FROM system.databases WHERE LOWER(name) NOT IN ('system', 'default', 'information_schema')" \
+| while read DB_MINGCHENG
+do
+  echo "${DB_MINGCHENG} 备份开始..."
+  clickhouse-client --password "${DB_MIMA}" --port ${DB_DUANKOU} \
+    --query "BACKUP DATABASE ${DB_MINGCHENG} TO Disk('backups', '${DB_MINGCHENG}_${BEIFEN_RIQI}.zip')"
+  echo "  >> 完成。"
+done
+find /backups/clickhouse -mtime +20 -delete
+```
+
+> 最后一行会自动删除超过 20 天的备份。
+
+## 恢复
+
+要执行数据库恢复，请像平常一样创建一个新的空数据库，然后执行类似以下示例的命令：
+
+```sql
+RESTORE DATABASE `应用数据库`
+FROM Disk('backups', '应用数据库.zip');
+```
+
+备份 ZIP 文件必须位于配置中指定并标记为 `backups` 的磁盘所关联的文件夹中。
+
+> 请记住，本地开发服务器配置为使用 `~/.clickhouse/backups`，而生产服务器配置为使用 `/backups/clickhouse`。
+>
+> 因此，命令将在相应目录中查找 ZIP 备份文件。
+
+也可以恢复单个表的备份，请参见示例：
+
+```sql
+RESTORE TABLE `应用数据库`.`示例表`
+FROM Disk('backups', '应用数据库_示例表.zip');
+```
+
+### 带密码的文件
+
+要恢复受密码保护的备份文件，可以添加以下设置：
+
+```sql
+... SETTINGS password='...你的密码...';
+```
+
+完整示例如下：
+
+<Tabs>
+    <TabItem value="database" label="完整数据库" default>
+```sql
+RESTORE DATABASE `应用数据库`
+FROM Disk('backups', '应用数据库.zip')
+SETTINGS password='...你的密码...';
+```
+    </TabItem>
+    <TabItem value="table" label="仅一个表" default>
+```sql
+RESTORE TABLE `应用数据库`.`示例表`
+FROM Disk('backups', '应用数据库_示例表.zip')
+SETTINGS password='...你的密码...';
+```
+    </TabItem>
+</Tabs>
+
+## Keeper/Zookeeper
+
+由于 Netuno 必须使用 `generateSerialID` 函数生成 ID，该函数会在 Keeper 中注册序列，以管理唯一数字 ID 的计数。
+
+> 我们在备份中不考虑备份 Keeper，因为它太复杂了！
+
+作为替代，Netuno 实现了一种机制：在应用启动并执行数据 Setup 时，检查 Keeper 中缺失的序列。如果序列不存在，则会自动创建新序列，其初始值从表中现有最大 ID 开始。
+
+> 因此，无需担心 Keeper。
+
+序列使用以下命名规则创建：
+
+- `数据库名.表名.id`
+
+`generateSerialID` 函数将在 SQL 中按如下方式使用：
+
+- `generateSerialID('数据库名.表名.id')`
+
+> 在 Keeper 中，由于 URL 编码，点会转换为 `%2E`。
+
+因此，在 Keeper 中，该序列将存储在此示例路径中：
+
+- `/clickhouse/series/数据库名%2E表名%2Eid`
+
+但是，当在 Netuno 中删除表单时，其在 Keeper 中对应的 ID 序列不会被删除，因为 ClickHouse 只允许直接创建和使用序列，但不允许通过 SQL 删除。
+
+要删除不再使用的序列，需要直接在 Keeper 中手动操作，下面将进行说明。
+
+### 连接 Keeper
+
+要连接 Keeper 服务器，使用 ClickHouse 提供的客户端。
+
+##### 本地开发
+
+在本地开发中，我们使用以下命令生成的二进制文件：
+
+```bash
+curl https://clickhouse.com/ | CLICKHOUSE_ONLY=1 sh
+```
+
+并使用以下命令连接：
+
+```bash
+./clickhouse keeper-client -h localhost -p 9181
+```
+
+##### 生产环境
+
+在生产服务器上，我们使用以下命令：
+
+```bash
+clickhouse-keeper-client -h localhost -p 9181
+```
+
+### 列出序列
+
+列出所有现有序列：
+
+```
+ls '/clickhouse/series/'
+```
+
+### 查看序列的值
+
+可以查看序列的当前值：
+
+```
+get '/clickhouse/series/应用数据库%2E示例表%2Eid'
+```
+
+### 删除不再使用的序列
+
+要删除特定序列，请调整以下示例命令：
+
+```
+rmr '/clickhouse/series/应用数据库%2E示例表%2Eid'
+```
+
+## 结论
+
+简而言之，ClickHouse 是一个用于大规模数据分析的强大服务器。它并不能完全替代事务型数据库服务器。
+
+ClickHouse 有以下限制：
+
+1. **事务支持较弱（它不是 OLTP 数据库）：** 不支持完整的 ACID 事务，也不适合频繁更新或删除单行，因此不适用于高并发的订单和支付处理。
+2. **点查询性能差：** 由于使用稀疏索引，按主键查询单行（点查询）时效率不如传统数据库，延迟更高。
+3. **学习和运维成本：** 调整内存使用等设置，以及设计数据模型（如排序键和跳数索引）需要实践经验；此外，实现集群和管理 ZooKeeper/Keeper 也增加了复杂性。
+
+适合使用 ClickHouse 的场景包括日志/事件分析、用户行为分析、实时监控仪表盘、OLAP 数据仓库。
+
+如果你的主要重点是针对海量数据“一次写入，多次查询和聚合”，并在数秒甚至毫秒内获得查询结果，那么 ClickHouse 将是极佳选择。但如果你需要“频繁写入和修改”并保证事务，则应继续使用传统关系型数据库（如 PostgreSQL 或 MariaDB）。
