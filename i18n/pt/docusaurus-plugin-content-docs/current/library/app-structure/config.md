@@ -4,7 +4,7 @@ title: Config
 sidebar_label: Config
 ---
 
-General application settings.
+Configurações gerais da aplicação.
 
 ## Pasta das Configurações
 
