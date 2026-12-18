@@ -4,136 +4,136 @@ title: Oracle
 sidebar_label: Oracle
 ---
 
-## Oracle Configuration in Docker
+## Konfiguracja Oracle w Dockerze
 
-With Docker installed, you can run Oracle Database Free in a container. There are two ways to do it: with a single `docker run` command, or with a `docker-compose.yml` file.
+Po zainstalowaniu Dockera można uruchomić Oracle Database Free w kontenerze. Można to zrobić na dwa sposoby: za pomocą jednego polecenia `docker run` lub pliku `docker-compose.yml`.
 
-#### Option 1: Docker run
+#### Opcja 1: Docker run
 
-Run the following command to download the Oracle image and start the container:
+Wykonaj następujące polecenie, aby pobrać obraz Oracle i uruchomić kontener:
 
 ```shell
-docker run -d --name oracle-free -p 1521:1521 -e ORACLE_PWD=secret123 container-registry.oracle.com/database/free
+docker run -d --name oracle-darmowy -p 1521:1521 -e ORACLE_PWD=secret123 container-registry.oracle.com/database/free
 ```
 
-- `--name oracle-free` is the name of the container.
-- `-p 1521:1521` exposes Oracle's default port on your machine.
-- `-e ORACLE_PWD=secret123` sets the password of the `sys` administrator user.
+- `--name oracle-darmowy` to nazwa kontenera.
+- `-p 1521:1521` udostępnia domyślny port Oracle naTwojej maszynie.
+- `-e ORACLE_PWD=secret123` ustawia hasło użytkownika administracyjnego `sys`.
 
-#### Option 2: Docker Compose
+#### Opcja 2: Docker Compose
 
-Create a `docker-compose.yml` file with the following content:
+Utwórz plik `docker-compose.yml` o następującej treści:
 
 ```yaml
 services:
-  oracle-free:
+  oracle-darmowy:
     image: container-registry.oracle.com/database/free:latest
-    container_name: oracle-free
+    container_name: oracle-darmowy
     ports:
       - "1521:1521"
     environment:
       ORACLE_PWD: secret123
     volumes:
-      - oracle-data:/opt/oracle/oradata
+      - oracle-dane:/opt/oracle/oradata
     restart: unless-stopped
 
 volumes:
-  oracle-data:
+  oracle-dane:
 ```
 
-The `oracle-data` volume keeps the database files, so your data is not lost when the container is removed.
+Wolumen `oracle-dane` przechowuje pliki bazy danych, dzięki czemu dane nie zostaną utracone po usunięciu kontenera.
 
-Then start the container:
+Następnie uruchom kontener:
 
 ```shell
 docker compose up -d
 ```
 
-#### Check that Oracle is ready
+#### Sprawdź, czy Oracle jest gotowy
 
-The first startup can take a few minutes. Follow the container logs:
-
-```shell
-docker logs -f oracle-free
-```
-
-When the message `DATABASE IS READY TO USE!` appears, Oracle is ready.
-
-## Create a User for Netuno
-
-Netuno needs its own database user to connect to Oracle. In Oracle, a user and its schema are the same thing, so the tables created by Netuno will belong to this user.
-
-#### 1. Connect to the database as administrator
-
-Open SQL\*Plus inside the container, logged in as the `sys` user with the password defined in `ORACLE_PWD`:
+Pierwsze uruchomienie może zająć kilka minut. Śledź logi kontenera:
 
 ```shell
-docker exec -it oracle-free sqlplus sys/secret123@//localhost:1521/FREEPDB1 as sysdba
+docker logs -f oracle-darmowy
 ```
 
-- `oracle-free` is the name of the container.
-- `sys/secret123` is the administrator user and its password.
-- `//localhost:1521/FREEPDB1` connects to `FREEPDB1`, the pluggable database (PDB) that comes ready to use in Oracle Database Free.
-- `as sysdba` opens the session with administrator privileges.
+Gdy pojawi się komunikat `DATABASE IS READY TO USE!`, Oracle jest gotowy.
 
-#### 2. Select the pluggable database
+## Utwórz użytkownika dla Netuno
 
-Make sure the session is working inside `FREEPDB1`, so that the user is created there and not in the root container (`CDB$ROOT`):
+Netuno potrzebuje własnego użytkownika bazy danych, aby połączyć się z Oracle. W Oracle użytkownik i jego schemat to to samo, dlatego tabele utworzone przez Netuno będą należeć do tego użytkownika.
+
+#### 1. Połącz się z bazą danych jako administrator
+
+Otwórz SQL\*Plus wewnątrz kontenera, logując się jako użytkownik `sys` z hasłem zdefiniowanym w `ORACLE_PWD`:
+
+```shell
+docker exec -it oracle-darmowy sqlplus sys/secret123@//localhost:1521/FREEPDB1 as sysdba
+```
+
+- `oracle-darmowy` to nazwa kontenera.
+- `sys/secret123` to użytkownik administracyjny i jego hasło.
+- `//localhost:1521/FREEPDB1` łączy się z `FREEPDB1`, podłączalną bazą danych (PDB), która jest gotowa do użycia w Oracle Database Free.
+- `as sysdba` otwiera sesję z uprawnieniami administratora.
+
+#### 2. Wybierz podłączalną bazę danych
+
+Upewnij się, że sesja działa wewnątrz `FREEPDB1`, aby użytkownik został utworzony tam, a nie w kontenerze głównym (`CDB$ROOT`):
 
 ```sql
 ALTER SESSION SET CONTAINER = FREEPDB1;
 ```
 
-> Since the connection above already points to `FREEPDB1`, this command only confirms it, but it is required if you connected without specifying the PDB.
+> Ponieważ powyższe połączenie już wskazuje na `FREEPDB1`, to polecenie tylko to potwierdza, ale jest obowiązkowe, jeśli połączono się bez określenia PDB.
 
-#### 3. Create the user
+#### 3. Utwórz użytkownika
 
-Create the `netuno` user with its password and allow it to use space in the `users` tablespace, where its tables will be stored:
+Utwórz użytkownika `netuno` z hasłem i zezwól mu na korzystanie z przestrzeni w przestrzeni tabel `users`, gdzie będą przechowywane jego tabele:
 
 ```sql
 CREATE USER netuno IDENTIFIED BY "secret123" QUOTA UNLIMITED ON users;
 ```
 
-#### 4. Grant the permissions
+#### 4. Nadaj uprawnienia
 
-Give the user the permissions needed for Netuno to connect and manage its own structure:
+Nadaj użytkownikowi uprawnienia potrzebne, aby Netuno mógł połączyć się i zarządzać własną strukturą:
 
 ```sql
 GRANT CREATE SESSION, CREATE TABLE, CREATE SEQUENCE, CREATE VIEW TO netuno;
 ```
 
-- `CREATE SESSION` allows the user to connect to the database.
-- `CREATE TABLE` allows the user to create tables.
-- `CREATE SEQUENCE` allows the user to create sequences, used to generate the IDs.
-- `CREATE VIEW` allows the user to create views.
+- `CREATE SESSION` pozwala użytkownikowi połączyć się z bazą danych.
+- `CREATE TABLE` pozwala użytkownikowi tworzyć tabele.
+- `CREATE SEQUENCE` pozwala użytkownikowi tworzyć sekwencje używane do generowania identyfikatorów.
+- `CREATE VIEW` pozwala użytkownikowi tworzyć widoki.
 
-#### 5. Exit SQL\*Plus
+#### 5. Wyjście z SQL\*Plus
 
 ```sql
 EXIT;
 ```
 
-The `netuno` user is now ready to be used in the Netuno application configuration.
+Użytkownik `netuno` jest teraz gotowy do użycia w konfiguracji aplikacji Netuno.
 
-## Create a new application
+## Utwórz nową aplikację
 
-To create a new application in Netuno connected to Oracle, follow the normal steps for creating a new application in Netuno and choose the *oracle* database engine.
+Aby utworzyć nową aplikację w Netuno połączoną z Oracle, wykonaj standardowe kroki tworzenia nowej aplikacji w Netuno i wybierz silnik bazy danych *oracle*.
 
-So follow the tutorial steps:
+Następnie wykonaj kroki samouczka:
 
-After choosing the Oracle database engine, you will be asked for the data to make the connection to the Oracle database.
+Po wybraniu silnika bazy danych Oracle zostaniesz poproszony o dane do nawiązania połączenia z bazą danych Oracle.
 
-## Change the application configuration
+## Zmień konfigurację aplikacji
 
-For an application to work with Oracle and thus start using Oracle as the application's main database, change the environment settings in:
+Aby aplikacja mogła współpracować z Oracle i tym samym zacząć używać Oracle jako głównej bazy danych aplikacji, zmień ustawienia środowiska w:
 
 ```
-/web/app/YOUR_APP/config/_development.json
-/web/app/YOUR_APP/config/_production.json
-/web/app/YOUR_APP/config/_YOUR_ENVIRONMENT.json
+/web/app/TWOJA_APLIKACJA/config/_development.json
+/web/app/TWOJA_APLIKACJA/config/_production.json
+/web/app/TWOJA_APLIKACJA/config/_TWOJE_SRODOWISKO.json
 ```
 
-The configuration should be done as follows:
+Konfigurację należy wykonać w następujący sposób:
 
 ```
     ...
@@ -151,4 +151,4 @@ The configuration should be done as follows:
     ...
 ```
 
-If you want to connect as an alternative rather than the main database, then change _"default"_ to the desired name for this connection.
+Jeśli chcesz połączyć się jako z alternatywną, a nie główną bazą danych, zmień _"default"_ na wybraną nazwę dla tego połączenia.

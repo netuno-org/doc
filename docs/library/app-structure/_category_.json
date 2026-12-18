@@ -1,5 +1,6 @@
 {
   "label": "Application Folders",
+  "key": "Application Folders",
   "position": 3,
   "link": {
     "type": "generated-index",

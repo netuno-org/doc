@@ -1,24 +1,25 @@
 ---
 id: custom-urls
-title: Niestandardowe adresy URL
-sidebar_label: Niestandardowe adresy URL
+title: Niestandardowe adresy URL i hosty
+sidebar_label: Niestandardowe adresy URL i hosty
 ---
 
 ## Wprowadzenie
 
-Netuno pozwala zmienić domyślne adresy, na przykład:
+Netuno umożliwia zmianę domyślnych adresów, na przykład:
 
 - Adres interfejsu administracyjnego, `admin`.
 - Adres plików publicznych, takich jak obrazy, CSS i JS, `public`.
 - Adres usług API REST, `services`.
+- Adres endpointu protokołu MCP, `mcp`.
 
-## Konfiguracja
+## Adresy URL
 
-W aplikacji, którą tworzysz, przejdź do pliku konfiguracji środowiska. W tym przykładzie użyjemy pliku konfiguracji środowiska lokalnego rozwoju znajdującego się w:
+W rozwijanej aplikacji przejdź do pliku konfiguracji środowiska. W tym przykładzie użyjemy pliku środowiska programistycznego znajdującego się w:
 
 - 📂 `config/_development.json`
 
-Sprawdź, czy konfiguracja URL już nie istnieje; jeśli jej nie ma, dodaj na końcu pliku konfiguracyjnego (w formacie JSON) parametry konfiguracji URL, na przykład:
+Sprawdź, czy konfiguracja URL już istnieje; jeśli nie, dodaj na końcu pliku konfiguracyjnego (w formacie JSON) parametry konfiguracji URL, na przykład:
 
 ```json
 {
@@ -26,26 +27,94 @@ Sprawdź, czy konfiguracja URL już nie istnieje; jeśli jej nie ma, dodaj na ko
     "url": {
         "admin": "/admin/",
         "public": "/public/",
-        "services": "/api/"
+        "services": "/api/",
+        "mcp": "/mcp/"
     },
     ...
 }
 ```
 
-### admin
+#### admin
 
-Określa prefiks adresu URL interfejsu administracyjnego; domyślnie jest to tylko `/`.
+Określa prefiks adresu URL interfejsu administracyjnego; domyślnie jest to po prostu `/`.
 
-### public
+#### public
 
 Określa prefiks adresu URL publicznych plików statycznych, takich jak obrazy, style CSS i kod JavaScript; domyślnie jest to `/public`.
 
-### services
+#### services
 
-Określa początkowy adres URL usług internetowych API REST; domyślnie jest to `/services`.
+Określa początkowy adres URL usług sieciowych API REST; domyślnie jest to `/services`.
+
+#### mcp
+
+Określa początkowy adres URL endpointu sieciowego protokołu MCP; domyślnie jest to `/mcp`.
+
+## Hosty
+
+W rozwijanej aplikacji przejdź do pliku konfiguracji środowiska. W tym przykładzie użyjemy pliku środowiska programistycznego znajdującego się w:
+
+- 📂 `config/_development.json`
+
+Sprawdź, czy konfiguracja hosta (domen) już istnieje; jeśli nie, dodaj na końcu pliku konfiguracyjnego (w formacie JSON) parametry konfiguracji hosta, na przykład:
+
+- Jeśli jest tylko jeden host, użyj ciągu znaków jako wartości:
+
+```json
+{
+    ...
+    "host": "moj-projekt.com",
+    ...
+}
+```
+
+- Jeśli jest wiele hostów, użyj tablicy ciągów znaków jako wartości:
+
+```json
+{
+    ...
+    "host": [
+        "moj-projekt.com",
+        "www.moj-projekt.com"
+    ],
+    ...
+}
+```
+
+W ten sposób określasz globalne hosty/domeny aplikacji; każde żądanie z jednym z tych hostów, które dotrze do Netuno, zostanie przetworzone przez aplikację.
+
+Możesz także określić konkretne hosty/domeny dla każdego typu globalnego serwera usług udostępnianego przez Netuno, na przykład:
+
+```json
+{
+    ...
+    "host": {
+        "admin": "admin.moj-projekt.com",
+        "services": ["api.moj-projekt.com", "services.moj-projekt.com"],
+        "mcp": "mcp.moj-projekt.com"
+    },
+    ...
+}
+```
+
+Jeśli jest tylko jeden host/domena, użyj wartości typu string; jeśli jest wiele hostów/domen, użyj tablicy ciągów znaków. Oba warianty są obsługiwane.
+
+#### admin
+
+Określa adres domeny lub hosta interfejsu administracyjnego.
+
+#### services
+
+Określa adres domeny lub hosta usług sieciowych API REST.
+
+#### mcp
+
+Określa adres domeny lub hosta endpointu protokołu MCP.
 
 ## Podsumowanie
 
-Dostosowywanie adresów URL jest ważne, zarówno ze względu na możliwość nadania im bardziej intuicyjnej formy, jak i na możliwość ich skomplikowania i zwiększenia bezpieczeństwa.
+Dostosowywanie adresów URL jest ważne, zarówno aby uczynić je bardziej intuicyjnymi, jak i aby móc uczynić je bardziej złożonymi i zwiększyć bezpieczeństwo.
 
-Na przykład w adresie administracyjnym można umieścić prefiks z losowym ciągiem znaków; wtedy tylko osoba znająca go na pamięć uzyska dostęp do adresu, co utrudnia dostęp i pomaga uniknąć ataków.
+Powiązanie aplikacji z konkretnymi hostami lub domenami pozwala usprawnić zarządzanie dostępem i udostępnianie.
+
+Na przykład w adresie administracyjnym można umieścić prefiks z sekwencją losowych znaków, dzięki czemu tylko osoba znająca go na pamięć uzyska dostęp do adresu, co utrudnia dostęp i zapobiega atakom.

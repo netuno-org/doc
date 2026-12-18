@@ -1,30 +1,30 @@
 ---
 id: db-form-operations
-title: Form en de Basisbewerkingen van de Database
+title: Form en databasebewerkingen
 sidebar_label: DB Form
 ---
 
 ## Voordat je begint
 
-Voordat je verdergaat, zorg ervoor dat je kennis hebt van SQL en van relaties tussen tabellen zoals "een-op-veel" en "veel-op-een".
+Voordat je verdergaat, zorg ervoor dat je kennis hebt van SQL en tabelrelaties zoals "een-op-veel" en "veel-op-een".
 
-Daarnaast is voorkennis nodig over de `Forms` van Netuno en hoe ze zijn georganiseerd om het maximale uit DB Form te halen.
+Daarnaast is voorkennis over de `Forms` van Netuno en hoe ze zijn georganiseerd nodig om het maximale uit DB Form te halen.
 
 ## Inleiding
 
-Bij softwareontwikkeling moeten we vaak informatie uit een database halen, en dat met pure SQL doen maakt dingen omslachtig en stressvol. De query maakt het opbouwen van SQL-query's een intuïtieve en stressvrije ervaring. Hiermee kun je krachtige query's maken met gebruiksvriendelijke methoden die de complexiteit van ruwe SQL abstraheren en een benadering van queryontwikkeling bieden die aansluit bij je gedachtegang.
+Bij softwareontwikkeling moeten we vaak informatie uit een database ophalen, en dat met ruwe SQL doen maakt het geheel nogal omslachtig en stressvol. Query verandert het opbouwen van SQL-queries in een intuïtieve en stressvrije ervaring. Hiermee kun je krachtige queries maken met gebruiksvriendelijke methodes die de complexiteit van ruwe SQL abstraheren en een manier van queryontwikkeling bieden die aansluit bij je denkproces.
 
 ## Hoe het werkt
 
-In het hart van DB Form ligt de mogelijkheid om SQL-opdrachten te structureren met objecten en methoden. In plaats van de SQL-opdrachten rechtstreeks te schrijven, laat DB Form je een objectgeoriënteerd mechanisme gebruiken om query's en bewerkingen programmatisch te definiëren.
+De kern van DB Form is de mogelijkheid om SQL-opdrachten te structureren met objecten en methodes. In plaats van SQL-opdrachten rechtstreeks te schrijven, laat DB Form je een objectgeoriënteerd mechanisme gebruiken om queries en bewerkingen programmatisch te definiëren.
 
-Elke query of databasebewerking wordt weergegeven als een object.
+Elke query of databasebewerking wordt voorgesteld als een object.
 
-Je maakt instanties aan van queryklassen die verschillende delen van SQL inkapselen, zoals selectie, filtering, groepering, enz. En je voert ook de bewerkingen uit om records te verwijderen, invoegen en bijwerken.
+Je maakt instanties van queryklassen die verschillende onderdelen van SQL inkapselen, zoals selectie, filtering, groepering, enz. En je voert ook bewerkingen uit om records te verwijderen, in te voegen en bij te werken.
 
 ## Initialisatie
 
-Alles begint met de initialisatie van DB Form, die moet weten wat de naam van het basis- of hoofdformulier is dat gebruikt wordt. Met andere woorden: formulieren in Netuno vertegenwoordigen altijd tabellen in de database, dus het is hetzelfde als zeggen wat de basistabel of de hoofdtabel is.
+Alles begint met de initialisatie van DB Form, die moet weten wat de naam is van het basis- of hoofdformulier dat wordt gebruikt. Met andere woorden: formulieren in Netuno vertegenwoordigen altijd databasetabellen, dus dit is hetzelfde als zeggen welke de basistabel of de hoofdtabel is.
 
 In dit voorbeeld initialiseren we DB Form vanuit het formulier/de tabel `personen`:
 
@@ -32,11 +32,11 @@ In dit voorbeeld initialiseren we DB Form vanuit het formulier/de tabel `persone
 const dbFormPersonen = _db.form("personen")
 ```
 
-Met DB Form geïnitialiseerd kunnen we query's of bewerkingen uitvoeren.
+Zodra DB Form is geïnitialiseerd, kunnen we queries of bewerkingen uitvoeren.
 
 ## Eenvoudige query
 
-DB Form biedt twee veelgebruikte methoden om gegevens op te halen, naast paginering en onderscheiden resultaten, namelijk:
+DB Form biedt twee veelgebruikte methodes om gegevens op te halen, naast paginering en distincte resultaten, namelijk:
 
 - `all` - Alle records als een lijst.
 - `first` - Haalt alleen het eerste record op.
@@ -59,13 +59,13 @@ const dbPersoon = _db.form("personen")
 
 ## Filters en voorwaarden
 
-Met `where` kunnen we de gegevens filteren die aan bepaalde voorwaarden voldoen.
+Met `where` kunnen we gegevens filteren die aan bepaalde voorwaarden voldoen.
 
-Bekijk enkele voorbeelden:
+Bekijk een paar voorbeelden:
 
 ```js
 const dbPersoon = _db.form("personen")
-    .where(_db.where("personen_gebruiker_id").equals(_user.id))
+    .where(_db.where("persoon_gebruiker_id").equals(_user.id))
     .first()
 ```
 
@@ -79,48 +79,48 @@ const dbPersonen = _db.form("personen")
 
 ## Where-vergelijkingen
 
-De `_db.where` biedt het object [Where](/docs/library/objects/Where) dat de volgende vergelijkingsbewerkingen ondersteunt:
+`_db.where` levert het object [DBFormWhere](/docs/library/objects/DBFormWhere) dat de volgende vergelijkingsbewerkingen ondersteunt:
 
-Vergelijkingen met de numerieke en tekstuele operatoren:
+Vergelijkingen met numerieke en tekstuele operatoren:
 
--  `equal(...)` of `equals(...)` - Controleert gelijkheid, dit is `=`.
--  `notEqual(...)` of `notEquals(...)` - Of het verschillend is van de doorgegeven waarde, dit is `<>`.
--  `greaterThan(...)` - Of het groter is dan de doorgegeven waarde, dit is `>`.
--  `lessThan(...)` - Of het kleiner is dan de doorgegeven waarde, dit is `<`.
--  `greaterOrEqualsThan(...)` - Of het groter dan of gelijk is aan de doorgegeven waarde, dit is `>=`.
--  `lessOrEqualsThan(...)` - Of het kleiner dan of gelijk is aan de doorgegeven waarde, dit is `<=`.
+-  `equal(...)` of `equals(...)` - Controleert gelijkheid; dit is `=`.
+-  `notEqual(...)` of `notEquals(...)` - Of het verschilt van de doorgegeven waarde; dit is `<>`.
+-  `greaterThan(...)` - Of het groter is dan de doorgegeven waarde; dit is `>`.
+-  `lessThan(...)` - Of het kleiner is dan de doorgegeven waarde; dit is `<`.
+-  `greaterOrEqualsThan(...)` - Of het groter is dan of gelijk is aan de doorgegeven waarde; dit is `>=`.
+-  `lessOrEqualsThan(...)` - Of het kleiner is dan of gelijk is aan de doorgegeven waarde; dit is `<=`.
 
 Tekstvoorwaarden met de operator `LIKE`:
 
--  `startsWith('tekst')` - Of het begint met het opgegeven voorvoegsel, dit is `LIKE '...%'`.
--  `endsWith('tekst')` - Of het eindigt met het opgegeven achtervoegsel, dit is `LIKE '%...'`.
--  `contains('tekst')` - Of het de term bevat, dit is `LIKE '%...%'`.
+-  `startsWith('text')` - Of het begint met het opgegeven voorvoegsel; dit is `LIKE '...%'`.
+-  `endsWith('text')` - Of het eindigt met het opgegeven achtervoegsel; dit is `LIKE '%...'`.
+-  `contains('text')` - Of het de term bevat; dit is `LIKE '%...%'`.
 
-Voorwaarden met lijsten met de operator `IN`:
+Voorwaarden met lijsten en de operator `IN`:
 
--  `in(_val.list()...)` - Of het gelijk is aan een waarde uit de lijst, dit is de voorwaarde `IN (...)`.
--  `notIn(_val.list()...)` - Of het niet gelijk is aan een waarde uit de lijst, dit is de voorwaarde `NOT IN (...)`.
+-  `in(_val.list()...)` - Of het gelijk is aan een waarde in de lijst; dit is de voorwaarde `IN (...)`.
+-  `notIn(_val.list()...)` - Of het niet gelijk is aan een waarde in de lijst; dit is de voorwaarde `NOT IN (...)`.
 
 ## Praktische queryvoorbeelden
 
-`DB Form` is toegankelijk via de resource `_db.form('formulier')`; zodra je het aanroept, heb je de basisquery in handen die kan worden geconfigureerd met de methoden en objecten die erin beschikbaar zijn.
+`DB Form` is toegankelijk via de bron `_db.form('form')`; zodra je die aanroept, heb je de basisquery in handen die je kunt configureren met de beschikbare methodes en objecten.
 
-### Veel-op-een en unieke resultaten
+### Veel-op-een en distincte resultaten
 
 ```javascript
-const zoekopdracht = _db.form('personen')
+const query = _db.form('personen')
     .where(
         _db.where('naam').startsWith('jan')
         .and(
-             _db.where('email').contains('jan')
-             .or('email').endsWith('nl')
+             _db.where('email').contains('ja')
+             .or('email').endsWith('com')
          )
     )
     .link('functie', _db.where('code').equal('manager'))
     .join(
         _db.manyToOne(
             'netuno_user', 
-            'personen_gebruiker_id',  
+            'persoon_gebruiker_id',  
             _db.where('mail').startsWith('jan')
         ).join(
             _db.manyToOne(
@@ -136,26 +136,26 @@ const zoekopdracht = _db.form('personen')
     .debug(true)
     .distinct(true)
 
-const resultaten = zoekopdracht.all();
+const resultaten = query.all();
 ```
 
-In het bovenstaande voorbeeld doen we een query op de tabel `personen` en relateren we deze aan nog twee andere tabellen, `functie` en `netuno_user`, waarbij `functie` wordt gerelateerd via de methode `link` en `netuno_user` via de `join`. Je kunt zien dat de `link` veel eenvoudiger is dan de `join`; dit komt doordat de `link` de relatie van het `Form` van Netuno hergebruikt om de relatie te mappen, terwijl de `join` alleen de informatie gebruikt die in de methode wordt opgegeven. Ook zijn de andere gebruikte methoden en objecten te zien, zoals:
+In het bovenstaande voorbeeld voeren we een query uit op de tabel `personen` en relateren we deze aan nog twee andere tabellen, `functie` en `netuno_user`, waarbij `functie` via de methode `link` wordt gerelateerd en `netuno_user` via `join`. Je kunt zien dat `link` veel eenvoudiger is dan `join`; dat komt doordat `link` de relatie uit Netuno's `Form` hergebruikt om de relatie te mappen, terwijl `join` alleen de informatie gebruikt die in de methode is opgegeven. Je kunt ook de overige gebruikte methodes en objecten zien, zoals:
 
-- `where` : Object dat wordt geleverd om voorwaarden voor een tabel op te bouwen.
-- `link` : Methode die de hoofdtabel relateert aan een andere tabel met behulp van de criteria van het `Form` van Netuno.
-- `join` : Methode die een relatieobject tussen tabellen ontvangt.
-- `get` : Methode die definieert welke velden in de query worden geretourneerd.
-- `manyToOne` : Object dat het type relatie tussen tabellen definieert, in dit geval een relatie van het type `Many To One`.
+- `where` : Object dat wordt gebruikt om voorwaarden voor een tabel op te bouwen.
+- `link` : Methode die de hoofdtabel relateert aan een andere tabel met de criteria van Netuno's `Form`.
+- `join` : Methode die een object voor een tabelrelatie ontvangt.
+- `get` : Methode die bepaalt welke velden in de query worden geretourneerd.
+- `manyToOne` : Object dat het type relatie tussen tabellen definieert; in dit geval een `Many To One`-relatie.
 - `debug` : Methode die bepaalt of de opgebouwde query in de console wordt afgedrukt.
-- `distinct` : Methode die bepaalt of het commando `DISTINCT` op de query wordt toegepast.
+- `distinct` : Methode die bepaalt of de opdracht `DISTINCT` op de query wordt toegepast.
 - `all` : Methode die de query uitvoert en de resultaten als lijst retourneert.
 
-> De methode `link` mag alleen worden gebruikt wanneer de tabellen al een relatie hebben via het `Form` van Netuno.
+> De methode `link` mag alleen worden gebruikt wanneer de tabellen al een relatie hebben via Netuno's `Form`.
 
 ### Eerste record met relatie en sortering
 
 ```javascript
-const zoekopdracht = _db.form('personen')
+const query = _db.form('personen')
     .where(
         _db.where('naam').startsWith('jan')
         .and('email').in(
@@ -168,15 +168,14 @@ const zoekopdracht = _db.form('personen')
     .order('personen.leeftijd', 'desc')
     .debug(true)
 
-const eersteResultaat = zoekopdracht.first();
+const eersteResultaat = query.first();
 ```
-
-Aan het einde van het bovenstaande voorbeeld roepen we de methode `first()` aan; deze retourneert het eerste resultaat dat bij de uitvoering van de query wordt gevonden. Als er geen wordt gevonden, retourneert deze `null`.
+Aan het einde van het bovenstaande voorbeeld roepen we de methode `first()` aan; deze retourneert de eerste treffer die bij de uitvoering van de query wordt gevonden. Als er geen wordt gevonden, retourneert deze `null`.
 
 ### Paginering
 
 ```javascript
-const zoekopdracht = _db.form('personen')
+const query = _db.form('personen')
     .link(
         'functie', 
         _db.link('taak')
@@ -187,12 +186,12 @@ const zoekopdracht = _db.form('personen')
     .group("personen.id")
     .debug(true)
 
-const pagina = zoekopdracht.page(_db.pagination(1, 10));
+const pagina = query.page(_db.pagination(1, 10));
 ```
 
-> Het paginanummer in het object `Pagination` begint bij 1, dus het bovenstaande voorbeeld is gelijk aan: `offset = 0` en `limit = 10`.
+> Het paginanummer in het Pagination-object begint bij 1, dus het bovenstaande voorbeeld is equivalent aan: `offset = 0` en `limit = 10`.  
 
-Aan het einde van het bovenstaande voorbeeld roepen we de methode `page()` aan en geven we als parameter het object `pagination` mee dat de pagineringsvoorkeuren bevat. Dit retourneert een pagina-object met de equivalente attributen, bijvoorbeeld:
+Aan het einde van het bovenstaande voorbeeld roepen we de methode `page()` aan en geven we als parameter het object `pagination` mee dat de pagineringsvoorkeuren bevat. Deze retourneert een pagina-object met de equivalente attributen, bijvoorbeeld:
 
 ```json
 {
@@ -202,12 +201,12 @@ Aan het einde van het bovenstaande voorbeeld roepen we de methode `page()` aan e
 		{
 			"functie_code": "trainee",
 			"personen_actief": true,
-			"personen_naam": "Jan de Vries"
+			"personen_naam": "Piet Jansen"
 		},
 		{
 			"functie_code": "manager",
 			"personen_actief": true,
-			"personen_naam": "Sanne Jansen"
+			"personen_naam": "Jan de Vries"
 		}
 	],
 	"pageNumber": 1,
@@ -223,22 +222,22 @@ Om gegevens in de database in te voegen, gebruiken we de methode `insert`, bijvo
 
 ```javascript
 const dbPersoonIngevoegd = _db.form("personen")
-    .set("naam", "Sanne Jansen")
-    .set("email", "sanne@mail.com")
+    .set("naam", "Jan de Vries")
+    .set("email", "jan@mail.com")
     .insert();
 ```
 
-Met het resultaat van `insert` kunnen we het id ophalen van het record dat in de database is ingevoegd.
+Met het resultaat van `insert` kunnen we de id van het record dat in de database is ingevoegd ophalen.
 
-Daarom verkrijg je in `dbPersoonIngevoegd` het `id` van het ingevoegde record als volgt:
+Daarom haal je uit `dbPersoonIngevoegd` de `id` van het ingevoegde record als volgt:
 
 ```javascript
-_log.info("ID van ingevoegde persoon: "+ dbPersoonIngevoegd.getInt('id'))
+_log.info("Ingevoegde persoon-ID: "+ dbPersoonIngevoegd.getInt('id'))
 ```
 
 ## Records bewerken
 
-Via het DB Form-object kun je de records van de query eenvoudig en intuïtief bijwerken.
+Via het DB Form-object kun je de records van de query gemakkelijk en intuïtief bijwerken.
 
 ```javascript
 _db.form('personen')
@@ -251,9 +250,9 @@ _db.form('personen')
     .update();
 ```
 
-> `Belangrijk`. De methode `update()` werkt alle resultaten van de query bij, dus let op bij het gebruik ervan.
+> `Belangrijk`. De methode `update()` werkt alle treffers van de query bij, dus wees voorzichtig bij het gebruik ervan.
 
-> Bovendien kun je andere methoden combineren, zoals `order()` en `limit()`, om je query's te verbeteren.
+> Daarnaast kun je andere methodes combineren, zoals `order()` en `limit()`, om je queries te verbeteren.
 
 ## Records verwijderen
 
@@ -268,6 +267,6 @@ _db.form('personen')
     .delete();
 ```
 
-> `Belangrijk`. De methode `delete()` verwijdert alle resultaten van de query, dus let op bij het gebruik ervan.
+> `Belangrijk`. De methode `delete()` verwijdert alle treffers van de query, dus wees voorzichtig bij het gebruik ervan.
 
-> Net als bij de andere kun je andere methoden combineren, zoals `order()` en `limit()`, om de resultaten te verbeteren.
+> Net als bij de andere kun je andere methodes combineren, zoals `order()` en `limit()`, om de resultaten te verbeteren.

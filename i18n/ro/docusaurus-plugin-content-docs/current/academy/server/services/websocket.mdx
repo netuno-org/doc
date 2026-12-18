@@ -12,41 +12,32 @@ Mesaje instantanee între server și client.
 
 Cu WebSocket este posibil să se stabilească o conexiune permanentă între server și browserul clientului.
 
-Aceasta înseamnă că, în orice moment, browserul poate folosi conexiunea stabilită prin WebSocket pentru a trimite
-date către server, fără a fi obligatoriu să primească un răspuns. Același lucru este valabil și pentru server, care
-poate contacta browserul clientului trimițând date imediat.
+Asta înseamnă că, în orice moment, browserul poate folosi conexiunea stabilită prin WebSocket pentru a trimite date către server, fără a fi obligatoriu să obțină un răspuns. La fel se întâmplă și pentru server, care poate contacta browserul clientului trimițând date imediat.
 
-> Comunicarea se realizează instantaneu, iar în orice moment este posibil să transmitem date dintr-o parte în
-> cealaltă în mod independent și imediat.
+> Comunicarea se realizează instantaneu și, în orice moment, este posibil să se transfere date dintr-o parte în alta în mod independent și imediat.
 
-Este foarte util pentru operații în timp real cu comunicări imediate; este ca un chat, o conversație între browser
-și server, în care oricând oricare parte poate trimite un mesaj, iar cealaltă îl primește.
+Este foarte util pentru a realiza operații în timp real cu comunicații imediate; este ca un chat, o conversație între browser și server, în care, în orice moment, oricare dintre părți poate trimite un mesaj, iar cealaltă îl primește.
 
-De exemplu, este foarte utilizat de la soluții generale de chat până la jocuri; îl folosim și pentru a prezenta
-modificări de date în direct, adică atunci când există nevoia de a realiza o comunicare cât mai imediată posibil.
+De exemplu, este foarte utilizat de la soluții de chat în general până la jocuri; îl folosim și pentru a prezenta modificări de date în direct, adică atunci când există nevoia de a realiza comunicarea cât mai imediat posibil.
 
-Pe scurt, diferența dintre comunicarea clasică HTTP și WebSocket:
+Într-o formă simplificată, diferența dintre comunicarea clasică HTTP și WebSocket:
 
-![HTTP clasic vs WebSocket](/docs/assets/academy/server/services/websocket/comparison-pt.png)
+![http-clasic-vs-websocket](/docs/assets/academy/server/services/websocket/comparison-pt.png)
 
-Pe partea de server este creat un `endpoint`, o adresă care permite stabilirea conexiunilor WebSocket.
+Pe partea de server este creat un `endpoint`, o adresă care permite stabilirea conexiunilor cu WebSocket.
 
-Serverul are capacitatea de a trimite date doar către o conexiune specifică; adică este posibil să trimită mesaje
-noi unui participant anume dintr-un chat.
+Serverul are capacitatea de a trimite date doar către o conexiune specifică, adică este posibil să trimită mesaje noi către un participant anume al chatului.
 
-De asemenea, serverul poate face `broadcast`, adică trimiterea de date către toate conexiunile active de la o
-anumită adresă, adică atunci când un mesaj este trimis tuturor participanților la chat care se află într-o cameră
-sau într-un grup.
+De asemenea, serverul poate face `broadcast`, adică trimiterea de date către toate conexiunile active de la o anumită adresă, adică atunci când este trimis un mesaj către toți participanții chatului care se află într-o cameră sau într-un grup.
 
 ## Activare și configurare
 
-Pentru a activa și configura WebSocket în aplicația Netuno, este necesar să editați fișierul de configurare al
-aplicației pentru mediul utilizat, cum ar fi:
+Pentru a activa și configura WebSocket în aplicația ta Netuno, este necesar să editezi fișierul de configurare al aplicației referitor la mediul care este folosit, cum ar fi:
 
 - `📂 config/_development.json`
 - `📂 config/_production.json`
 
-Introduceți și ajustați următorii parametri:
+Introdu și ajustează următorii parametri:
 
 ```json
     ...
@@ -70,7 +61,7 @@ Introduceți și ajustați următorii parametri:
                 "idleTimeout": 0,
                 "maxText": 15000,
                 "public": "/ws/camera",
-                "path": "/{uid}",
+                "path": "/{id}",
                 "service": "/services/ws/camera"
             }
         ]
@@ -80,47 +71,41 @@ Introduceți și ajustați următorii parametri:
 
 #### endpoints
 
-Este un array care permite definirea faptului că serverul va suporta WebSocket prin multiplele adrese publice
-specificate (_endpoints_); astfel, fiecare endpoint este o adresă publică ce suportă primirea conexiunilor prin
-WebSocket de la browsere.
+Este un array care permite definirea faptului că serverul va suporta WebSocket prin multiple adrese publice specificate (_endpoints_), deci fiecare endpoint este o adresă publică ce suportă primirea conexiunilor prin WebSockets de la browsere.
 
 #### name
 
-Numele de identificare al endpoint-ului.
+Numele de identificare al endpointului.
 
 #### enabled
 
-Permite activarea și dezactivarea endpoint-ului; valoarea implicită este `true` (activ).
+Permite activarea și dezactivarea endpointului; valoarea implicită este `true` (activ).
 
 #### sendTimeout
 
-Limita de timp maximă pentru trimiterea unui mesaj către clienți; valoarea implicită este `60000` milisecunde,
-adică echivalează cu 1 minut.
+Limita maximă de timp pentru trimiterea unui mesaj către clienți; valoarea implicită este `60000` milisecunde, adică echivalează cu 1 minut.
 
 #### idleTimeout
 
-Limita de timp maximă pentru inactivitatea conexiunii; valoarea implicită este `300000` milisecunde, adică
-echivalează cu 5 minute.
+Limita maximă de timp pentru inactivitatea conexiunii; valoarea implicită este `300000` milisecunde, adică echivalează cu 5 minute.
 
 #### maxText
 
-Limita în bytes pentru dimensiunea maximă a mesajului; valoarea implicită este `1048576`, echivalentă cu 1 megabyte.
+Limita în bytes pentru dimensiunea maximă a lungimii mesajului; valoarea implicită este `1048576`, echivalentă cu 1 megabyte.
 
 #### public
 
-Definește baza adresei publice care va permite primirea conexiunilor prin WebSocket venite din browsere.
+Definește baza adresei publice care va permite primirea conexiunilor prin WebSocket venite de la browsere.
 
-Adresa finală este formată din valoarea configurației `public`, urmată de ceea ce este definit în `path`.
+Adresa finală este constituită din valoarea configurației `public` urmată de ceea ce este definit în `path`.
 
 #### path
 
-Definește partea finală a căii adresei publice; poate fi dinamică, ceea ce permite crearea, de exemplu, a mai
-multor canale separate. De exemplu, este util pentru a crea mai multe camere.
+Definește partea finală a căii adresei publice; poate fi dinamic, ceea ce permite crearea, de exemplu, a multiple canale separate, fiind util pentru crearea mai multor camere.
 
-> Atenție: `path` trebuie să înceapă întotdeauna cu `/`, iar în configurația conexiunii din front-end este foarte
-> important să conțină bara exact așa cum este definită în `path`.
+> Atenție: `path` trebuie să înceapă întotdeauna cu `/`, iar în configurația de conexiune din front-end este foarte important să conțină bara exact așa cum este definită în `path`.
 
-În front-end, adresa finală va fi `public` + `path`; vedeți exemplul:
+În front-end, adresa finală va fi `public` + `path`, vezi exemplul:
 
 ```json
     ...
@@ -137,50 +122,42 @@ Adresa bazei serviciului de back-end al aplicației care procesează conexiunile
 
 #### hosts
 
-Opțional, putem defini hosturile la care endpoint-urile noastre sunt disponibile; adică, la conectare vine adresa
-Host din headerul HTTP, iar acest host este considerat doar informația de domeniu sau IP, fiind eliminată indicația
-portului. Aceasta este folosită pentru a asocia și găsi endpoint-ul corespunzător.
+Opțional putem defini host-urile la care endpoint-urile noastre sunt disponibile; adică în conexiune vine adresa Host în headerul HTTP, exact acest host fiind considerat doar cu informația de domeniu sau IP și eliminând indicarea portului, fiind ceea ce este folosit pentru a asocia și găsi endpointul corespunzător.
 
-> Prin urmare, endpoint-ul, pentru a funcționa corect, trebuie să combine `host` și `public` + `path`, astfel:
+> Prin urmare, endpointul, pentru a funcționa corect, trebuie să combine `host` și `public` + `path`, astfel:
 >
 > `ws://[host]:9000[public][path]`
 >
-> În producție, cu NGINX, proxy invers și SSL, ar trebui să fie astfel:
+> În producție cu NGINX, proxy invers și SSL ar trebui să arate astfel:
 >
 > `wss://[host][public][path]`
 
-Netuno definește unele domenii locale cu prefixul numelui aplicației, care se asociază automat ca valoare
-implicită pentru hosturile endpoint-urilor; în plus, în aplicația în dezvoltare adaugă și `localhost` și
-`127.0.0.1` la hosturile implicite. De aceea definirea hosturilor este opțională, pentru că există această
-configurare automată.
+Netuno definește unele domenii locale cu prefixul numelui aplicației, pe care le asociază automat ca valoare implicită pentru host-urile endpointurilor; în plus, în aplicația în dezvoltare adaugă și `localhost` și `127.0.0.1` la host-urile implicite, de aceea definirea host-urilor este opțională, deoarece există această configurare automată.
 
-Următoarele hosturi sunt definite automat pentru endpoint-uri, dacă numele aplicației este `aplicatiamea`:
+Următoarele host-uri sunt definite automat pentru endpointuri, în cazul în care numele aplicației este `aplicatiamea`:
 
 - Acesta direcționează direct către IP-ul local 127.0.0.1:
   - `aplicatiamea.local.netu.no`
-- Pentru ca acestea să funcționeze, este necesar să le înregistrați în fișierul hosts al sistemului de operare:
+- Acestea, pentru a funcționa, trebuie înregistrate în fișierul hosts al sistemului de operare:
   - `aplicatiamea.localhost`
   - `aplicatiamea.local`
 
-Dacă numele aplicației este `aplicatia_mea`, atunci hosturile automate devin:
+În cazul în care numele aplicației este `aplicatia_mea`, atunci host-urile automate devin:
 
 - Acesta direcționează direct către IP-ul local 127.0.0.1:
   - `aplicatia-mea.local.netu.no`
-- Pentru ca acestea să funcționeze, este necesar să le înregistrați în fișierul hosts al sistemului de operare:
+- Acestea, pentru a funcționa, trebuie înregistrate în fișierul hosts al sistemului de operare:
   - `aplicatia-mea.localhost`
   - `aplicatia-mea.local`
 
-> În domeniu nu este permis `_` (underscore), iar în numele aplicațiilor nu este permis `-` (cratimă); de aceea
-> extern folosim `-` (cratimă) în adresă, dar Netuno transformă automat `-` (cratimă) în `_` (underscore) pentru
-> a găsi aplicația corectă.
+> În domeniu nu este permis `_` (liniuță de jos), iar în numele aplicațiilor nu este permis `-` (liniuță), de aceea extern folosim `-` (liniuță) în adresă, dar Netuno transformă automat `-` (liniuță) în `_` (liniuță de jos) pentru a găsi aplicația corectă.
 
-Aplicația implicită sau aplicația definită la inițializarea serverului Netuno are suplimentar următoarele
-hosturi:
+Aplicația implicită sau aplicația definită la pornirea serverului Netuno are suplimentar următoarele host-uri:
 
 - `localhost`
 - `127.0.0.1`
 
-Pentru a defini hosturi personalizate, folosim următoarele configurații:
+Pentru a defini host-uri personalizate folosim următoarele configurații:
 
 ```json
     ...
@@ -199,7 +176,7 @@ Pentru a defini hosturi personalizate, folosim următoarele configurații:
     ...
 ```
 
-Dacă toate endpoint-urile funcționează pentru aceleași hosturi, atunci putem defini global astfel:
+În cazul în care toate endpointurile funcționează pentru aceleași host-uri, atunci le putem defini global astfel:
 
 ```json
     ...
@@ -212,14 +189,13 @@ Dacă toate endpoint-urile funcționează pentru aceleași hosturi, atunci putem
     ...
 ```
 
-Asigurați-vă că în adresa finală WebSocket folosiți întotdeauna un domeniu sau IP care este un host valid; altfel
-nu va funcționa, deoarece endpoint-ul nu va putea fi găsit intern.
+Asigură-te că în adresa finală WebSocket folosești întotdeauna un domeniu sau IP care este un host valid; altfel nu va funcționa, deoarece endpointul nu va putea fi găsit intern.
 
 ## Serviciu pentru endpoint-uri
 
 ### POST = conexiune nouă
 
-Serviciul configurat este executat cu metoda `POST` când este stabilită o conexiune nouă, de exemplu:
+Serviciul configurat cu metoda `POST` este executat atunci când se stabilește o conexiune nouă, de exemplu:
 
 <PolyglotCode
     file="server/services/ws/camera/post"
@@ -227,11 +203,11 @@ Serviciul configurat este executat cu metoda `POST` când este stabilită o cone
         {
             lang: 'javascript',
             code: `
-                const uidCamera = _ws.path().getString("uid")
-                const dbCamera = _db.get("camera", uidCamera)
+                const idCamera = _ws.path().getString("id")
+                const dbCamera = _db.get("camera", idCamera)
 
                 if (dbCamera == null) {
-                    _log.warn(\`Cameră invalidă \${uidCamera}.\`)
+                    _log.warn(\`Cameră invalidă \${idCamera}.\`)
                     _ws.close()
                 } else {
                     _log.info(\`Sesiune WebSocket nouă: \${_ws.sessionId()}\`)
@@ -241,11 +217,11 @@ Serviciul configurat este executat cu metoda `POST` când este stabilită o cone
         {
             lang: 'python',
             code: `
-                uidCamera = _ws.path().getString("uid")
-                dbCamera = _db.get("camera", uidCamera)
+                idCamera = _ws.path().getString("id")
+                dbCamera = _db.get("camera", idCamera)
 
                 if dbCamera == null:
-                    _log.warn(f"Cameră invalidă {uidCamera}.")
+                    _log.warn(f"Cameră invalidă {idCamera}.")
                     _ws.close()
                 else:
                     _log.info(f"Sesiune WebSocket nouă: {_ws.sessionId()}")
@@ -254,11 +230,11 @@ Serviciul configurat este executat cu metoda `POST` când este stabilită o cone
         {
             lang: 'ruby',
             code: `
-                uidCamera = _ws.path().getString("uid")
-                dbCamera = _db.get("camera", uidCamera)
+                idCamera = _ws.path().getString("id")
+                dbCamera = _db.get("camera", idCamera)
 
                 if dbCamera == null
-                    _log.warn("Cameră invalidă #{uidCamera}.")
+                    _log.warn("Cameră invalidă #{idCamera}.")
                     _ws.close()
                 else
                     _log.info("Sesiune WebSocket nouă: #{_ws.sessionId()}")
@@ -268,11 +244,11 @@ Serviciul configurat este executat cu metoda `POST` când este stabilită o cone
         {
             lang: 'kotlin',
             code: `
-                val uidCamera = _ws.path().getString("uid")
-                val dbCamera = _db.get("camera", uidCamera)
+                val idCamera = _ws.path().getString("id")
+                val dbCamera = _db.get("camera", idCamera)
 
                 if (dbCamera == null) {
-                    _log.warn("Cameră invalidă \${uidCamera}.")
+                    _log.warn("Cameră invalidă \${idCamera}.")
                     _ws.close()
                 } else {
                     _log.info("Sesiune WebSocket nouă: \${_ws.sessionId()}")
@@ -282,11 +258,11 @@ Serviciul configurat este executat cu metoda `POST` când este stabilită o cone
         {
             lang: 'groovy',
             code: `
-                def uidCamera = _ws.path().getString("uid")
-                def dbCamera = _db.get("camera", uidCamera)
+                def idCamera = _ws.path().getString("id")
+                def dbCamera = _db.get("camera", idCamera)
 
                 if (dbCamera == null) {
-                    _log.warn("Cameră invalidă \${uidCamera}.")
+                    _log.warn("Cameră invalidă \${idCamera}.")
                     _ws.close()
                 } else {
                     _log.info("Sesiune WebSocket nouă: \${_ws.sessionId()}")
@@ -296,12 +272,11 @@ Serviciul configurat este executat cu metoda `POST` când este stabilită o cone
     ]}
 />
 
-> De obicei, `_ws.sessionId()` este salvat în baza de date pentru a fi utilizat în comunicări viitoare.
+> De obicei `_ws.sessionId()` este salvat în baza de date pentru a fi folosit în comunicațiile viitoare.
 
 ### PUT = mesaj nou
 
-Dacă mesajul primit nu este în format JSON sau dacă este un JSON care nu este în formatul suportat pentru
-executarea unui serviciu specific (`service`), atunci va fi executat acest serviciu generic:
+Dacă mesajul primit nu este în format JSON sau dacă este un JSON care nu este în formatul suportat pentru executarea unui serviciu specific (`service`), atunci va fi executat acest serviciu generic:
 
 <PolyglotCode
     file="server/services/ws/camera/put"
@@ -341,7 +316,7 @@ executarea unui serviciu specific (`service`), atunci va fi executat acest servi
 
 ### DELETE = conexiune închisă
 
-Este executat când are loc o deconectare a browserului clientului.
+Este executat atunci când are loc o deconectare a browserului clientului.
 
 <PolyglotCode
     file="server/services/ws/camera/delete"
@@ -382,11 +357,9 @@ Este executat când are loc o deconectare a browserului clientului.
 
 ### GET = flux continuu de mesaje
 
-Începe execuția când are loc o conexiune nouă a browserului clientului, iar execuția este menținută până la
-încheierea conexiunii.
+Începe executarea atunci când are loc o conexiune nouă a browserului clientului, iar executarea este menținută până la finalizarea conexiunii.
 
-Adică serviciul pentru metoda HTTP `GET` primește continuu mesajele care vin de la client în `stream`; este un flux
-deschis și continuu de mesaje care poate atât să primească, cât și să trimită.
+Adică, serviciul pentru metoda HTTP `GET` primește continuu mesajele care vin de la client în `stream`, adică este un flux deschis și continuu de mesaje care poate atât să primească, cât și să trimită.
 
 <PolyglotCode
     file="server/services/ws/camera/get"
@@ -436,52 +409,45 @@ deschis și continuu de mesaje care poate atât să primească, cât și să tri
     ]}
 />
 
-`if` cu `_ws.isStream()` verifică dacă este într-adevăr o cerere internă gestionată de WebSocket pentru realizarea
-streamului.
+`if` cu `_ws.isStream()` verifică dacă este într-adevăr o cerere internă gestionată de WebSocket pentru a realiza streamul.
 
-În `while` cu `_ws.awaitStream()` se așteaptă sosirea unui nou flux de mesaje, adică se așteaptă sosirea unui mesaj
-nou. Imediat ce există un mesaj nou, este executat codul intern al `while`.
+În `while` cu `_ws.awaitStream()` se așteaptă ca un nou flux de mesaje să sosească, adică se așteaptă sosirea unui mesaj nou. Imediat ce există un mesaj nou, se execută codul intern al `while`.
 
 > `_ws.awaitStream()` funcționează ca o buclă infinită care așteaptă un mesaj nou.
 
-Apoi, în `if`-urile interne din `while` se verifică tipul mesajului, dacă mesajul este binar sau text; în ambele
-cazuri, conținutul acestor mesaje este afișat în loguri. Observați că poate fi utilizat orice format de mesaj, iar
-acestea pot fi procesate în orice mod convenabil.
+Apoi, în `if`-urile interne ale `while`, se verifică tipul mesajului, dacă mesajul este binar sau text; în ambele cazuri conținutul acestor mesaje este afișat în loguri. Observă că poate fi folosit orice format de mesaj, putând fi procesat în orice mod convenabil.
 
-În final, în `_ws.sendText` este trimis un mesaj de răspuns către client, confirmând recepția.
+În final, în `_ws.sendText` se trimite un mesaj de răspuns clientului, confirmând recepția.
 
 > Fiecare execuție a serviciului `GET` va fi o conexiune activă.
 
-Când conexiunea cu endpoint-ul WebSocket este finalizată, execuția acestui serviciu se încheie intern.
+Când conexiunea la endpointul WebSocket este finalizată, execuția acestui serviciu este finalizată intern.
 
 ## Comunicare
 
 ### sendService
 
-Execută serviciul și trimite output-ul generat către un client specific conectat prin WebSocket; utilizează ID-ul
-de conexiune al clientului (`sessionId`).
+Execută serviciul și trimite outputul generat către un client specific conectat prin WebSocket, folosind ID-ul de conexiune al clientului (`sessionId`).
 
-#### Exemplu de apel al serviciului
+#### Exemplu de apelare a serviciului
 
-Codul de mai jos poate fi utilizat în serviciul pentru metoda PUT al endpoint-ului (`service`); observați că este
-folosit `_ws.sessionId()`, care obține ID-ul sesiunii de conexiune a clientului. Dacă identificatorul sesiunii este
-salvat în baza de date, `sendService` ar putea fi executat în orice alt serviciu, în orice moment.
+Codul de mai jos poate fi folosit în serviciul metodei PUT al endpointului (`service`); observă că este folosit `_ws.sessionId()`, care obține ID-ul sesiunii de conexiune a clientului. Dacă identificatorul sesiunii este stocat în baza de date, `sendService` ar putea fi executat în orice alt serviciu, în orice moment.
 
 <PolyglotCode
     codes={[
         {
             lang: 'javascript',
             code: `
-                const uid = _ws.path().getString("uid")
+                const id = _ws.path().getString("id")
                 _ws.sendService(
                     _ws.sessionId(), // Identificarea conexiunii WebSocket curente.
-                    _val.map() // Parametrizarea serviciului care va fi executat.
+                    _val.map() // Parametrii serviciului care va fi executat.
                         .set("method", "POST")
                         .set("service", "/services/camera/participant/nou")
                         .set(
-                            "data", // Parametrii care vor fi trimiși serviciului și primiți prin _req.
+                            "data", // Parametrii care vor fi transmisi serviciului și primiți prin _req.
                             _val.map()
-                                .set("uid", uid)
+                                .set("id", id)
                         )
                 )
             `
@@ -489,17 +455,15 @@ salvat în baza de date, `sendService` ar putea fi executat în orice alt servic
     ]}
 />
 
-Adică, în configurație `path`-ul configurat în `endpoint` are valoarea `/{uid}`, permițând clientului să se
-conecteze prin adresa publică:
+Adică, în configurație, `path` configurat în `endpoint` are valoarea `/{id}`, permițând astfel clientului să se conecteze prin adresa publică:
 
 - `/ws/camera/d641f095-30eb-4025-a39c-b2e3e497eab7`
 
-Atunci valoarea lui `uid` va fi `d641f095-30eb-4025-a39c-b2e3e497eab7`.
+Atunci valoarea lui `id` va fi `d641f095-30eb-4025-a39c-b2e3e497eab7`.
 
-Apoi va fi executat serviciul care se află la URL-ul `/services/camera/participant/nou`, iar valoarea lui `uid`
-este transmisă.
+După aceea va fi executat serviciul care se află la URL-ul `/services/camera/participant/nou`, iar valoarea lui `id` este transmisă.
 
-`uid` poate fi obținut în codul serviciului executat, ca parametru al cererii HTTP; vedeți un exemplu:
+`id` poate fi obținut în codul serviciului executat, ca parametru al cererii HTTP, vezi un exemplu:
 
 <PolyglotCode
     file="/server/services/camera/participant/nou"
@@ -507,8 +471,8 @@ este transmisă.
         {
             lang: 'javascript',
             code: `
-                // UID-ul trimis este obținut direct din cerere.
-                const uid = _req.getString('uid')
+                // ID-ul trimis este obținut direct din cerere.
+                const id = _req.getString('id')
             `
         },
     ]}
@@ -516,10 +480,9 @@ este transmisă.
 
 ### broadcastService
 
-Pentru a realiza broadcast este necesar numele endpoint-ului WebSocket, definirea căii (`path`) dacă este cazul
-și serviciul care va fi executat.
+Pentru a realiza broadcast este necesar numele endpointului WebSocket, definirea căii (`path`) dacă este aplicabil, și serviciul care va fi executat.
 
-> Output-ul serviciului va fi trimis către toate conexiunile active din `endpoint`-ul specificat.
+> Outputul serviciului va fi trimis tuturor conexiunilor active din `endpoint`-ul specificat.
 
 #### Exemplu de broadcast
 
@@ -530,9 +493,9 @@ Pentru a realiza broadcast este necesar numele endpoint-ului WebSocket, definire
             lang: 'javascript',
             code: `
                 _ws.broadcastService(
-                    "admin", // Numele endpoint-ului WebSocket.
+                    "administrator", // Numele endpointului WebSocket.
                     "/", // Calea configurată în endpoint (path).
-                    _val.map() // Parametrizarea serviciului care va fi executat.
+                    _val.map() // Parametrii serviciului care va fi executat.
                         .set("service", "/services/camera/participant/lista")
                 )
             `
@@ -540,16 +503,15 @@ Pentru a realiza broadcast este necesar numele endpoint-ului WebSocket, definire
     ]}
 />
 
-În acest exemplu, conținutul output-ului generat de serviciul `camera/participant/lista` va fi trimis tuturor
-celor conectați la endpoint-ul `admin`.
+În acest exemplu, conținutul de output generat de serviciul `camera/participant/lista` va fi trimis tuturor celor conectați la endpointul `administrator`.
 
 ## Client WS - NPM
 
-Pentru a facilita integrarea cu frontend-ul, este disponibil modulul NPM:
+Pentru a realiza cu ușurință integrarea cu frontendul, este disponibil modulul NPM:
 
 - https://www.npmjs.com/package/@netuno/ws-client
 
-Comandă de instalare:
+Comanda de instalare:
 
 - `bun install @netuno/ws-client`
 
@@ -560,23 +522,22 @@ _ws.config({
     url: 'ws://localhost:9000/ws/exemplu/',
     servicesPrefix: '/services',
     autoReconnect: true,
-    connect: (event) => {
-        console.info('WebSocket conectat', event);
+    connect: (eveniment) => {
+        console.info('WebSocket conectat', eveniment);
     },
-    close: (event) => {
-        console.warn('WebSocket închis', event);
+    close: (eveniment) => {
+        console.warn('WebSocket închis', eveniment);
     },
-    error: (error) => {
-        console.error('Eroare WebSocket', error);
+    error: (eroare) => {
+        console.error('Eroare WebSocket', eroare);
     },
-    message: (data, event) => {
-        console.debug('Mesaj WebSocket', data);
+    message: (date, eveniment) => {
+        console.debug('Mesaj WebSocket', date);
     }
 });
 ```
 
-> Asigurați-vă că URL-ul combină corect valorile configurate în endpoint pentru `host` și `public` + `path`,
-> astfel:
+> Asigură-te că URL-ul combină corect valorile configurate în endpoint pentru `host` și `public` + `path`, astfel:
 >
 > `ws://[host]:9000[public][path]`
 >
@@ -584,7 +545,7 @@ _ws.config({
 >
 > `wss://[host][public][path]`
 
-Apoi puteți iniția conexiunea:
+În continuare poți iniția conexiunea:
 
 ```js
 _ws.connect();
@@ -592,42 +553,39 @@ _ws.connect();
 
 ### Executarea serviciului prin WebSocket
 
-Putem executa servicii ale API-ului REST prin conexiunea WebSocket; aceasta înseamnă că nu va fi realizată nicio
-cerere HTTP, astfel încât datele cererii sunt trimise ca mesaj, iar răspunsul serviciului este obținut ca mesaj
-primit înapoi.
+Putem executa servicii ale API-ului REST prin conexiunea WebSocket; asta înseamnă că nu va fi realizată nicio cerere HTTP, deci datele cererii sunt trimise ca mesaj, iar răspunsul serviciului este obținut ca mesaj primit înapoi.
 
-Înainte de a începe, trebuie să creăm un listener pentru răspunsul serviciului, de exemplu:
+Înainte de a începe, trebuie să creăm un observator pentru răspunsul serviciului, de exemplu:
 
 ```js
-const referintaListener = _ws.addListener({
-    method: 'GET', // Opțional; omite pentru a asculta toate metodele.
+const referintaAscultator = _ws.addListener({
+    method: 'GET', // Opțional; omit pentru a asculta toate metodele.
     service: 'calea/serviciului/meu/aici',
-    success: (data) => {
-        console.log('Răspunsul serviciului executat prin WebSocket:', data);
+    success: (date) => {
+        console.log('Răspunsul serviciului executat prin WebSocket:', date);
     },
-    fail: (error)=> {
-        console.log('Serviciul executat prin WebSocket a eșuat:', error);
+    fail: (eroare)=> {
+        console.log('Serviciul executat prin WebSocket a eșuat:', eroare);
     }
 });
 ```
 
-Acum putem trimite o cerere de executare a serviciului; răspunsul serviciului va fi obținut în listenerul creat
-mai sus. Executăm serviciul astfel:
+Acum putem trimite o cerere de executare a serviciului, iar răspunsul serviciului va fi obținut în observatorul creat mai sus; executăm serviciul astfel:
 
 ```js
 _ws.sendService({
     method: 'GET', // Opțional; cererile folosesc GET când este omis.
     service: 'calea/serviciului/meu/aici',
     data: {
-        message: 'Salut...'
+        mesaj: 'Salut...'
     }
 });
 ```
 
-Pentru a elimina listenerul adăugat, utilizați:
+Pentru a elimina observatorul adăugat, folosește:
 
 ```js
-_ws.removeListener(referintaListener);
+_ws.removeListener(referintaAscultator);
 ```
 
 Și pentru a închide conexiunea WebSocket:
@@ -655,21 +613,16 @@ _ws.close();
     }
 ```
 
-> La linia 3, unde este definit `Host`, partea `aplicatia-mea` trebuie ajustată la numele corespunzător al
-> aplicației Netuno. Dacă există `_` în numele aplicației, atunci în adresa `Host` va fi înlocuit cu `-`; de
-> exemplu, aplicația `aplicatia_mea` va avea valoarea `Host` astfel: `aplicatia-mea.local.netu.no`.
+> Pe linia 3, unde este definit `Host`, partea `aplicatia-mea` trebuie ajustată la numele corespunzător al aplicației Netuno. Dacă există `_` în numele aplicației, atunci în adresa `Host` acesta va fi înlocuit cu `-`; de exemplu, aplicația `aplicatia_mea` va avea valoarea `Host` astfel: `aplicatia-mea.local.netu.no`.
 
-Reporniți NGINX pentru ca configurația să intre în vigoare.
+Repornește NGINX pentru ca configurația să aibă efect.
 
-Domeniile configurate în NGINX, adică parametrizarea `server_name`, nu trebuie să fie în hosturile endpoint-ului
-din aplicația Netuno, deoarece în configurația de proxy de mai sus Hostul din headerul HTTP este schimbat într-o
-adresă implicită care este întotdeauna configurată automat de Netuno, atâta timp cât prefixul cu numele aplicației
-este corect.
+Domeniile configurate în NGINX, adică parametrizarea `server_name`, nu trebuie să fie în host-urile endpointului din aplicația Netuno, deoarece în configurația de proxy de mai sus Host-ul din headerul HTTP este schimbat într-o adresă standard care este deja configurată automat de Netuno întotdeauna, atâta timp cât prefixul cu numele aplicației este corect.
 
-Dacă serverul NGINX utilizează portul 80, atunci URL-ul final va fi:
+Dacă serverul NGINX folosește portul 80, atunci URL-ul final va fi:
 
 - `ws://[host][public][path]`
 
-Iar cu SSL/HTTPS, dacă serverul NGINX utilizează portul 443, atunci URL-ul final va fi:
+Și cu SSL/HTTPS, dacă serverul NGINX folosește portul 443, atunci URL-ul final va fi:
 
 - `wss://[host][public][path]`

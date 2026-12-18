@@ -19,6 +19,31 @@ const force = Bun.argv.includes("--force");
 const projectPath = path.resolve(process.cwd(), "..");
 const portugueseBasePath = path.join(projectPath, "i18n", "pt");
 const portugueseDocsPath = path.join(portugueseBasePath, "docusaurus-plugin-content-docs", "current");
+const englishDocsPath = path.join(projectPath, "docs");
+
+// Written by hand: the script reads them and never writes to them
+const BASE_LANGUAGES = ["en", "pt"];
+
+// Docs pages exist in both base languages: i18n/pt/.../current/x.md is docs/x.md
+// in English. The other files (code.json, navbar.json, ...) only exist in Portuguese.
+async function readEnglish(portugueseFilePath: string): Promise<string | undefined> {
+  const relativePath = path.relative(portugueseDocsPath, portugueseFilePath);
+
+  if (relativePath.startsWith("..") || path.isAbsolute(relativePath)) {
+    return undefined;
+  }
+
+  const file = Bun.file(path.join(englishDocsPath, relativePath));
+
+  return (await file.exists()) ? file.text() : undefined;
+}
+
+// A change in either base language makes the file be translated again
+function hashSources(portuguese: string, english: string | undefined) {
+  return english === undefined
+    ? hashContent(portuguese)
+    : hashContent(`${portuguese}\0${english}`);
+}
 
 // Waits for a free slot, so all languages together never exceed CONCURRENCY
 const waiting: (() => void)[] = [];
@@ -65,6 +90,7 @@ type PendingFile = {
   relativePath: string;
   key: string;
   content: string;
+  english?: string;
   hash: string;
 };
 
@@ -78,9 +104,11 @@ async function translateLanguage(language: Language): Promise<Result> {
   const log = (message: string) => console.log(`[${language.code}] ${message}`);
   const warn = (message: string) => console.warn(`[${language.code}] ${message}`);
 
-  const sourceBasePath = language.code === "en" ? portugueseDocsPath : portugueseBasePath;
+  if (BASE_LANGUAGES.includes(language.code)) {
+    throw new Error(`${language.code} é um idioma base, escrito à mão: não é traduzido.`);
+  }
 
-  // "library" for English, "docusaurus-plugin-content-docs/current/library" for the others
+  const sourceBasePath = portugueseBasePath;
   const libraryRelativePath = path.relative(sourceBasePath, path.join(portugueseDocsPath, "library"));
 
   const files = await discovery(
@@ -89,19 +117,14 @@ async function translateLanguage(language: Language): Promise<Result> {
     LIBRARY_FOLDERS.map((folder) => path.join(libraryRelativePath, folder)),
   );
 
-  const destinationBasePath = language.code === "en"
-    ? path.join(projectPath, "docs")
-    : path.join(projectPath, "i18n", language.code);
+  const destinationBasePath = path.join(projectPath, "i18n", language.code);
 
-  const librarySources = await copyLibrary(
-    path.join(process.cwd(), "library"),
-    language.code,
+  await copyLibrary(
+    path.join(englishDocsPath, "library"),
     path.join(destinationBasePath, libraryRelativePath),
   );
 
-  for (const [folder, code] of Object.entries(librarySources)) {
-    log(`library/${folder} copiada de library/${code}.`);
-  }
+  log(`library/{${LIBRARY_FOLDERS.join(",")}} copiada de docs/library.`);
 
   const hashesFilePath = path.join(process.cwd(), "hashes", `${language.code}.json`);
   const hashes = await loadHashes(hashesFilePath);
@@ -127,17 +150,23 @@ async function translateLanguage(language: Language): Promise<Result> {
 
     // Same key on Windows and Linux
     const key = relativePath.split(path.sep).join("/");
-    const hash = hashContent(content);
+    const english = await readEnglish(sourceFilePath);
+    const hash = hashSources(content, english);
 
     sourceKeys.add(key);
 
-    const isUpToDate =
-      !force &&
-      hashes[key] === hash &&
-      await Bun.file(path.join(destinationBasePath, relativePath)).exists();
+    const destinationExists = await Bun.file(path.join(destinationBasePath, relativePath)).exists();
+
+    // Tables written before English was a source hold the Portuguese hash only:
+    // the translation is kept and the hash upgraded, instead of translating again
+    if (!force && destinationExists && english !== undefined && hashes[key] === hashContent(content)) {
+      hashes[key] = hash;
+    }
+
+    const isUpToDate = !force && hashes[key] === hash && destinationExists;
 
     if (!isUpToDate) {
-      pending.push({ relativePath, key, content, hash });
+      pending.push({ relativePath, key, content, english, hash });
     }
   }
 
@@ -177,9 +206,10 @@ async function translateLanguage(language: Language): Promise<Result> {
     saving = saving.then(() => saveHashes(hashesFilePath, hashes));
   }
 
-  async function processFile({ relativePath, content }: PendingFile) {
+  async function processFile({ relativePath, content, english }: PendingFile) {
     let translatedContent = await translate({
       content,
+      english,
       language: language.label,
     });
 

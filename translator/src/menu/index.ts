@@ -3,10 +3,10 @@ export type Language = {
   label: string;
 };
 
+// English (docs/) and Portuguese (i18n/pt) are the base languages, written by
+// hand and never translated: every language below is translated from both
 const languages: Language[] = [
-  { code: "en", label: "English (US)" },
   // { code: "en-GB", label: "English (UK)" },
-  // { code: "pt", label: "Portuguese (Portugal)" },
   // { code: "pt-BR", label: "Portuguese (Brazil)" },
   { code: "es", label: "Spanish (Spain)" },
   { code: "fr", label: "French" },

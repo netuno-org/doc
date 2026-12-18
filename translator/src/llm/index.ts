@@ -8,7 +8,10 @@ export const deepseek = new OpenAI({
 });
 
 type Props = {
+  // Portuguese version: its structure and placeholders shape the result
   content: string;
+  // English version of the same document, when there is one
+  english?: string;
   language: string;
 };
 
@@ -34,9 +37,9 @@ const EXTERNAL = /^[a-z][a-z0-9+.-]*:/i;
 // Library pages are copied, not translated, so their anchors stay as they are
 const LIBRARY = new RegExp(`/library/(?:${LIBRARY_FOLDERS.join("|")})/`);
 
-export function protectReferences(content: string) {
-  const references: string[] = [];
-
+// Pass the references of another version of the document to reuse its
+// placeholders: the same link then has the same placeholder in both
+export function protectReferences(content: string, references: string[] = []) {
   // The same reference always gets the same placeholder, so the model
   // can't lose one by merging repeated links
   function protect(reference: string) {
@@ -79,8 +82,11 @@ export function protectReferences(content: string) {
   return { protectedContent, references };
 }
 
-function restoreReferences(content: string, references: string[]) {
+// Only the first `required` references come from the Portuguese document and
+// must all be in the translation; the others exist only in the English one
+function restoreReferences(content: string, references: string[], required: number) {
   const missing = references
+    .slice(0, required)
     .map((_, index) => `%%URL_${index}%%`)
     .filter((placeholder) => !content.includes(placeholder));
 
@@ -98,9 +104,20 @@ function restoreReferences(content: string, references: string[]) {
 
 async function translateOnce({
   content,
+  english,
   language,
 }: Props): Promise<string> {
   const { protectedContent, references } = protectReferences(content);
+  const required = references.length;
+
+  const protectedEnglish = english === undefined
+    ? undefined
+    : protectReferences(english, references).protectedContent;
+
+  // Both versions in one message, each between its own markers
+  const userContent = protectedEnglish === undefined
+    ? protectedContent
+    : `<<<PORTUGUESE>>>\n${protectedContent}\n<<<END PORTUGUESE>>>\n\n<<<ENGLISH>>>\n${protectedEnglish}\n<<<END ENGLISH>>>`;
 
   const response = await deepseek.chat.completions.create({
     model: "deepseek-flash",
@@ -113,6 +130,22 @@ async function translateOnce({
 You are a professional technical documentation translator.
 
 Translate ALL applicable content to ${language}.
+
+SOURCES:
+The document is written by hand in two base languages, Portuguese and
+English. When both are given, the message holds the Portuguese version
+between <<<PORTUGUESE>>> and <<<END PORTUGUESE>>>, and the English version
+of the same document between <<<ENGLISH>>> and <<<END ENGLISH>>>.
+When only one document is given, it is the Portuguese version.
+- Translate the Portuguese version: keep its structure, its headings, the
+  order of its content and every one of its placeholders.
+- Use the English version to understand the meaning, to resolve ambiguous
+  sentences, and to choose technical terms and translations of example
+  identifiers (minha_aplicacao is my_application in English: use the
+  ${language} equivalent of the same idea).
+- Never add content that exists only in the English version, never drop
+  content of the Portuguese version, and never copy the markers.
+- Return only the ${language} document, once.
 
 Your goal is to produce documentation that looks as if it was originally
 written in ${language}, including example names used inside commands,
@@ -367,7 +400,7 @@ Return ONLY the translated content.
       },
       {
         role: "user",
-        content: protectedContent,
+        content: userContent,
       },
     ],
   });
@@ -379,9 +412,14 @@ Return ONLY the translated content.
     throw new Error("DeepSeek não retornou conteúdo.");
   }
 
+  if (protectedEnglish !== undefined && /<<<(?:END )?(?:PORTUGUESE|ENGLISH)>>>/.test(translatedContent)) {
+    throw new Error("A tradução copiou os marcadores das versões de origem.");
+  }
+
   return restoreReferences(
     unwrapFence(content, translatedContent),
     references,
+    required,
   );
 }
 

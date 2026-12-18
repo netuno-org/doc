@@ -5,114 +5,122 @@
   },
   "sidebar.academySidebar.category.Demonstration": {
     "message": "Demonstração",
-    "description": "The label for category App Demo in sidebar academySidebar"
+    "description": "The label for category 'Demonstration' in sidebar 'academySidebar'"
   },
   "sidebar.academySidebar.category.Demonstration.link.generated-index.description": {
     "message": "Faça um tour de desenvolvimento, alterando o aplicativo de demonstração padrão.",
-    "description": "The generated-index page description for category App Demo in sidebar academySidebar"
+    "description": "The generated-index page description for category 'Demonstration' in sidebar 'academySidebar'"
   },
   "sidebar.academySidebar.category.User Interface": {
     "message": "Interface de Utilização",
-    "description": "The label for category User Interface in sidebar academySidebar"
+    "description": "The label for category 'User Interface' in sidebar 'academySidebar'"
   },
   "sidebar.academySidebar.category.User Interface.link.generated-index.description": {
     "message": "Como funciona a interface de utilização, a construção de formulários e a gestão dos dados.",
-    "description": "The generated-index page description for category User Interface in sidebar academySidebar"
+    "description": "The generated-index page description for category 'User Interface' in sidebar 'academySidebar'"
   },
   "sidebar.academySidebar.category.Explore": {
     "message": "Explorar",
-    "description": "The label for category Explore in sidebar academySidebar"
+    "description": "The label for category 'Explore' in sidebar 'academySidebar'"
   },
   "sidebar.academySidebar.category.Explore.link.generated-index.description": {
     "message": "Descubra algumas funcionalidades e conceitos no geral.",
-    "description": "The generated-index page description for category Explore in sidebar academySidebar"
+    "description": "The generated-index page description for category 'Explore' in sidebar 'academySidebar'"
   },
   "sidebar.academySidebar.category.Understand": {
     "message": "Entendimento",
-    "description": "The label for category Explore in sidebar academySidebar"
+    "description": "The label for category 'Understanding' in sidebar 'academySidebar'"
   },
   "sidebar.academySidebar.category.Understand.link.generated-index.description": {
     "message": "Aplicabilidade geral da plataforma, potencial estratégico.",
-    "description": "The generated-index page description for category Explore in sidebar academySidebar"
+    "description": "The generated-index page description for category 'Understanding' in sidebar 'academySidebar'"
   },
   "sidebar.academySidebar.category.Server Backend": {
-    "message": "Server Backend",
-    "description": "The label for category Server in sidebar academySidebar"
+    "message": "Servidor Backend",
+    "description": "The label for category 'Backend Server' in sidebar 'academySidebar'"
   },
   "sidebar.academySidebar.category.Server Backend.link.generated-index.description": {
     "message": "Tutoriais sobre o backend integrado ao desenvolvimento low-code poliglota.",
-    "description": "The generated-index page description for category Server in sidebar academySidebar"
+    "description": "The generated-index page description for category 'Backend Server' in sidebar 'academySidebar'"
   },
   "sidebar.academySidebar.category.Database": {
-    "message": "Database",
-    "description": "The label for category Database in sidebar academySidebar"
+    "message": "Base de Dados",
+    "description": "The label for category 'Database' in sidebar 'academySidebar'"
   },
   "sidebar.academySidebar.category.Database.link.generated-index.description": {
-    "message": "Tutorials for the database management.",
-    "description": "The generated-index page description for category Database in sidebar academySidebar"
+    "message": "Tutoriais sobre a gestão da base de dados.",
+    "description": "The generated-index page description for category 'Database' in sidebar 'academySidebar'"
+  },
+  "sidebar.academySidebar.category.Java Core": {
+    "message": "Java Core",
+    "description": "The label for category 'Java Core' in sidebar 'academySidebar'"
+  },
+  "sidebar.academySidebar.category.Java Core.link.generated-index.description": {
+    "message": "Tutoriais sobre o desenvolvimento core em Java.",
+    "description": "The generated-index page description for category 'Java Core' in sidebar 'academySidebar'"
   },
   "sidebar.academySidebar.category.Service": {
-    "message": "Service",
-    "description": "The label for category Service in sidebar academySidebar"
+    "message": "Serviços",
+    "description": "The label for category 'Services' in sidebar 'academySidebar'"
   },
   "sidebar.academySidebar.category.Service.link.generated-index.description": {
-    "message": "Resources tutorials used in services.",
-    "description": "The generated-index page description for category Service in sidebar academySidebar"
+    "message": "Tutoriais dos recursos utilizados nos serviços.",
+    "description": "The generated-index page description for category 'Services' in sidebar 'academySidebar'"
   },
   "sidebar.academySidebar.category.Website Frontend": {
     "message": "Website Frontend",
-    "description": "The label for category Website in sidebar academySidebar"
+    "description": "The label for category 'Website Frontend' in sidebar 'academySidebar'"
   },
-  "sidebar.academySidebar.category.Website - Frontend.link.generated-index.description": {
+  "sidebar.academySidebar.category.Website Frontend.link.generated-index.description": {
     "message": "Desenvolvimento frontend avançado e integrações.",
-    "description": "The generated-index page description for category Website in sidebar academySidebar"
+    "description": "The generated-index page description for category 'Website Frontend' in sidebar 'academySidebar'"
   },
-  "sidebar.librarySidebar.category.App Structure": {
-    "message": "Estrutura da Aplicação",
-    "description": "The label for category App Folders in sidebar librarySidebar"
+  "sidebar.librarySidebar.category.Application Folders": {
+    "message": "Pastas da Aplicação",
+    "description": "The label for category 'Application Folders' in sidebar 'librarySidebar'"
   },
-  "sidebar.librarySidebar.category.App Structure.link.generated-index.description": {
-    "message": "A estrutura de pastas e arquivos das aplicação em detalhe.",
-    "description": "The generated-index page description for category App Folders in sidebar librarySidebar"
+  "sidebar.librarySidebar.category.Application Folders.link.generated-index.description": {
+    "message": "As pastas e arquivos da aplicação detalhadamente.",
+    "description": "The generated-index page description for category 'Application Folders' in sidebar 'librarySidebar'"
   },
   "sidebar.librarySidebar.category.Resources": {
     "message": "Recursos",
-    "description": "The label for category Resources in sidebar librarySidebar"
+    "description": "The label for category 'Resources' in sidebar 'librarySidebar'"
   },
   "sidebar.librarySidebar.category.Resources.link.generated-index.description": {
     "message": "Todos os recursos low-code disponíveis.",
-    "description": "The generated-index page description for category Resources in sidebar librarySidebar"
+    "description": "The generated-index page description for category 'Resources' in sidebar 'librarySidebar'"
   },
   "sidebar.librarySidebar.category.Objects": {
     "message": "Objetos",
-    "description": "The label for category Objects in sidebar librarySidebar"
+    "description": "The label for category 'Objects' in sidebar 'librarySidebar'"
   },
   "sidebar.librarySidebar.category.Objects.link.generated-index.description": {
     "message": "Principais objetos low-code disponíveis.",
-    "description": "The generated-index page description for category Objects in sidebar librarySidebar"
+    "description": "The generated-index page description for category 'Objects' in sidebar 'librarySidebar'"
   },
   "sidebar.academySidebar.category.CLUAR": {
     "message": "CLUAR",
-    "description": "The label for category CLUAR in sidebar academySidebar"
+    "description": "The label for category 'CLUAR' in sidebar 'academySidebar'"
   },
   "sidebar.academySidebar.category.CLUAR.link.generated-index.description": {
     "message": "Uma solução pronta a usar para gestão de conteúdo e websites multilíngues.",
-    "description": "The generated-index page description for category CLUAR in sidebar academySidebar"
+    "description": "The generated-index page description for category 'CLUAR' in sidebar 'academySidebar'"
   },
   "sidebar.academySidebar.category.Components": {
     "message": "Componentes",
-    "description": "The label for category Components in sidebar academySidebar"
+    "description": "The label for category 'Components' in sidebar 'academySidebar'"
   },
   "sidebar.academySidebar.category.Components.link.generated-index.description": {
     "message": "Tutoriais sobre os componentes de conteúdo do CLUAR — Banner, Conteúdo, Listagem, Slider e Funcionalidade.",
-    "description": "The generated-index page description for category Components in sidebar academySidebar"
+    "description": "The generated-index page description for category 'Components' in sidebar 'academySidebar'"
   },
   "sidebar.academySidebar.category.Pages": {
     "message": "Páginas",
-    "description": "The label for category Pages in sidebar academySidebar"
+    "description": "The label for category 'Pages' in sidebar 'academySidebar'"
   },
   "sidebar.academySidebar.category.Pages.link.generated-index.description": {
     "message": "Tutoriais sobre a entidade Página no CLUAR — campos, versionamento, publicação e clonagem.",
-    "description": "The generated-index page description for category Pages in sidebar academySidebar"
+    "description": "The generated-index page description for category 'Pages' in sidebar 'academySidebar'"
   }
 }

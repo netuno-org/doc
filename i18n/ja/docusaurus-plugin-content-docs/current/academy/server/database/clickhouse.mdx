@@ -1,0 +1,563 @@
+---
+id: clickhouse
+title: ClickHouse
+sidebar_label: ClickHouse
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+## はじめに
+
+ClickHouseは、オープンソースの列指向OLAP（オンライン分析処理）データベースであり、大量データに対して極めて高速なクエリ速度を実現します。一方で、頻繁なトランザクションや更新には推奨されず、従来のOLTP（オンライン取引処理）シナリオには適していません。
+
+主な利点は次のとおりです:
+
+1. **分析クエリの極めて高速なパフォーマンス:** 列指向ストレージ、ベクトル化実行、疎インデックスにより、数十億行のデータに対して集計（`GROUP BY`やウィンドウ関数など）を行う際、行指向データベースと比べて10～100倍の速度を実現します。
+2. **高い圧縮率とストレージ削減:** 列指向ストレージは圧縮に自然に適しており、専用のコーデック（LZ4、ZSTD、DoubleDeltaなど）と組み合わせることで、ディスク消費量を大幅に削減し、読み書きの負荷も軽減します。
+3. **高速なデータ取り込み:** 毎秒数百万行のバッチ書き込みをサポートし、取り込み直後からデータをクエリ可能で、ログや監視などのリアルタイムシナリオに最適です。
+4. **優れた水平スケーラビリティ:** シャーディングとレプリケーションの仕組みにより、数百ノードまで水平スケールでき、ペタバイト規模のデータ量に対応します。
+
+## 開発環境へのインストール
+
+LinuxまたはmacOSにClickHouseをインストールするには、次を実行します:
+
+```bash
+curl https://clickhouse.com/ | sh
+```
+
+実行ファイル `clickhousectl` とそのショートカット `chctl` は `~/.local/bin` に配置されます。したがって、まだ含まれていない場合は、ターミナルの `PATH` 変数に追加してください:
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+### ローカルサーバー
+
+サーバーを起動するには、ユーザーのホームディレクトリ `~` で次のコマンドを実行します:
+
+```bash
+chctl local server start --tcp-port 9900
+```
+
+> NetunoとClickHouseはどちらもデフォルトでポート `9000` を使用するため、ClickHouseの場合はポートを `9900` などに変更する重要性は比較的低いです。接続時にはデフォルトのHTTPポート `8123` を使用するためです。
+
+IDの自動インクリメンタル生成には、Keeperサービスを設定する必要があります。
+
+次の内容で `~/.clickhouse/configs/main.yaml` ファイルを作成します:
+
+```yaml
+storage_configuration:
+  disks:
+    backups:
+      type: local
+      path: ../../../backups/
+backups:
+  allowed_disk: backups
+  allowed_path: ../../../backups/
+
+keeper_server:
+  tcp_port: 9181
+  server_id: 1
+  heart_beat_interval_ms: 0
+  election_timeout_lower_bound_ms: 0
+  election_timeout_upper_bound_ms: 0
+  raft_configuration:
+    server:
+      id: 1
+      hostname: localhost
+      port: 9234
+  feature_flags:
+    filtered_list: 1
+    multi_read: 1
+    check_not_exists: 1
+    create_if_not_exists: 1
+    remove_recursive: 1
+keeper:
+  node:
+    host: 127.0.0.1
+    port: 9181
+```
+
+上記の設定では、バックアップのパスが `../../../backups` に設定されています。これは `~/.clickhouse/servers/default/data` にあるサーバーのデフォルトディレクトリからの相対パスです。したがって、最終的なバックアップフォルダを次に作成する必要があります:
+
+- `mkdir ~/.clickhouse/backups`
+
+次のコマンドでサーバーを停止します:
+
+```bash
+chctl local server stop
+```
+
+> ClickHouseのすべてのターミナルコマンドは、`.clickhouse` フォルダがあるユーザーのホームディレクトリ `~` 内で実行する必要があります。
+
+次に、上記のバックアップとKeeperの設定を含む `main` 設定を使用するよう指定してサーバーを起動します:
+
+```bash
+chctl local server start --tcp-port 9900 --config main
+```
+
+次のコマンドでサーバーが実行中か確認します:
+
+```bash
+chctl local server list
+```
+
+### クライアントの使用
+
+ローカルクライアントに接続して使用するには:
+
+```bash
+chctl local client
+```
+
+### ショートカットの作成
+
+ローカルでの利用を容易にするため、`~/.zshrc` または `~/.bashrc` にショートカットを作成できます。例:
+
+```bash
+alias ch-start='PWD=`pwd` cd ~ && chctl local server start --tcp-port 9900 --config main && cd $PWD'
+alias ch-stop='PWD=`pwd` cd ~ && chctl local server stop && cd $PWD'
+alias ch-list='PWD=`pwd` cd ~ && chctl local server list && cd $PWD'
+alias ch-client='PWD=`pwd` cd ~ && chctl local client && cd $PWD'
+```
+
+これにより、ターミナルでコマンドショートカット `ch-start`、`ch-stop`、`ch-list`、`ch-client` を直接実行できます。
+
+## 本番環境へのインストール
+
+### Debian/Ubuntu
+
+インストール用バイナリを提供するリポジトリを設定します:
+
+```bash
+sudo apt-get install -y apt-transport-https ca-certificates curl gnupg
+curl -fsSL 'https://packages.clickhouse.com/rpm/lts/repodata/repomd.xml.key' | sudo gpg --dearmor -o /usr/share/keyrings/clickhouse-keyring.gpg
+ARCH=$(dpkg --print-architecture)
+echo "deb [signed-by=/usr/share/keyrings/clickhouse-keyring.gpg arch=${ARCH}] https://packages.clickhouse.com/deb stable main" | sudo tee /etc/apt/sources.list.d/clickhouse.list
+sudo apt-get update
+```
+
+サーバー、クライアント、Keeperをインストールします:
+
+```bash
+sudo apt-get install -y clickhouse-server clickhouse-client
+```
+
+起動時に自動起動するようサービスを有効化します:
+
+```bash
+sudo systemctl enable clickhouse-server
+sudo systemctl enable clickhouse-keeper
+```
+
+サービスを開始します:
+
+```bash
+sudo systemctl start clickhouse-server
+sudo systemctl start clickhouse-keeper
+```
+
+### Redhat/CentOS
+
+インストール用バイナリを提供するリポジトリを設定します:
+
+<Tabs>
+  <TabItem value="yum" label="Yum" default>
+```bash
+sudo yum install -y yum-utils
+sudo yum-config-manager --add-repo https://packages.clickhouse.com/rpm/clickhouse.repo
+```
+  </TabItem>
+  <TabItem value="zypper" label="Zypper" default>
+```bash
+sudo zypper addrepo -r https://packages.clickhouse.com/rpm/clickhouse.repo -g
+sudo zypper --gpg-auto-import-keys refresh clickhouse-stable
+```
+  </TabItem>
+</Tabs>
+
+サーバー、クライアント、Keeperをインストールします:
+
+<Tabs>
+  <TabItem value="yum" label="Yum" default>
+```bash
+sudo yum install -y clickhouse-server clickhouse-client
+```
+  </TabItem>
+  <TabItem value="zypper" label="Zypper" default>
+```bash
+sudo zypper install -y clickhouse-server clickhouse-client
+```
+  </TabItem>
+</Tabs>
+
+起動時に自動起動するようサービスを有効化します:
+
+```bash
+sudo systemctl enable clickhouse-server
+sudo systemctl enable clickhouse-keeper
+```
+
+サービスを開始します:
+
+```bash
+sudo systemctl start clickhouse-server
+sudo systemctl start clickhouse-keeper
+```
+
+### サーバー設定
+
+NetunoとClickHouseはデフォルトで同じポート `9000` を使用するため、両方が同じシステムにインストールされている場合は、どちらか一方を変更する必要があります。ClickHouseのポート `9000` は、接続時にHTTPポート `8123` が使用されるため、重要度は低いです。
+
+ClickHouseサーバーのポート設定ファイルを作成します:
+
+```yaml title="/etc/clickhouse-server/config.d/network.yaml"
+tcp_port: 9900
+```
+
+KeeperはIDのインクリメンタル生成を管理するために使用されます。このサービスはサーバーとともにインストールされ、その設定は次にあります:
+
+```bash
+cat /etc/clickhouse-keeper/keeper_config.xml
+```
+
+ただし、サーバーはKeeperがローカルで有効になっているが使用されていないことを認識していません。そのため、IDの自動インクリメントはできません。
+
+> これを解決するには、ClickHouseサーバーがローカルKeeperを使用するよう指定する必要があります。
+
+IDシリーズを管理するためにローカルサービスと統合するよう指定するKeeper設定ファイルを作成します:
+
+```yaml title="/etc/clickhouse-server/config.d/keeper.yaml"
+keeper:
+  node:
+    host: 127.0.0.1
+    port: 9181
+```
+
+また、データベースのバックアップ生成と復元に役立つバックアップ設定も作成します:
+
+```yaml title="/etc/clickhouse-server/config.d/backup_disk.yaml"
+clickhouse:
+  storage_configuration:
+    disks:
+      backups:
+        type: local
+        path: /backups/clickhouse/
+  backups:
+    allowed_disk: backups
+    allowed_path: /backups/clickhouse/
+```
+
+バックアップフォルダを作成し、`clickhouse` サーバーユーザーに権限を付与します:
+
+```bash
+mkdir -p /backups/clickhouse
+chown clickhouse /backups/clickhouse
+```
+
+サーバーを再起動します:
+
+```bash
+sudo systemctl restart clickhouse-server
+```
+
+### クライアントの使用
+
+代替ポートとインストール時に設定したパスワードを使用してクライアントに接続して使用するには:
+
+```bash
+clickhouse-client --password --port 9900
+```
+
+> パスワードが設定されていない場合は、`--password` を削除するだけです
+
+## ユーザーの作成
+
+ClickHouseクライアントを使用して、専用ユーザーを作成します:
+
+```sql
+CREATE USER IF NOT EXISTS app_user
+    IDENTIFIED WITH sha256_password BY '$ecr3t' HOST ANY;
+```
+
+> ユーザー名とパスワードは、あなたのケースに最も適したものに変更してください。
+
+NetunoはClickHouseのデータスキーマ全体を管理するため、ユーザーにいくつかの特定の権限を付与する必要があります:
+
+```sql
+GRANT TABLE ENGINE ON MergeTree TO app_user;
+GRANT SELECT ON INFORMATION_SCHEMA.tables TO app_user;
+GRANT SELECT ON INFORMATION_SCHEMA.columns TO app_user;
+GRANT SELECT ON INFORMATION_SCHEMA.indexes TO app_user;
+GRANT SELECT ON system.parts TO app_user;
+GRANT SELECT ON system.zookeeper TO app_user;
+```
+
+## データベースの作成
+
+ClickHouseクライアントを使用してデータベースを作成します:
+
+```sql
+CREATE DATABASE IF NOT EXISTS app_db;
+```
+
+> データベース名は、あなたのケースに最も適したものに変更してください。
+
+そして、ユーザーにデータベースを管理する権限を付与します:
+
+```sql
+GRANT ALL ON app_db.* TO app_user WITH GRANT OPTION;
+```
+
+## アプリケーションでの設定
+
+NetunoはClickHouseをプライマリデータベースとして使用することをサポートしています。
+
+ClickHouseを使用するには、アプリケーション設定で `engine` パラメータを指定してデータベースエンジンを設定する必要があります。値は `clickhouse` または単に `ch` です。
+
+アプリケーションでClickHouseを設定する例を参照してください:
+
+```json title="config/_AMBIENTE.json"
+  ...
+  "db": {
+    "default":  {
+      "engine": "ch",
+      "host": "localhost",
+      "port": "8123",
+      "name": "app_db",
+      "username": "app_user",
+      "password": "$ecr3t"
+    }
+  },
+  ...
+```
+
+代わりに、JDBC URLを使用して次のように設定することもできます:
+
+```json title="config/_AMBIENTE.json"
+  ...
+  "db": {
+    "default":  {
+      "engine": "ch",
+      "url": "jdbc:clickhouse:http://localhost:8123",
+      "name": "app_db",
+      "username": "app_user",
+      "password": "$ecr3t"
+    }
+  },
+  ...
+```
+
+## バックアップ
+
+バックアップを実行するには、次の例を参照してください:
+
+```sql
+BACKUP DATABASE app_db
+TO Disk('backups', concat('app_db_', formatDateTime(now(), '%Y%m%d'), '.zip'));
+```
+
+バックアップZIPファイルは、`backups` として示されたディスク設定に生成されます。
+
+> ローカル開発サーバーの設定では `~/.clickhouse/backups` に定義されており、本番サーバーでは `/backups/clickhouse` に設定されていることに注意してください。
+>
+> したがって、生成されたZIPバックアップファイルは対応するフォルダーにあります。
+
+テーブルを個別にバックアップすることもできます。例:
+
+```sql
+BACKUP TABLE app_db.my_table
+TO Disk('backups', 'app_db_my_table.zip');
+```
+
+### パスワード付きファイル
+
+パスワードで保護されたバックアップファイルを生成するには、次の指定を追加できます:
+
+```sql
+... SETTINGS password='...ここにパスワード...'
+```
+
+完全な例を参照してください:
+
+<Tabs>
+    <TabItem value="database" label="データベース全体" default>
+```sql
+BACKUP DATABASE app_db
+TO Disk('backups', concat('app_db_', formatDateTime(now(), '%Y%m%d'), '.zip'))
+SETTINGS password='...ここにパスワード...';
+```
+    </TabItem>
+    <TabItem value="table" label="1つのテーブルのみ" default>
+```sql
+BACKUP TABLE app_db.my_table
+TO Disk('backups', 'app_db_my_table.zip')
+SETTINGS password='...ここにパスワード...';
+```
+    </TabItem>
+</Tabs>
+
+### 自動化スクリプト
+
+日次バックアップを自動化するSHELLスクリプトのコード例:
+
+```bash title="/etc/cron.daily/ch-backup.sh"
+#!/bin/sh
+DB_PASSWORD=fkwR2Vdyg4BA7dnr
+DB_PORT=9900
+BACKUP_DATE=$(date +%Y%m%d)
+clickhouse-client --password "${DB_PASSWORD}" --port ${DB_PORT} \
+  --query "SELECT name FROM system.databases WHERE LOWER(name) NOT IN ('system', 'default', 'information_schema')" \
+| while read DB_NAME
+do
+  echo "${DB_NAME} のバックアップを開始しています..."
+  clickhouse-client --password "${DB_PASSWORD}" --port ${DB_PORT} \
+    --query "BACKUP DATABASE ${DB_NAME} TO Disk('backups', '${DB_NAME}_${BACKUP_DATE}.zip')"
+  echo "  >> 完了しました。"
+done
+find /backups/clickhouse -mtime +20 -delete
+```
+
+> 最後の行は、20日以上前のバックアップを自動的に削除します。
+
+## 復元
+
+データベースを復元するには、通常どおり新しい空のデータベースを作成し、次の例のようなコマンドを実行します:
+
+```sql
+RESTORE DATABASE app_db
+FROM Disk('backups', 'app_db.zip');
+```
+
+バックアップZIPファイルは、設定で定義され `backups` として示されたディスクに関連付けられたフォルダーに配置する必要があります。
+
+> ローカル開発サーバーの設定では `~/.clickhouse/backups` に定義されており、本番サーバーでは `/backups/clickhouse` に設定されていることに注意してください。
+>
+> したがって、コマンドは対応するフォルダーでZIPバックアップファイルを探します。
+
+テーブルのバックアップを個別に復元することもできます。例:
+
+```sql
+RESTORE TABLE app_db.my_table
+FROM Disk('backups', 'app_db_my_table.zip');
+```
+
+### パスワード付きファイル
+
+パスワードで保護されたバックアップファイルを復元するには、次の指定を追加できます:
+
+```sql
+... SETTINGS password='...ここにパスワード...';
+```
+
+完全な例を参照してください:
+
+<Tabs>
+    <TabItem value="database" label="データベース全体" default>
+```sql
+RESTORE DATABASE app_db
+FROM Disk('backups', 'app_db.zip')
+SETTINGS password='...ここにパスワード...';
+```
+    </TabItem>
+    <TabItem value="table" label="1つのテーブルのみ" default>
+```sql
+RESTORE TABLE app_db.my_table
+FROM Disk('backups', 'app_db_my_table.zip');
+SETTINGS password='...ここにパスワード...';
+```
+    </TabItem>
+</Tabs>
+
+## Keeper/Zookeeper
+
+Netunoは `generateSerialID` 関数を使用してIDを生成する必要があり、この関数は一意な数値IDのカウントを管理するためにKeeperにシリーズを登録します。
+
+> バックアップではKeeperのバックアップを行わないことにしています。あまりに複雑だからです！
+
+代わりに、Netunoはアプリケーション起動時（データセットアップ実行時）にKeeperにシリーズが存在しない場合を検出する仕組みを実装しています。シリーズが存在しない場合は、テーブルに存在する最大IDを初期値として新しいシリーズが自動的に作成されます。
+
+> したがって、Keeperについて心配する必要はありません。
+
+シリーズは次の命名規則で作成されます:
+
+- `database_name.table_name.id`
+
+`generateSerialID` 関数はSQLで次のように使用されます:
+
+- `generateSerialID('database_name.table_name.id')`
+
+> Keeperでは、URLエンコードのためピリオドは `%2E` に変換されます。
+
+したがって、Keeperではシリーズは次の例のパスに保存されます:
+
+- `/clickhouse/series/database_name%2Etable_name%2Eid`
+
+ただし、Netunoでフォームを削除しても、そのIDに対応するKeeperのシリーズは削除されません。ClickHouseはシリーズの作成と直接使用のみを許可し、SQLによる削除を許可していないためです。
+
+不要になったシリーズを削除するには、Keeperで直接手動で行う必要があります。以下で説明します。
+
+### Keeperへの接続
+
+Keeperサーバーに接続するには、ClickHouseが提供するクライアントを使用します。
+
+##### ローカル開発
+
+ローカル開発では、次のコマンドで生成されたバイナリを使用します:
+
+```bash
+curl https://clickhouse.com/ | CLICKHOUSE_ONLY=1 sh
+```
+
+そして次のコマンドで接続します:
+
+```bash
+./clickhouse keeper-client -h localhost -p 9181
+```
+
+##### 本番環境
+
+本番サーバーでは次のコマンドを使用します:
+
+```bash
+clickhouse-keeper-client -h localhost -p 9181
+```
+
+### シリーズの一覧
+
+既存のすべてのシリーズを一覧表示します:
+
+```
+ls '/clickhouse/series/'
+```
+
+### シリーズの値の確認
+
+シリーズの現在値を確認できます:
+
+```
+get '/clickhouse/series/app_db%2Emy_table%2Eid'
+```
+
+### 不要になったシリーズの削除
+
+特定のシリーズを削除するには、次の例のコマンドを調整してください:
+
+```
+rmr '/clickhouse/series/app_db%2Emy_table%2Eid'
+```
+
+## まとめ
+
+まとめると、ClickHouseは大規模データ分析のための強力なサーバーです。トランザクションデータベースサーバーを完全に置き換えるものではありません。
+
+ClickHouseには次の制限があります:
+
+1. **トランザクションサポートが弱い（OLTPデータベースではない）:** 完全なACIDトランザクションをサポートせず、頻繁な更新や単一行の削除にも適していません。そのため、大量の注文や決済処理には適していません。
+2. **ポイントクエリのパフォーマンスが低い:** 疎インデックスを使用するため、主キーで単一行をクエリする場合（ポイントクエリ）、従来のデータベースほど効率的ではなく、レイテンシが高くなります。
+3. **学習、運用、保守のコスト:** メモリ使用量などの設定調整や、ソートキーやスキップインデックスなどのデータモデルには実践的な知識が必要です。また、クラスターの実装やZooKeeper/Keeperの管理にも複雑さがあります。
+
+ClickHouseの適したシナリオは、ログ/イベント分析、ユーザー行動分析、リアルタイム監視ダッシュボード、OLAPデータウェアハウスです。
+
+主な目的が大量データに対して「一度書き込み、何度もクエリと集計を行う」ことで、クエリ結果を数秒またはミリ秒で取得することであれば、ClickHouseは優れた選択です。しかし、トランザクション保証を伴う「頻繁な書き込みと変更」が必要な場合は、従来のリレーショナルデータベース（PostgreSQLやMariaDBなど）を使い続けるべきです。
