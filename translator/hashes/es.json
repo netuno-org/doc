@@ -1,7 +1,7 @@
 {
   "code.json": "a165607167cddfd22b2488f4df3c5f203154fcfcac9667d7b934c1413598eded",
   "docusaurus-plugin-content-blog/options.json": "7ab8721fb62809add4cabe69aeb8f5f87c48976d8ff464dd802e9ab1b218611c",
-  "docusaurus-plugin-content-docs/current.json": "3544ee8f49acbf6899541c2efecd66f287305a53dfd9b39c1a6a1a6e36d089f3",
+  "docusaurus-plugin-content-docs/current.json": "95d8757a8b3cc1764b9e5b80425ccc9fba72debff6d62ad06d1ebd8df2418bbf",
   "docusaurus-plugin-content-docs/current/academy/app-create.mdx": "d5b547816e9432c92ef089bb2ce8a30998198be660503c522e92cb8813066a71",
   "docusaurus-plugin-content-docs/current/academy/cluar/actions.md": "bd625c83e37053508534ed40f13464a5300bf6342ca507e506df6cea6f5a4a7c",
   "docusaurus-plugin-content-docs/current/academy/cluar/components/banner.md": "e39cb0b3bdae4823a05890ba70d8cf6160fd00b5e65836445c7a70eb767ce946",
@@ -114,7 +114,7 @@
   "docusaurus-plugin-content-docs/current/get-started/tutorials.md": "ca84c2250f9c5ff8ddca67ed293191efd1a8fb9b9867c62e0d1a28fb4ce09ff6",
   "docusaurus-plugin-content-docs/current/get-started/versions.md": "0f753f36ffb45103bcf3a52b3c1effa8923e8c8b202df660bd1390bf41590f79",
   "docusaurus-plugin-content-docs/current/library/_category_.json": "274f3b2da693b557260f6576a05d3830af12ec197a2bd608b8318f3cb3c5d4a1",
-  "docusaurus-plugin-content-docs/current/library/app-structure/_category_.json": "621b8054f76faded8af82d634f46955909ba029dd15ab413f924c9617c4d5bdb",
+  "docusaurus-plugin-content-docs/current/library/app-structure/_category_.json": "3e251aff9a4bb986d1b61e8eb0b7e0c55849c066c85698ba4aa624bf56897f51",
   "docusaurus-plugin-content-docs/current/library/app-structure/config.md": "0166265c6bd8dd752a8d22b4d224a56d2f87fc57901ad19b19cb7b990667e03f",
   "docusaurus-plugin-content-docs/current/library/app-structure/dbs.md": "ecdd229a5d21f649f6597a76a55d603e8ce6be225cbf863e1deed62a49fcaae6",
   "docusaurus-plugin-content-docs/current/library/app-structure/docs.md": "576e59794620812a3609149a3531b15d5342ab01c98d621e6687b0f4b114ac72",
